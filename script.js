@@ -134,7 +134,7 @@ const projectsData = {
         "5-state game FSM (MENU, PLAYING, PAUSE, GAME_OVER, WIN) with 4 difficulty levels and progressive traps.",
         "Dynamic speed scaling (5 Hz → 25 Hz), 16-bit LFSR food spawning, Big Apple bonus, plus PS/2 Shield & Slow-Mo."
       ],
-      photoLabels: ["Start Menu", "Gameplay (Level 4)", "Victory Screen"]
+      photoLabels: ["Start Menu", "Gameplay (Level 2)", "Gameplay (Level 4)", "Victory Screen"]
     },
     vi: {
       category: "FPGA · Thiết kế mạch số",
@@ -146,11 +146,12 @@ const projectsData = {
         "Máy trạng thái 5 trạng thái (MENU, PLAYING, PAUSE, GAME_OVER, WIN) kèm 4 mức độ khó và bẫy tĩnh.",
         "Tăng tốc động theo điểm số (5 Hz → 25 Hz), sinh mồi bằng LFSR 16-bit, Táo lớn (+3) và kỹ năng Khiên / Làm chậm qua bàn phím PS/2."
       ],
-      photoLabels: ["Màn hình chờ", "Màn chơi (Mức 4)", "Màn hình thắng"]
+      photoLabels: ["Màn hình chờ", "Màn chơi (Mức 2)", "Màn chơi (Mức 4)", "Màn hình thắng"]
     },
     type: "photos",
     photos: [
       { src: "assets/snake-menu.jpg", alt: "FPGA Snake — Start Menu" },
+      { src: "assets/snake-level2.jpg", alt: "FPGA Snake — Level 2 Gameplay" },
       { src: "assets/snake-level4.jpg", alt: "FPGA Snake — Level 4 Gameplay" },
       { src: "assets/snake-win.jpg", alt: "FPGA Snake — Victory Screen" }
     ]
