@@ -27,6 +27,10 @@ const i18n = {
       "A collection of custom Agent Skills for Google Antigravity and Claude Code that orchestrate multiple models (Gemini, Claude, and Codex) with strict read-only reviewers, clear role boundaries, anti-spam guardrails, and unattended overnight execution.",
     projSkillsLabel: "Included Skills",
     projSkillsHint: "Select a skill to inspect workflow",
+    projDiagramLabel: "Workflow Architecture",
+    projDiagramZoom: "View full size ↗",
+    projDiagramCaption:
+      "Visual overview of how Gemini, Claude, and Codex collaborate across the 5 autonomous review pipelines. Click to inspect clearly.",
     backToTop: "Back to top ↑",
     ranks: {
       lol: "League of Legends — Emerald (10/2023)",
@@ -84,6 +88,10 @@ const i18n = {
       "Bộ Agent Skills tùy biến cho Google Antigravity và Claude Code, kết hợp đa mô hình (Gemini, Claude và Codex) với cơ chế reviewer chỉ đọc nghiêm ngặt, phân vai rõ ràng, chống lặp vô ích và hỗ trợ chạy tự động xuyên đêm.",
     projSkillsLabel: "Các Skill nổi bật",
     projSkillsHint: "Chọn một skill để xem luồng hoạt động",
+    projDiagramLabel: "Sơ đồ luồng hoạt động",
+    projDiagramZoom: "Xem phóng to ↗",
+    projDiagramCaption:
+      "Minh họa cách Gemini, Claude và Codex phối hợp qua 5 quy trình review tự động. Bấm vào hình để phóng to rõ nét.",
     backToTop: "Lên đầu trang ↑",
     ranks: {
       lol: "Liên Minh Huyền Thoại — Lục Bảo (10/2023)",
@@ -247,6 +255,28 @@ function initAmbientGlow() {
     { passive: true }
   );
 }
+
+function openLightbox(src, alt) {
+  const modal = document.getElementById("lightbox");
+  const img = document.getElementById("lightbox-img");
+  if (!modal || !img) return;
+  img.src = src;
+  img.alt = alt || "";
+  modal.classList.remove("hidden");
+  document.body.style.overflow = "hidden";
+}
+
+function closeLightbox(event) {
+  if (event && event.target !== event.currentTarget) return;
+  const modal = document.getElementById("lightbox");
+  if (!modal) return;
+  modal.classList.add("hidden");
+  document.body.style.overflow = "";
+}
+
+window.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeLightbox();
+});
 
 window.addEventListener("DOMContentLoaded", () => {
   try {

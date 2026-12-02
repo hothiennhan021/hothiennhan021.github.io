@@ -226,6 +226,22 @@
             <div id="skill-detail" class="skill-detail-box"></div>
           </div>
 
+          <!-- Workflow Diagram Visual (from ai-review-skills) -->
+          <figure class="diagram-figure">
+            <div class="diagram-head">
+              <span class="label-caps" data-i18n="projDiagramLabel">Workflow Architecture</span>
+              <button type="button" class="diagram-zoom-btn" onclick="openLightbox('assets/workflows.svg', 'AI Review & Multi-Model Orchestration Workflows')" data-i18n="projDiagramZoom">
+                View full size &nearr;
+              </button>
+            </div>
+            <button type="button" class="diagram-frame" onclick="openLightbox('assets/workflows.svg', 'AI Review & Multi-Model Orchestration Workflows')" aria-label="Expand workflow diagram">
+              <img src="assets/workflows.svg" alt="AI Review and Multi-Model Orchestration Workflows" loading="lazy" />
+            </button>
+            <figcaption class="diagram-caption" data-i18n="projDiagramCaption">
+              Visual overview of how Gemini, Claude, and Codex collaborate across the 5 autonomous review pipelines. Click to inspect clearly.
+            </figcaption>
+          </figure>
+
           <!-- Stack Tags -->
           <div class="project-footer">
             <div class="meta-pills">
@@ -248,6 +264,14 @@
       <a href="#home" class="back-top-link" data-i18n="backToTop">Back to top &uarr;</a>
     </div>
   </footer>
+
+  <!-- Lightbox Modal for clear image inspection -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Image preview" onclick="closeLightbox(event)">
+    <div class="lightbox-inner">
+      <button type="button" class="lightbox-close" onclick="closeLightbox()" aria-label="Close preview">&times;</button>
+      <img id="lightbox-img" src="" alt="" />
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>

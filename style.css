@@ -798,6 +798,138 @@ footer {
   padding-top: 0.25rem;
 }
 
+/* Workflow Diagram Figure */
+.diagram-figure {
+  margin: 0;
+  padding: 1.1rem 1.25rem;
+  border-radius: 0.65rem;
+  border: 1px solid var(--border);
+  background-color: color-mix(in srgb, var(--bg) 60%, var(--surface));
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.diagram-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.diagram-zoom-btn {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-size: 0.85rem;
+  color: var(--accent-light);
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.diagram-zoom-btn:hover {
+  opacity: 0.8;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.diagram-frame {
+  display: block;
+  width: 100%;
+  padding: 0.75rem;
+  border-radius: 0.55rem;
+  border: 1px solid var(--border);
+  background-color: #0b111c;
+  cursor: zoom-in;
+  overflow: hidden;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.diagram-frame:hover {
+  border-color: rgba(var(--accent-rgb), 0.55);
+  transform: translateY(-1px);
+}
+
+.diagram-frame img {
+  display: block;
+  width: 100%;
+  max-height: 28rem;
+  object-fit: contain;
+  margin: 0 auto;
+}
+
+.diagram-caption {
+  font-size: 0.85rem;
+  font-style: italic;
+  line-height: 1.55;
+  color: var(--text-dim);
+}
+
+/* Lightbox Modal */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background-color: rgba(6, 9, 8, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  animation: softFade 0.2s ease;
+}
+
+.lightbox.hidden {
+  display: none;
+}
+
+.lightbox-inner {
+  position: relative;
+  max-width: 92vw;
+  max-height: 90vh;
+  padding: 1rem;
+  border-radius: 0.85rem;
+  border: 1px solid var(--border-hover);
+  background-color: #0b111c;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  overflow: auto;
+}
+
+.lightbox-inner img {
+  display: block;
+  max-width: 100%;
+  max-height: 82vh;
+  width: auto;
+  height: auto;
+  margin: 0 auto;
+}
+
+.lightbox-close {
+  position: sticky;
+  top: 0;
+  float: right;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-hover);
+  background-color: var(--surface);
+  color: var(--text-strong);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.lightbox-close:hover {
+  border-color: var(--accent);
+  color: var(--accent-light);
+}
+
 .meta-pills {
   display: flex;
   flex-wrap: wrap;
