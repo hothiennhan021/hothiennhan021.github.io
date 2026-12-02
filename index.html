@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Ho Thien Nhan — Computer Engineering Undergraduate at UIT, VNU-HCM." />
+  <title>Ho Thien Nhan</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="nav-bar">
+    <div class="container nav-inner">
+      <button type="button" class="brand-btn" onclick="navigateTo('home')">Ho Thien Nhan</button>
+
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Primary">
+          <button type="button" id="nav-home" class="nav-link active" onclick="navigateTo('home')" data-i18n="navHome">Home</button>
+          <button type="button" id="nav-about" class="nav-link" onclick="navigateTo('about')" data-i18n="navAbout">About</button>
+        </nav>
+
+        <div class="nav-divider" aria-hidden="true"></div>
+
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" id="btn-en" class="lang-btn active" onclick="setLang('en')">EN</button>
+          <button type="button" id="btn-vi" class="lang-btn" onclick="setLang('vi')">VI</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== PAGE 1: HOME ==================== -->
+  <main id="page-home" class="page-view active">
+    <div class="container page-home-content">
+      <section class="hero">
+        <h1 class="hero-title">Hi, I'm Nhan</h1>
+
+        <div class="hero-actions">
+          <button type="button" class="btn btn-accent" onclick="navigateTo('about')">
+            <span data-i18n="btnAbout">About Me</span>
+            <span aria-hidden="true">&rarr;</span>
+          </button>
+
+          <button type="button" class="btn btn-disabled" disabled aria-disabled="true" title="CV is temporarily unavailable">
+            <svg class="icon-sm" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16" />
+            </svg>
+            <span data-i18n="btnDownloadCv">Download CV</span>
+          </button>
+        </div>
+      </section>
+
+      <hr class="section-divider" />
+
+      <section class="info-grid">
+        <div class="surface-card info-card">
+          <div class="label-caps" data-i18n="infoLocLabel">Location</div>
+          <div class="info-value">Ho Chi Minh City, Vietnam</div>
+        </div>
+
+        <div class="surface-card info-card">
+          <div class="label-caps" data-i18n="infoUniLabel">University</div>
+          <div class="info-value">UIT &middot; VNU-HCM</div>
+        </div>
+
+        <div class="surface-card info-card">
+          <div class="label-caps" data-i18n="infoLinksLabel">Connect</div>
+          <div class="info-links">
+            <a href="https://github.com/hothiennhan021" target="_blank" rel="noreferrer" class="text-link">GitHub</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== PAGE 2: ABOUT ==================== -->
+  <main id="page-about" class="page-view">
+    <div class="container page-about-content">
+      <div class="about-header">
+        <button type="button" class="back-btn" onclick="navigateTo('home')">
+          &larr; <span data-i18n="backHome">Back to Home</span>
+        </button>
+        <div class="heading-row">
+          <h1 class="page-title" data-i18n="aboutTitle">About Me</h1>
+          <div class="heading-line" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <!-- Education -->
+      <section class="surface-card edu-card">
+        <div class="edu-top">
+          <h2 class="label-caps" data-i18n="eduHeading">Education</h2>
+          <span class="edu-dates">09/2023 &ndash; 03/2027</span>
+        </div>
+
+        <div class="edu-main">
+          <h3 class="edu-school">University of Information Technology (UIT), VNU-HCM</h3>
+          <p class="edu-degree" data-i18n="eduDegree">Bachelor's Degree in Computer Engineering</p>
+        </div>
+
+        <p class="edu-bio" data-i18n="eduBio">
+          Undergraduate in Computer Engineering at UIT.
+        </p>
+      </section>
+
+      <!-- Interests -->
+      <section class="interests-section">
+        <h2 class="label-caps" data-i18n="interestsHeading">Interests</h2>
+
+        <div class="interests-grid">
+          <!-- Emerging Tech & Tools -->
+          <div class="surface-card interest-card">
+            <div class="interest-head">
+              <h3 class="interest-title" data-i18n="aiTitle">Emerging Tech &amp; Tools</h3>
+              <p class="interest-desc" data-i18n="aiDesc">
+                Exploring interesting new tools and modern workflows.
+              </p>
+            </div>
+            <div class="tag-list">
+              <span class="tag-soft">Terminal</span>
+              <span class="tag-soft">Claude</span>
+              <span class="tag-soft">Antigravity</span>
+            </div>
+          </div>
+
+          <!-- Video Games -->
+          <div class="surface-card interest-card">
+            <div class="interest-head">
+              <h3 class="interest-title" data-i18n="gamesTitle">Video Games</h3>
+              <p class="interest-desc" data-i18n="gamesDesc">
+                Enjoying popular competitive and strategy games in my free time.
+              </p>
+            </div>
+
+            <div class="tag-list">
+              <button type="button" class="tag-soft tag-interactive" onclick="toggleGame('lol', this)">
+                League of Legends (LoL)
+              </button>
+              <button type="button" class="tag-soft tag-interactive" onclick="toggleGame('tft', this)">
+                Teamfight Tactics (TFT)
+              </button>
+              <button type="button" class="tag-soft tag-interactive" onclick="toggleGame('lq', this)" data-i18n="gameLq">
+                Arena of Valor (AoV)
+              </button>
+            </div>
+
+            <div id="game-detail" class="game-detail hidden"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Ho Thien Nhan</span>
+      <span>Ho Chi Minh City, Vietnam</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

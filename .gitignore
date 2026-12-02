@@ -1,0 +1,10 @@
+# Keep personal CV source & build files private
+CV.txt
+*.tex
+*.pdf
+*.aux
+*.log
+*.out
+*.synctex.gz
+.DS_Store
+Thumbs.db
