@@ -128,27 +128,33 @@ const projectsData = {
       category: "FPGA · Digital Design",
       summary:
         "Hardware implementation of the classic Snake game written in Verilog HDL on the Altera DE2 FPGA (Cyclone II), driving a real-time 640×480 @ 60 Hz VGA display with on-board 7-segment and LED telemetry.",
-      visualHeading: "RTL System Architecture",
+      visualHeading: "Hardware Demo",
       highlights: [
         "Custom 25 MHz VGA timing controller rendering a 40×30 tile grid with a 26×26 playable arena.",
         "5-state game FSM (MENU, PLAYING, PAUSE, GAME_OVER, WIN) with 4 difficulty levels and progressive traps.",
         "Dynamic speed scaling (5 Hz → 25 Hz), 16-bit LFSR food spawning, Big Apple bonus, plus PS/2 Shield & Slow-Mo."
-      ]
+      ],
+      photoLabels: ["VGA Menu", "Level 4 (12 Traps)", "Victory Screen", "Quartus II Build"]
     },
     vi: {
       category: "FPGA · Thiết kế mạch số",
       summary:
         "Thiết kế phần cứng game Rắn săn mồi bằng Verilog HDL trên kit Altera DE2 FPGA (Cyclone II), xuất màn hình VGA 640×480 @ 60 Hz thời gian thực kèm hiển thị điểm số trên LED 7 đoạn và LED đỏ.",
-      visualHeading: "Kiến trúc hệ thống RTL",
+      visualHeading: "Ảnh thực tế triển khai",
       highlights: [
         "Bộ điều khiển VGA 25 MHz tự viết, dựng lưới 40×30 ô với vùng chơi 26×26 mượt mà ở 60 Hz.",
         "Máy trạng thái 5 trạng thái (MENU, PLAYING, PAUSE, GAME_OVER, WIN) kèm 4 mức độ khó và bẫy tĩnh.",
         "Tăng tốc động theo điểm số (5 Hz → 25 Hz), sinh mồi bằng LFSR 16-bit, Táo lớn (+3) và kỹ năng Khiên / Làm chậm qua bàn phím PS/2."
-      ]
+      ],
+      photoLabels: ["Màn hình VGA", "Mức 4 (12 bẫy)", "Màn hình WIN", "Biên dịch Quartus II"]
     },
-    type: "diagram",
-    image: "assets/fpga-snake-arch.svg",
-    imageAlt: "FPGA DE2 Snake VGA RTL Architecture"
+    type: "photos",
+    photos: [
+      { src: "assets/snake-menu.jpg", alt: "FPGA Snake — VGA Menu Screen" },
+      { src: "assets/snake-level4.jpg", alt: "FPGA Snake — Level 4 with 12 Traps" },
+      { src: "assets/snake-win.jpg", alt: "FPGA Snake — Victory Screen" },
+      { src: "assets/snake-quartus.jpg", alt: "FPGA Snake — Quartus II Compilation Summary" }
+    ]
   },
   "stm32-gyro-dodge": {
     title: "stm32-gyro-dodge",
