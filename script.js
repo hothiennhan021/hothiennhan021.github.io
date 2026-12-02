@@ -20,14 +20,19 @@ const i18n = {
     gamesDesc: "Enjoying popular competitive and strategy games in my free time.",
     gameLq: "Arena of Valor (AoV)",
     projectsTitle: "Projects",
+    catAi: "AI Workflows",
+    catFpga: "FPGA · Digital Design",
+    catStm: "Embedded · STM32",
+    inspectCta: "Read review →",
     projDesc: "Multi-model AI code review & orchestration skills for Google Antigravity and Claude Code.",
-    projDiagramZoom: "Expand ↗",
+    snakeDesc:
+      "Verilog HDL Snake game with real-time 640×480 VGA display, 4 difficulty levels, and 7-segment telemetry on Altera DE2 FPGA.",
     stmDesc:
       'Bare-metal dodging game on STM32F429I-Discovery using onboard L3GD20 gyroscope, 2.4" TFT LCD (LTDC/SDRAM), and UART1 telemetry.',
-    stmImg1: "Start Screen",
-    stmImg2: "Shield Active",
-    stmImg3: "Gameplay",
-    stmImg4: "UART1 Log",
+    modalHighlights: "Highlights",
+    modalGithubNote: "Source code & documentation",
+    modalViewGithub: "View Repository on GitHub",
+    expandLabel: "Expand ↗",
     backToTop: "Back to top ↑",
     ranks: {
       lol: "League of Legends — Emerald (10/2023)",
@@ -56,14 +61,19 @@ const i18n = {
     gamesDesc: "Thích các tựa game chiến thuật và giải trí phổ biến sau giờ học.",
     gameLq: "Liên Quân Mobile",
     projectsTitle: "Dự án",
+    catAi: "Quy trình AI",
+    catFpga: "FPGA · Thiết kế mạch số",
+    catStm: "Hệ thống nhúng · STM32",
+    inspectCta: "Xem chi tiết →",
     projDesc: "Bộ Agent Skills điều phối & review code đa mô hình AI cho Google Antigravity và Claude Code.",
-    projDiagramZoom: "Phóng to ↗",
+    snakeDesc:
+      "Game rắn săn mồi bằng Verilog HDL hiển thị VGA 640×480 thời gian thực, 4 mức độ khó và LED 7 đoạn trên kit Altera DE2 FPGA.",
     stmDesc:
       'Game né cầu lửa chạy bare-metal trên kit STM32F429I-Discovery, dùng cảm biến L3GD20, màn hình TFT 2.4" (LTDC/SDRAM) và log UART1.',
-    stmImg1: "Màn hình chờ",
-    stmImg2: "Kích hoạt Khiên",
-    stmImg3: "Chơi thực tế",
-    stmImg4: "Log UART1",
+    modalHighlights: "Điểm nổi bật",
+    modalGithubNote: "Mã nguồn & tài liệu chi tiết",
+    modalViewGithub: "Xem mã nguồn trên GitHub",
+    expandLabel: "Phóng to ↗",
     backToTop: "Lên đầu trang ↑",
     ranks: {
       lol: "Liên Minh Huyền Thoại — Lục Bảo (10/2023)",
@@ -81,9 +91,107 @@ const skillImages = {
   "agy-review": "assets/skill-agy-review.svg"
 };
 
+const projectsData = {
+  "ai-review-skills": {
+    title: "ai-review-skills",
+    github: "https://github.com/hothiennhan021/ai-review-skills",
+    tags: ["Google Antigravity", "Claude Code", "Gemini", "Claude", "Codex"],
+    en: {
+      category: "AI Workflows",
+      summary:
+        "Custom Agent Skills for Google Antigravity and Claude Code combining Gemini, Claude, and Codex with strict read-only reviewers, clear role boundaries, and unattended execution.",
+      visualHeading: "Skill Workflows",
+      highlights: [
+        "5 modular skills covering single-reviewer, dual-reviewer, and tri-model overnight pipelines.",
+        "Strict read-only reviewer roles with anti-spam and convergence guardrails.",
+        "Compact Markdown handoffs between architect, reviewer, and implementer."
+      ]
+    },
+    vi: {
+      category: "Quy trình AI",
+      summary:
+        "Bộ Agent Skills tùy biến cho Google Antigravity và Claude Code, phối hợp Gemini, Claude và Codex với cơ chế reviewer chỉ đọc, phân vai rõ ràng và hỗ trợ chạy tự động.",
+      visualHeading: "Sơ đồ từng Skill",
+      highlights: [
+        "5 skill chuyên biệt: từ review đơn, review hai tầng đến pipeline 3 mô hình chạy xuyên đêm.",
+        "Cơ chế reviewer chỉ đọc nghiêm ngặt, chống lặp vô ích và đảm bảo hội tụ.",
+        "Trao đổi ngắn gọn qua báo cáo Markdown giữa các vai trò thiết kế, review và thực thi."
+      ]
+    },
+    type: "skills"
+  },
+  "fpga-de2-snake-vga": {
+    title: "fpga-de2-snake-vga",
+    github: "https://github.com/hothiennhan021/fpga-de2-snake-vga",
+    tags: ["Verilog HDL", "Altera DE2", "VGA 640×480", "5-State FSM", "16-bit LFSR", "PS/2"],
+    en: {
+      category: "FPGA · Digital Design",
+      summary:
+        "Hardware implementation of the classic Snake game written in Verilog HDL on the Altera DE2 FPGA (Cyclone II), driving a real-time 640×480 @ 60 Hz VGA display with on-board 7-segment and LED telemetry.",
+      visualHeading: "RTL System Architecture",
+      highlights: [
+        "Custom 25 MHz VGA timing controller rendering a 40×30 tile grid with a 26×26 playable arena.",
+        "5-state game FSM (MENU, PLAYING, PAUSE, GAME_OVER, WIN) with 4 difficulty levels and progressive traps.",
+        "Dynamic speed scaling (5 Hz → 25 Hz), 16-bit LFSR food spawning, Big Apple bonus, plus PS/2 Shield & Slow-Mo."
+      ]
+    },
+    vi: {
+      category: "FPGA · Thiết kế mạch số",
+      summary:
+        "Thiết kế phần cứng game Rắn săn mồi bằng Verilog HDL trên kit Altera DE2 FPGA (Cyclone II), xuất màn hình VGA 640×480 @ 60 Hz thời gian thực kèm hiển thị điểm số trên LED 7 đoạn và LED đỏ.",
+      visualHeading: "Kiến trúc hệ thống RTL",
+      highlights: [
+        "Bộ điều khiển VGA 25 MHz tự viết, dựng lưới 40×30 ô với vùng chơi 26×26 mượt mà ở 60 Hz.",
+        "Máy trạng thái 5 trạng thái (MENU, PLAYING, PAUSE, GAME_OVER, WIN) kèm 4 mức độ khó và bẫy tĩnh.",
+        "Tăng tốc động theo điểm số (5 Hz → 25 Hz), sinh mồi bằng LFSR 16-bit, Táo lớn (+3) và kỹ năng Khiên / Làm chậm qua bàn phím PS/2."
+      ]
+    },
+    type: "diagram",
+    image: "assets/fpga-snake-arch.svg",
+    imageAlt: "FPGA DE2 Snake VGA RTL Architecture"
+  },
+  "stm32-gyro-dodge": {
+    title: "stm32-gyro-dodge",
+    github: "https://github.com/hothiennhan021/stm32-gyro-dodge",
+    tags: ["STM32F429", "C (Bare-metal)", "L3GD20 Gyro", "LTDC / SDRAM", "UART1"],
+    en: {
+      category: "Embedded · STM32",
+      summary:
+        'Bare-metal survival dodging game on the STM32F429I-Discovery board. Tilt the board to dodge incoming fireballs via the L3GD20 gyroscope, rendered on the 2.4" TFT LCD with UART1 telemetry.',
+      visualHeading: "Hardware Demo",
+      highlights: [
+        "Real-time tilt control driven by the onboard L3GD20 MEMS gyroscope.",
+        'Smooth 240×320 rendering on the 2.4" TFT LCD backed by LTDC and 64 Mbit external SDRAM.',
+        "Shield/dash cooldown feedback via onboard LEDs plus live 115200 baud UART1 score & gyro logging."
+      ],
+      photoLabels: ["Start Screen", "Shield Active", "Gameplay", "UART1 Log"]
+    },
+    vi: {
+      category: "Hệ thống nhúng · STM32",
+      summary:
+        'Game né cầu lửa chạy bare-metal trên kit STM32F429I-Discovery: nghiêng board để điều khiển qua cảm biến con quay L3GD20, hiển thị trên màn hình TFT 2.4" và gửi log điểm qua UART1.',
+      visualHeading: "Ảnh thực tế trên phần cứng",
+      highlights: [
+        "Điều khiển bằng thao tác nghiêng kit nhờ cảm biến con quay hồi chuyển L3GD20 tích hợp.",
+        'Hiển thị mượt 240×320 trên màn hình TFT 2.4" qua LTDC và bộ nhớ đệm SDRAM 64 Mbit.',
+        "Báo trạng thái khiên/hồi chiêu bằng LED trên board và xuất log điểm số + góc nghiêng qua UART1 (115200 baud)."
+      ],
+      photoLabels: ["Màn hình chờ", "Kích hoạt Khiên", "Chơi thực tế", "Log UART1"]
+    },
+    type: "photos",
+    photos: [
+      { src: "assets/stm32-start.jpg", alt: "STM32 Gyro Dodge — Start Screen" },
+      { src: "assets/stm32-shield.jpg", alt: "STM32 Gyro Dodge — Shield Active" },
+      { src: "assets/stm32-gameplay.jpg", alt: "STM32 Gyro Dodge — Gameplay" },
+      { src: "assets/stm32-uart.jpg", alt: "STM32 Gyro Dodge — UART1 Log" }
+    ]
+  }
+};
+
 let currentLang = "en";
 let activeGame = null;
 let activeSkill = "codex-review";
+let activeProjectId = null;
 
 function setTheme(themeName) {
   document.documentElement.setAttribute("data-theme", themeName);
@@ -95,11 +203,95 @@ function setTheme(themeName) {
   } catch (_) {}
 }
 
-function renderSkillDiagram() {
-  const img = document.getElementById("skill-diagram-img");
-  if (!img) return;
-  img.src = skillImages[activeSkill] || skillImages["codex-review"];
-  img.alt = activeSkill + " workflow";
+function renderProjectModal() {
+  if (!activeProjectId) return;
+  const proj = projectsData[activeProjectId];
+  const copy = proj[currentLang];
+
+  document.getElementById("modal-category").textContent = copy.category;
+  document.getElementById("modal-title").textContent = proj.title;
+  document.getElementById("modal-summary").textContent = copy.summary;
+  document.getElementById("modal-visual-heading").textContent = copy.visualHeading;
+  document.getElementById("modal-github-link").href = proj.github;
+
+  const ul = document.getElementById("modal-highlights");
+  ul.innerHTML = copy.highlights.map((item) => `<li>${item}</li>`).join("");
+
+  const tagsEl = document.getElementById("modal-tags");
+  tagsEl.innerHTML = proj.tags.map((t) => `<span class="meta-pill">${t}</span>`).join("");
+
+  const visualsEl = document.getElementById("modal-visuals");
+  const expandTxt = i18n[currentLang].expandLabel;
+
+  if (proj.type === "skills") {
+    const keys = Object.keys(skillImages);
+    const pillsHtml = keys
+      .map(
+        (k) =>
+          `<button type="button" class="tag-soft tag-interactive ${k === activeSkill ? "revealed" : ""}" onclick="selectSkill('${k}', this)">${k}</button>`
+      )
+      .join("");
+
+    visualsEl.innerHTML = `
+      <div class="skills-explorer">
+        <div class="explorer-head">
+          <div class="tag-list">${pillsHtml}</div>
+          <button type="button" class="diagram-zoom-btn" onclick="openCurrentSkillLightbox()">${expandTxt}</button>
+        </div>
+        <button type="button" class="diagram-frame" onclick="openCurrentSkillLightbox()" aria-label="Expand skill workflow">
+          <img id="skill-diagram-img" src="${skillImages[activeSkill]}" alt="${activeSkill} workflow" />
+        </button>
+      </div>
+    `;
+  } else if (proj.type === "diagram") {
+    visualsEl.innerHTML = `
+      <div class="skills-explorer">
+        <div class="explorer-head">
+          <span class="explorer-hint">${proj.imageAlt}</span>
+          <button type="button" class="diagram-zoom-btn" onclick="openLightbox('${proj.image}', '${proj.imageAlt}')">${expandTxt}</button>
+        </div>
+        <button type="button" class="diagram-frame" onclick="openLightbox('${proj.image}', '${proj.imageAlt}')" aria-label="Expand architecture diagram">
+          <img src="${proj.image}" alt="${proj.imageAlt}" />
+        </button>
+      </div>
+    `;
+  } else if (proj.type === "photos") {
+    const tilesHtml = proj.photos
+      .map(
+        (p, idx) => `
+        <button type="button" class="photo-tile" onclick="openLightbox('${p.src}', '${p.alt}')">
+          <img src="${p.src}" alt="${p.alt}" loading="lazy" />
+          <span class="photo-label">${copy.photoLabels[idx]}</span>
+        </button>
+      `
+      )
+      .join("");
+    visualsEl.innerHTML = `<div class="photo-gallery">${tilesHtml}</div>`;
+  }
+}
+
+function openProjectModal(projectId) {
+  if (!projectsData[projectId]) return;
+  activeProjectId = projectId;
+  renderProjectModal();
+
+  const modal = document.getElementById("project-modal");
+  const body = document.getElementById("modal-body");
+  if (body) body.scrollTop = 0;
+  modal.classList.remove("hidden");
+  document.body.style.overflow = "hidden";
+}
+
+function closeProjectModal(event) {
+  if (event && event.target !== event.currentTarget) return;
+  const modal = document.getElementById("project-modal");
+  if (!modal) return;
+  modal.classList.add("hidden");
+  activeProjectId = null;
+  const lb = document.getElementById("lightbox");
+  if (!lb || lb.classList.contains("hidden")) {
+    document.body.style.overflow = "";
+  }
 }
 
 function selectSkill(skillKey, btnEl) {
@@ -109,7 +301,11 @@ function selectSkill(skillKey, btnEl) {
     explorer.querySelectorAll(".tag-interactive").forEach((b) => b.classList.remove("revealed"));
   }
   btnEl.classList.add("revealed");
-  renderSkillDiagram();
+  const img = document.getElementById("skill-diagram-img");
+  if (img) {
+    img.src = skillImages[activeSkill];
+    img.alt = activeSkill + " workflow";
+  }
 }
 
 function openCurrentSkillLightbox() {
@@ -150,11 +346,43 @@ function setLang(lang) {
     document.getElementById("game-detail").textContent = i18n[lang].ranks[activeGame];
   }
 
-  renderSkillDiagram();
+  if (activeProjectId) {
+    renderProjectModal();
+  }
 
   document.getElementById("btn-en").classList.toggle("active", lang === "en");
   document.getElementById("btn-vi").classList.toggle("active", lang === "vi");
 }
+
+function openLightbox(src, alt) {
+  const modal = document.getElementById("lightbox");
+  const img = document.getElementById("lightbox-img");
+  if (!modal || !img) return;
+  img.src = src;
+  img.alt = alt || "";
+  modal.classList.remove("hidden");
+  document.body.style.overflow = "hidden";
+}
+
+function closeLightbox(event) {
+  if (event && event.target !== event.currentTarget) return;
+  const modal = document.getElementById("lightbox");
+  if (!modal) return;
+  modal.classList.add("hidden");
+  if (!activeProjectId) {
+    document.body.style.overflow = "";
+  }
+}
+
+window.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape") return;
+  const lb = document.getElementById("lightbox");
+  if (lb && !lb.classList.contains("hidden")) {
+    closeLightbox();
+  } else if (activeProjectId) {
+    closeProjectModal();
+  }
+});
 
 // Scroll progress bar + active nav link highlight
 function initScrollExperience() {
@@ -183,7 +411,6 @@ function initScrollExperience() {
   window.addEventListener("scroll", updateScroll, { passive: true });
   updateScroll();
 
-  // Reveal elements smoothly as they enter viewport
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -202,7 +429,6 @@ function initScrollExperience() {
   }
 }
 
-// Subtle pointer ambient glow (desktop only)
 function initAmbientGlow() {
   const glow = document.getElementById("ambient-glow");
   if (!glow || window.matchMedia("(pointer: coarse)").matches) return;
@@ -217,28 +443,6 @@ function initAmbientGlow() {
   );
 }
 
-function openLightbox(src, alt) {
-  const modal = document.getElementById("lightbox");
-  const img = document.getElementById("lightbox-img");
-  if (!modal || !img) return;
-  img.src = src;
-  img.alt = alt || "";
-  modal.classList.remove("hidden");
-  document.body.style.overflow = "hidden";
-}
-
-function closeLightbox(event) {
-  if (event && event.target !== event.currentTarget) return;
-  const modal = document.getElementById("lightbox");
-  if (!modal) return;
-  modal.classList.add("hidden");
-  document.body.style.overflow = "";
-}
-
-window.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") closeLightbox();
-});
-
 window.addEventListener("DOMContentLoaded", () => {
   try {
     const savedTheme = localStorage.getItem("portfolio-theme");
@@ -247,7 +451,6 @@ window.addEventListener("DOMContentLoaded", () => {
     }
   } catch (_) {}
 
-  renderSkillDiagram();
   initScrollExperience();
   initAmbientGlow();
 });
