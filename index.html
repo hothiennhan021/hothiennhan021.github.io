@@ -188,10 +188,9 @@
         <article class="surface-card project-card reveal">
           <div class="project-top">
             <div class="project-title-wrap">
-              <span class="label-caps" data-i18n="projFeaturedLabel">Featured Repository</span>
               <h3 class="project-title">ai-review-skills</h3>
-              <p class="project-subtitle" data-i18n="projSubtitle">
-                Multi-model AI Code Review &amp; Orchestration Skills
+              <p class="project-desc" data-i18n="projDesc">
+                Multi-model AI code review &amp; orchestration skills for Google Antigravity and Claude Code.
               </p>
             </div>
 
@@ -199,48 +198,30 @@
               <svg class="icon-sm" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.01c-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 015.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.51 11.51 0 0023.5 12C23.5 5.65 18.35.5 12 .5z" />
               </svg>
-              <span data-i18n="projViewRepo">View on GitHub</span>
+              <span>GitHub</span>
               <span aria-hidden="true">&nearr;</span>
             </a>
           </div>
 
-          <p class="project-desc" data-i18n="projDesc">
-            A collection of custom Agent Skills for Google Antigravity and Claude Code that orchestrate multiple models (Gemini, Claude, and Codex) with strict read-only reviewers, clear role boundaries, anti-spam guardrails, and unattended overnight execution.
-          </p>
-
-          <!-- Interactive Skill Explorer inside the card -->
+          <!-- Per-Skill Visual Explorer -->
           <div class="skills-explorer">
             <div class="explorer-head">
-              <span class="label-caps" data-i18n="projSkillsLabel">Included Skills</span>
-              <span class="explorer-hint" data-i18n="projSkillsHint">Select a skill to inspect workflow</span>
-            </div>
-
-            <div class="tag-list">
-              <button type="button" class="tag-soft tag-interactive revealed" onclick="selectSkill('codex-review', this)">codex-review</button>
-              <button type="button" class="tag-soft tag-interactive" onclick="selectSkill('claude-codex-review', this)">claude-codex-review</button>
-              <button type="button" class="tag-soft tag-interactive" onclick="selectSkill('gemini-claude-codex', this)">gemini-claude-codex</button>
-              <button type="button" class="tag-soft tag-interactive" onclick="selectSkill('claude-anti', this)">claude-anti</button>
-              <button type="button" class="tag-soft tag-interactive" onclick="selectSkill('agy-review', this)">agy-review</button>
-            </div>
-
-            <div id="skill-detail" class="skill-detail-box"></div>
-          </div>
-
-          <!-- Workflow Diagram Visual (from ai-review-skills) -->
-          <figure class="diagram-figure">
-            <div class="diagram-head">
-              <span class="label-caps" data-i18n="projDiagramLabel">Workflow Architecture</span>
-              <button type="button" class="diagram-zoom-btn" onclick="openLightbox('assets/workflows.svg', 'AI Review & Multi-Model Orchestration Workflows')" data-i18n="projDiagramZoom">
-                View full size &nearr;
+              <div class="tag-list">
+                <button type="button" class="tag-soft tag-interactive revealed" onclick="selectSkill('codex-review', this)">codex-review</button>
+                <button type="button" class="tag-soft tag-interactive" onclick="selectSkill('claude-codex-review', this)">claude-codex-review</button>
+                <button type="button" class="tag-soft tag-interactive" onclick="selectSkill('gemini-claude-codex', this)">gemini-claude-codex</button>
+                <button type="button" class="tag-soft tag-interactive" onclick="selectSkill('claude-anti', this)">claude-anti</button>
+                <button type="button" class="tag-soft tag-interactive" onclick="selectSkill('agy-review', this)">agy-review</button>
+              </div>
+              <button type="button" class="diagram-zoom-btn" onclick="openCurrentSkillLightbox()" data-i18n="projDiagramZoom">
+                Expand &nearr;
               </button>
             </div>
-            <button type="button" class="diagram-frame" onclick="openLightbox('assets/workflows.svg', 'AI Review & Multi-Model Orchestration Workflows')" aria-label="Expand workflow diagram">
-              <img src="assets/workflows.svg" alt="AI Review and Multi-Model Orchestration Workflows" loading="lazy" />
+
+            <button type="button" class="diagram-frame" onclick="openCurrentSkillLightbox()" aria-label="Expand skill workflow diagram">
+              <img id="skill-diagram-img" src="assets/skill-codex-review.svg" alt="codex-review workflow" />
             </button>
-            <figcaption class="diagram-caption" data-i18n="projDiagramCaption">
-              Visual overview of how Gemini, Claude, and Codex collaborate across the 5 autonomous review pipelines. Click to inspect clearly.
-            </figcaption>
-          </figure>
+          </div>
 
           <!-- Stack Tags -->
           <div class="project-footer">

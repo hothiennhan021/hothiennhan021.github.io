@@ -6,5 +6,6 @@ CV.txt
 *.log
 *.out
 *.synctex.gz
+*.zip
 .DS_Store
 Thumbs.db

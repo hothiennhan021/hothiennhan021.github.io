@@ -20,44 +20,13 @@ const i18n = {
     gamesDesc: "Enjoying popular competitive and strategy games in my free time.",
     gameLq: "Arena of Valor (AoV)",
     projectsTitle: "Projects",
-    projFeaturedLabel: "Featured Repository",
-    projSubtitle: "Multi-model AI Code Review & Orchestration Skills",
-    projViewRepo: "View on GitHub",
-    projDesc:
-      "A collection of custom Agent Skills for Google Antigravity and Claude Code that orchestrate multiple models (Gemini, Claude, and Codex) with strict read-only reviewers, clear role boundaries, anti-spam guardrails, and unattended overnight execution.",
-    projSkillsLabel: "Included Skills",
-    projSkillsHint: "Select a skill to inspect workflow",
-    projDiagramLabel: "Workflow Architecture",
-    projDiagramZoom: "View full size ↗",
-    projDiagramCaption:
-      "Visual overview of how Gemini, Claude, and Codex collaborate across the 5 autonomous review pipelines. Click to inspect clearly.",
+    projDesc: "Multi-model AI code review & orchestration skills for Google Antigravity and Claude Code.",
+    projDiagramZoom: "Expand ↗",
     backToTop: "Back to top ↑",
     ranks: {
       lol: "League of Legends — Emerald (10/2023)",
       tft: "Teamfight Tactics — Top 800 Ladder, VN Server (09/2024)",
       lq: "Arena of Valor — Warlord (12/2025) · Server's Best Marja (02/2026)"
-    },
-    skills: {
-      "codex-review": {
-        platform: "Antigravity",
-        desc: "Runs read-only Codex review in a hands-off autonomous fix loop until all valid issues are resolved and approved."
-      },
-      "claude-codex-review": {
-        platform: "Antigravity",
-        desc: "3-phase dual-reviewer pipeline: Claude initial review → Codex strict review-fix loop → Claude final sign-off."
-      },
-      "gemini-claude-codex": {
-        platform: "Antigravity",
-        desc: "Tri-model overnight pipeline: Claude as Chief Architect, Codex as read-only scout & reviewer, and Gemini as strict implementer."
-      },
-      "claude-anti": {
-        platform: "Antigravity",
-        desc: "Dual-model Claude ↔ Gemini architecture, implementation, rebuttal, and review loop without requiring Codex."
-      },
-      "agy-review": {
-        platform: "Claude Code",
-        desc: "Invokes Antigravity CLI as a read-only external reviewer inside Claude Code with anti-spam and convergence guardrails."
-      }
     }
   },
   vi: {
@@ -81,46 +50,23 @@ const i18n = {
     gamesDesc: "Thích các tựa game chiến thuật và giải trí phổ biến sau giờ học.",
     gameLq: "Liên Quân Mobile",
     projectsTitle: "Dự án",
-    projFeaturedLabel: "Repository tiêu biểu",
-    projSubtitle: "Bộ Agent Skills điều phối & review code đa mô hình AI",
-    projViewRepo: "Xem trên GitHub",
-    projDesc:
-      "Bộ Agent Skills tùy biến cho Google Antigravity và Claude Code, kết hợp đa mô hình (Gemini, Claude và Codex) với cơ chế reviewer chỉ đọc nghiêm ngặt, phân vai rõ ràng, chống lặp vô ích và hỗ trợ chạy tự động xuyên đêm.",
-    projSkillsLabel: "Các Skill nổi bật",
-    projSkillsHint: "Chọn một skill để xem luồng hoạt động",
-    projDiagramLabel: "Sơ đồ luồng hoạt động",
-    projDiagramZoom: "Xem phóng to ↗",
-    projDiagramCaption:
-      "Minh họa cách Gemini, Claude và Codex phối hợp qua 5 quy trình review tự động. Bấm vào hình để phóng to rõ nét.",
+    projDesc: "Bộ Agent Skills điều phối & review code đa mô hình AI cho Google Antigravity và Claude Code.",
+    projDiagramZoom: "Phóng to ↗",
     backToTop: "Lên đầu trang ↑",
     ranks: {
       lol: "Liên Minh Huyền Thoại — Lục Bảo (10/2023)",
       tft: "Đấu Trường Chân Lý (TFT) — Top 800 BXH Máy chủ VN (09/2024)",
       lq: "Liên Quân Mobile — Chiến Thần (12/2025) · Top Chiến Lực Server — Marja (02/2026)"
-    },
-    skills: {
-      "codex-review": {
-        platform: "Antigravity",
-        desc: "Chạy Codex review ở chế độ chỉ đọc theo vòng lặp tự động sửa lỗi cho tới khi không còn vấn đề tồn đọng."
-      },
-      "claude-codex-review": {
-        platform: "Antigravity",
-        desc: "Quy trình 3 giai đoạn: Claude rà soát ban đầu → Codex review & sửa liên tục → Claude kiểm tra chốt cuối."
-      },
-      "gemini-claude-codex": {
-        platform: "Antigravity",
-        desc: "Pipeline 3 mô hình chạy xuyên đêm: Claude kiến trúc trưởng, Codex tóm tắt & review chỉ đọc, Gemini thực thi chính xác."
-      },
-      "claude-anti": {
-        platform: "Antigravity",
-        desc: "Quy trình phối hợp Claude ↔ Gemini (thiết kế, phản biện, chốt phương án và sửa lỗi) không cần tới Codex."
-      },
-      "agy-review": {
-        platform: "Claude Code",
-        desc: "Gọi Antigravity CLI làm reviewer độc lập chỉ đọc ngay trong Claude Code kèm cơ chế chống spam và hội tụ."
-      }
     }
   }
+};
+
+const skillImages = {
+  "codex-review": "assets/skill-codex-review.svg",
+  "claude-codex-review": "assets/skill-claude-codex-review.svg",
+  "gemini-claude-codex": "assets/skill-gemini-claude-codex.svg",
+  "claude-anti": "assets/skill-claude-anti.svg",
+  "agy-review": "assets/skill-agy-review.svg"
 };
 
 let currentLang = "en";
@@ -137,12 +83,11 @@ function setTheme(themeName) {
   } catch (_) {}
 }
 
-function renderSkillDetail() {
-  const box = document.getElementById("skill-detail");
-  if (!box) return;
-  const info = i18n[currentLang].skills[activeSkill];
-  if (!info) return;
-  box.innerHTML = `<span class="skill-detail-meta">${info.platform}</span> ${info.desc}`;
+function renderSkillDiagram() {
+  const img = document.getElementById("skill-diagram-img");
+  if (!img) return;
+  img.src = skillImages[activeSkill] || skillImages["codex-review"];
+  img.alt = activeSkill + " workflow";
 }
 
 function selectSkill(skillKey, btnEl) {
@@ -152,7 +97,11 @@ function selectSkill(skillKey, btnEl) {
     explorer.querySelectorAll(".tag-interactive").forEach((b) => b.classList.remove("revealed"));
   }
   btnEl.classList.add("revealed");
-  renderSkillDetail();
+  renderSkillDiagram();
+}
+
+function openCurrentSkillLightbox() {
+  openLightbox(skillImages[activeSkill] || skillImages["codex-review"], activeSkill + " workflow");
 }
 
 function toggleGame(gameKey, btnEl) {
@@ -189,7 +138,7 @@ function setLang(lang) {
     document.getElementById("game-detail").textContent = i18n[lang].ranks[activeGame];
   }
 
-  renderSkillDetail();
+  renderSkillDiagram();
 
   document.getElementById("btn-en").classList.toggle("active", lang === "en");
   document.getElementById("btn-vi").classList.toggle("active", lang === "vi");
@@ -286,7 +235,7 @@ window.addEventListener("DOMContentLoaded", () => {
     }
   } catch (_) {}
 
-  renderSkillDetail();
+  renderSkillDiagram();
   initScrollExperience();
   initAmbientGlow();
 });
