@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="sage">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,154 +8,244 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Header -->
+  <!-- Subtle ambient cursor glow & architectural dot backdrop -->
+  <div class="ambient-glow" id="ambient-glow" aria-hidden="true"></div>
+  <div class="dot-backdrop" aria-hidden="true"></div>
+
+  <!-- Sticky Header -->
   <header class="nav-bar">
     <div class="container nav-inner">
-      <button type="button" class="brand-btn" onclick="navigateTo('home')">Ho Thien Nhan</button>
+      <a href="#home" class="brand-link">Ho Thien Nhan</a>
 
       <div class="nav-right">
         <nav class="nav-links" aria-label="Primary">
-          <button type="button" id="nav-home" class="nav-link active" onclick="navigateTo('home')" data-i18n="navHome">Home</button>
-          <button type="button" id="nav-about" class="nav-link" onclick="navigateTo('about')" data-i18n="navAbout">About</button>
+          <a href="#home" id="nav-home" class="nav-link active" data-i18n="navHome">Home</a>
+          <a href="#about" id="nav-about" class="nav-link" data-i18n="navAbout">About</a>
+          <a href="#projects" id="nav-projects" class="nav-link" data-i18n="navProjects">Projects</a>
         </nav>
 
         <div class="nav-divider" aria-hidden="true"></div>
 
+        <!-- Accent Palette Switcher -->
+        <div class="theme-picker" role="group" aria-label="Color theme">
+          <button type="button" class="theme-dot active" data-theme-btn="sage" title="Sage" aria-label="Sage theme" onclick="setTheme('sage')"></button>
+          <button type="button" class="theme-dot" data-theme-btn="ocean" title="Slate Blue" aria-label="Slate Blue theme" onclick="setTheme('ocean')"></button>
+          <button type="button" class="theme-dot" data-theme-btn="amber" title="Warm Sand" aria-label="Warm Sand theme" onclick="setTheme('amber')"></button>
+          <button type="button" class="theme-dot" data-theme-btn="rose" title="Muted Rose" aria-label="Muted Rose theme" onclick="setTheme('rose')"></button>
+        </div>
+
+        <!-- Language Switch -->
         <div class="lang-switch" role="group" aria-label="Language">
           <button type="button" id="btn-en" class="lang-btn active" onclick="setLang('en')">EN</button>
           <button type="button" id="btn-vi" class="lang-btn" onclick="setLang('vi')">VI</button>
         </div>
       </div>
     </div>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   </header>
 
-  <!-- ==================== PAGE 1: HOME ==================== -->
-  <main id="page-home" class="page-view active">
-    <div class="container page-home-content">
-      <section class="hero">
-        <h1 class="hero-title">Hi, I'm Nhan</h1>
+  <main>
+    <!-- ==================== SECTION 1: HOME ==================== -->
+    <section id="home" class="section-home">
+      <div class="container home-inner">
+        <div class="hero reveal">
+          <h1 class="hero-title">Hi, I'm Nhan</h1>
 
-        <div class="hero-actions">
-          <button type="button" class="btn btn-accent" onclick="navigateTo('about')">
-            <span data-i18n="btnAbout">About Me</span>
-            <span aria-hidden="true">&rarr;</span>
-          </button>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-accent">
+              <span data-i18n="btnProjects">View Projects</span>
+              <span class="btn-arrow" aria-hidden="true">&darr;</span>
+            </a>
 
-          <button type="button" class="btn btn-disabled" disabled aria-disabled="true" title="CV is temporarily unavailable">
-            <svg class="icon-sm" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16" />
-            </svg>
-            <span data-i18n="btnDownloadCv">Download CV</span>
-          </button>
-        </div>
-      </section>
+            <a href="#about" class="btn btn-subtle">
+              <span data-i18n="btnAbout">About Me</span>
+            </a>
 
-      <hr class="section-divider" />
-
-      <section class="info-grid">
-        <div class="surface-card info-card">
-          <div class="label-caps" data-i18n="infoLocLabel">Location</div>
-          <div class="info-value">Ho Chi Minh City, Vietnam</div>
-        </div>
-
-        <div class="surface-card info-card">
-          <div class="label-caps" data-i18n="infoUniLabel">University</div>
-          <div class="info-value">UIT &middot; VNU-HCM</div>
-        </div>
-
-        <div class="surface-card info-card">
-          <div class="label-caps" data-i18n="infoLinksLabel">Connect</div>
-          <div class="info-links">
-            <a href="https://github.com/hothiennhan021" target="_blank" rel="noreferrer" class="text-link">GitHub</a>
+            <button type="button" class="btn btn-disabled" disabled aria-disabled="true" title="CV is temporarily unavailable">
+              <svg class="icon-sm" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16" />
+              </svg>
+              <span data-i18n="btnDownloadCv">Download CV</span>
+            </button>
           </div>
         </div>
-      </section>
-    </div>
-  </main>
 
-  <!-- ==================== PAGE 2: ABOUT ==================== -->
-  <main id="page-about" class="page-view">
-    <div class="container page-about-content">
-      <div class="about-header">
-        <button type="button" class="back-btn" onclick="navigateTo('home')">
-          &larr; <span data-i18n="backHome">Back to Home</span>
-        </button>
-        <div class="heading-row">
-          <h1 class="page-title" data-i18n="aboutTitle">About Me</h1>
-          <div class="heading-line" aria-hidden="true"></div>
+        <hr class="section-divider reveal" />
+
+        <div class="info-grid reveal">
+          <div class="surface-card info-card">
+            <div class="label-caps" data-i18n="infoLocLabel">Location</div>
+            <div class="info-value">Ho Chi Minh City, Vietnam</div>
+          </div>
+
+          <div class="surface-card info-card">
+            <div class="label-caps" data-i18n="infoUniLabel">University</div>
+            <div class="info-value">UIT &middot; VNU-HCM</div>
+          </div>
+
+          <div class="surface-card info-card">
+            <div class="label-caps" data-i18n="infoLinksLabel">Connect</div>
+            <div class="info-links">
+              <a href="https://github.com/hothiennhan021" target="_blank" rel="noreferrer" class="text-link">GitHub &nearr;</a>
+            </div>
+          </div>
+        </div>
+
+        <a href="#about" class="scroll-cue" aria-label="Scroll to About">
+          <span class="scroll-cue-line"></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 2: ABOUT ==================== -->
+    <section id="about" class="content-section">
+      <div class="container section-stack">
+        <div class="heading-row reveal">
+          <span class="section-index">01.</span>
+          <h2 class="section-title" data-i18n="aboutTitle">About Me</h2>
+          <div class="heading-line" aria-hidden="true">
+            <span class="heading-dot"></span>
+          </div>
+        </div>
+
+        <!-- Education -->
+        <div class="surface-card edu-card reveal">
+          <div class="edu-top">
+            <h3 class="label-caps" data-i18n="eduHeading">Education</h3>
+            <span class="edu-dates">09/2023 &ndash; 03/2027</span>
+          </div>
+
+          <div class="edu-main">
+            <h4 class="edu-school">University of Information Technology (UIT), VNU-HCM</h4>
+            <p class="edu-degree" data-i18n="eduDegree">Bachelor's Degree in Computer Engineering</p>
+          </div>
+
+          <p class="edu-bio" data-i18n="eduBio">
+            Undergraduate in Computer Engineering at UIT.
+          </p>
+        </div>
+
+        <!-- Interests -->
+        <div class="interests-section reveal">
+          <h3 class="label-caps" data-i18n="interestsHeading">Interests</h3>
+
+          <div class="interests-grid">
+            <!-- Emerging Tech & Tools -->
+            <div class="surface-card interest-card">
+              <div class="interest-head">
+                <h4 class="interest-title" data-i18n="aiTitle">Emerging Tech &amp; Tools</h4>
+                <p class="interest-desc" data-i18n="aiDesc">
+                  Exploring interesting new tools and modern workflows.
+                </p>
+              </div>
+              <div class="tag-list">
+                <span class="tag-soft">Terminal</span>
+                <span class="tag-soft">Claude</span>
+                <span class="tag-soft">Antigravity</span>
+              </div>
+            </div>
+
+            <!-- Video Games -->
+            <div class="surface-card interest-card">
+              <div class="interest-head">
+                <h4 class="interest-title" data-i18n="gamesTitle">Video Games</h4>
+                <p class="interest-desc" data-i18n="gamesDesc">
+                  Enjoying popular competitive and strategy games in my free time.
+                </p>
+              </div>
+
+              <div class="tag-list">
+                <button type="button" class="tag-soft tag-interactive" onclick="toggleGame('lol', this)">
+                  League of Legends (LoL)
+                </button>
+                <button type="button" class="tag-soft tag-interactive" onclick="toggleGame('tft', this)">
+                  Teamfight Tactics (TFT)
+                </button>
+                <button type="button" class="tag-soft tag-interactive" onclick="toggleGame('lq', this)" data-i18n="gameLq">
+                  Arena of Valor (AoV)
+                </button>
+              </div>
+
+              <div id="game-detail" class="reveal-detail hidden"></div>
+            </div>
+          </div>
         </div>
       </div>
+    </section>
 
-      <!-- Education -->
-      <section class="surface-card edu-card">
-        <div class="edu-top">
-          <h2 class="label-caps" data-i18n="eduHeading">Education</h2>
-          <span class="edu-dates">09/2023 &ndash; 03/2027</span>
-        </div>
-
-        <div class="edu-main">
-          <h3 class="edu-school">University of Information Technology (UIT), VNU-HCM</h3>
-          <p class="edu-degree" data-i18n="eduDegree">Bachelor's Degree in Computer Engineering</p>
-        </div>
-
-        <p class="edu-bio" data-i18n="eduBio">
-          Undergraduate in Computer Engineering at UIT.
-        </p>
-      </section>
-
-      <!-- Interests -->
-      <section class="interests-section">
-        <h2 class="label-caps" data-i18n="interestsHeading">Interests</h2>
-
-        <div class="interests-grid">
-          <!-- Emerging Tech & Tools -->
-          <div class="surface-card interest-card">
-            <div class="interest-head">
-              <h3 class="interest-title" data-i18n="aiTitle">Emerging Tech &amp; Tools</h3>
-              <p class="interest-desc" data-i18n="aiDesc">
-                Exploring interesting new tools and modern workflows.
-              </p>
-            </div>
-            <div class="tag-list">
-              <span class="tag-soft">Terminal</span>
-              <span class="tag-soft">Claude</span>
-              <span class="tag-soft">Antigravity</span>
-            </div>
+    <!-- ==================== SECTION 3: PROJECTS ==================== -->
+    <section id="projects" class="content-section">
+      <div class="container section-stack">
+        <div class="heading-row reveal">
+          <span class="section-index">02.</span>
+          <h2 class="section-title" data-i18n="projectsTitle">Projects</h2>
+          <div class="heading-line" aria-hidden="true">
+            <span class="heading-dot"></span>
           </div>
+        </div>
 
-          <!-- Video Games -->
-          <div class="surface-card interest-card">
-            <div class="interest-head">
-              <h3 class="interest-title" data-i18n="gamesTitle">Video Games</h3>
-              <p class="interest-desc" data-i18n="gamesDesc">
-                Enjoying popular competitive and strategy games in my free time.
+        <!-- Featured Project: ai-review-skills -->
+        <article class="surface-card project-card reveal">
+          <div class="project-top">
+            <div class="project-title-wrap">
+              <span class="label-caps" data-i18n="projFeaturedLabel">Featured Repository</span>
+              <h3 class="project-title">ai-review-skills</h3>
+              <p class="project-subtitle" data-i18n="projSubtitle">
+                Multi-model AI Code Review &amp; Orchestration Skills
               </p>
             </div>
 
-            <div class="tag-list">
-              <button type="button" class="tag-soft tag-interactive" onclick="toggleGame('lol', this)">
-                League of Legends (LoL)
-              </button>
-              <button type="button" class="tag-soft tag-interactive" onclick="toggleGame('tft', this)">
-                Teamfight Tactics (TFT)
-              </button>
-              <button type="button" class="tag-soft tag-interactive" onclick="toggleGame('lq', this)" data-i18n="gameLq">
-                Arena of Valor (AoV)
-              </button>
+            <a href="https://github.com/hothiennhan021/ai-review-skills" target="_blank" rel="noreferrer" class="btn btn-accent project-link">
+              <svg class="icon-sm" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.01c-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 015.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.51 11.51 0 0023.5 12C23.5 5.65 18.35.5 12 .5z" />
+              </svg>
+              <span data-i18n="projViewRepo">View on GitHub</span>
+              <span aria-hidden="true">&nearr;</span>
+            </a>
+          </div>
+
+          <p class="project-desc" data-i18n="projDesc">
+            A collection of custom Agent Skills for Google Antigravity and Claude Code that orchestrate multiple models (Gemini, Claude, and Codex) with strict read-only reviewers, clear role boundaries, anti-spam guardrails, and unattended overnight execution.
+          </p>
+
+          <!-- Interactive Skill Explorer inside the card -->
+          <div class="skills-explorer">
+            <div class="explorer-head">
+              <span class="label-caps" data-i18n="projSkillsLabel">Included Skills</span>
+              <span class="explorer-hint" data-i18n="projSkillsHint">Select a skill to inspect workflow</span>
             </div>
 
-            <div id="game-detail" class="game-detail hidden"></div>
+            <div class="tag-list">
+              <button type="button" class="tag-soft tag-interactive revealed" onclick="selectSkill('codex-review', this)">codex-review</button>
+              <button type="button" class="tag-soft tag-interactive" onclick="selectSkill('claude-codex-review', this)">claude-codex-review</button>
+              <button type="button" class="tag-soft tag-interactive" onclick="selectSkill('gemini-claude-codex', this)">gemini-claude-codex</button>
+              <button type="button" class="tag-soft tag-interactive" onclick="selectSkill('claude-anti', this)">claude-anti</button>
+              <button type="button" class="tag-soft tag-interactive" onclick="selectSkill('agy-review', this)">agy-review</button>
+            </div>
+
+            <div id="skill-detail" class="skill-detail-box"></div>
           </div>
-        </div>
-      </section>
-    </div>
+
+          <!-- Stack Tags -->
+          <div class="project-footer">
+            <div class="meta-pills">
+              <span class="meta-pill">Google Antigravity</span>
+              <span class="meta-pill">Claude Code</span>
+              <span class="meta-pill">Gemini</span>
+              <span class="meta-pill">Claude</span>
+              <span class="meta-pill">Codex</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
   </main>
 
   <!-- Footer -->
   <footer class="site-footer">
     <div class="container footer-inner">
       <span>&copy; 2026 Ho Thien Nhan</span>
-      <span>Ho Chi Minh City, Vietnam</span>
+      <a href="#home" class="back-top-link" data-i18n="backToTop">Back to top &uarr;</a>
     </div>
   </footer>
 
