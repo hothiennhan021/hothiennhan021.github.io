@@ -22,6 +22,12 @@ const i18n = {
     projectsTitle: "Projects",
     projDesc: "Multi-model AI code review & orchestration skills for Google Antigravity and Claude Code.",
     projDiagramZoom: "Expand ↗",
+    stmDesc:
+      'Bare-metal dodging game on STM32F429I-Discovery using onboard L3GD20 gyroscope, 2.4" TFT LCD (LTDC/SDRAM), and UART1 telemetry.',
+    stmImg1: "Start Screen",
+    stmImg2: "Shield Active",
+    stmImg3: "Gameplay",
+    stmImg4: "UART1 Log",
     backToTop: "Back to top ↑",
     ranks: {
       lol: "League of Legends — Emerald (10/2023)",
@@ -52,6 +58,12 @@ const i18n = {
     projectsTitle: "Dự án",
     projDesc: "Bộ Agent Skills điều phối & review code đa mô hình AI cho Google Antigravity và Claude Code.",
     projDiagramZoom: "Phóng to ↗",
+    stmDesc:
+      'Game né cầu lửa chạy bare-metal trên kit STM32F429I-Discovery, dùng cảm biến L3GD20, màn hình TFT 2.4" (LTDC/SDRAM) và log UART1.',
+    stmImg1: "Màn hình chờ",
+    stmImg2: "Kích hoạt Khiên",
+    stmImg3: "Chơi thực tế",
+    stmImg4: "Log UART1",
     backToTop: "Lên đầu trang ↑",
     ranks: {
       lol: "Liên Minh Huyền Thoại — Lục Bảo (10/2023)",
