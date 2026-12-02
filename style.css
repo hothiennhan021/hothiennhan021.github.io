@@ -1013,10 +1013,10 @@ footer {
   color: var(--text-dim);
 }
 
-/* Hardware Photo Gallery (STM32) */
+/* Hardware Photo Gallery */
 .photo-gallery {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.85rem;
 }
 

@@ -128,32 +128,31 @@ const projectsData = {
       category: "FPGA · Digital Design",
       summary:
         "Hardware implementation of the classic Snake game written in Verilog HDL on the Altera DE2 FPGA (Cyclone II), driving a real-time 640×480 @ 60 Hz VGA display with on-board 7-segment and LED telemetry.",
-      visualHeading: "Hardware Demo",
+      visualHeading: "Game Screens",
       highlights: [
         "Custom 25 MHz VGA timing controller rendering a 40×30 tile grid with a 26×26 playable arena.",
         "5-state game FSM (MENU, PLAYING, PAUSE, GAME_OVER, WIN) with 4 difficulty levels and progressive traps.",
         "Dynamic speed scaling (5 Hz → 25 Hz), 16-bit LFSR food spawning, Big Apple bonus, plus PS/2 Shield & Slow-Mo."
       ],
-      photoLabels: ["VGA Menu", "Level 4 (12 Traps)", "Victory Screen", "Quartus II Build"]
+      photoLabels: ["Start Menu", "Gameplay (Level 4)", "Victory Screen"]
     },
     vi: {
       category: "FPGA · Thiết kế mạch số",
       summary:
         "Thiết kế phần cứng game Rắn săn mồi bằng Verilog HDL trên kit Altera DE2 FPGA (Cyclone II), xuất màn hình VGA 640×480 @ 60 Hz thời gian thực kèm hiển thị điểm số trên LED 7 đoạn và LED đỏ.",
-      visualHeading: "Ảnh thực tế triển khai",
+      visualHeading: "Giao diện game thực tế",
       highlights: [
         "Bộ điều khiển VGA 25 MHz tự viết, dựng lưới 40×30 ô với vùng chơi 26×26 mượt mà ở 60 Hz.",
         "Máy trạng thái 5 trạng thái (MENU, PLAYING, PAUSE, GAME_OVER, WIN) kèm 4 mức độ khó và bẫy tĩnh.",
         "Tăng tốc động theo điểm số (5 Hz → 25 Hz), sinh mồi bằng LFSR 16-bit, Táo lớn (+3) và kỹ năng Khiên / Làm chậm qua bàn phím PS/2."
       ],
-      photoLabels: ["Màn hình VGA", "Mức 4 (12 bẫy)", "Màn hình WIN", "Biên dịch Quartus II"]
+      photoLabels: ["Màn hình chờ", "Màn chơi (Mức 4)", "Màn hình thắng"]
     },
     type: "photos",
     photos: [
-      { src: "assets/snake-menu.jpg", alt: "FPGA Snake — VGA Menu Screen" },
-      { src: "assets/snake-level4.jpg", alt: "FPGA Snake — Level 4 with 12 Traps" },
-      { src: "assets/snake-win.jpg", alt: "FPGA Snake — Victory Screen" },
-      { src: "assets/snake-quartus.jpg", alt: "FPGA Snake — Quartus II Compilation Summary" }
+      { src: "assets/snake-menu.jpg", alt: "FPGA Snake — Start Menu" },
+      { src: "assets/snake-level4.jpg", alt: "FPGA Snake — Level 4 Gameplay" },
+      { src: "assets/snake-win.jpg", alt: "FPGA Snake — Victory Screen" }
     ]
   },
   "stm32-gyro-dodge": {
@@ -164,32 +163,31 @@ const projectsData = {
       category: "Embedded · STM32",
       summary:
         'Bare-metal survival dodging game on the STM32F429I-Discovery board. Tilt the board to dodge incoming fireballs via the L3GD20 gyroscope, rendered on the 2.4" TFT LCD with UART1 telemetry.',
-      visualHeading: "Hardware Demo",
+      visualHeading: "Game Screens",
       highlights: [
         "Real-time tilt control driven by the onboard L3GD20 MEMS gyroscope.",
         'Smooth 240×320 rendering on the 2.4" TFT LCD backed by LTDC and 64 Mbit external SDRAM.',
         "Shield/dash cooldown feedback via onboard LEDs plus live 115200 baud UART1 score & gyro logging."
       ],
-      photoLabels: ["Start Screen", "Shield Active", "Gameplay", "UART1 Log"]
+      photoLabels: ["Start Screen", "Shield Active", "Gameplay"]
     },
     vi: {
       category: "Hệ thống nhúng · STM32",
       summary:
         'Game né cầu lửa chạy bare-metal trên kit STM32F429I-Discovery: nghiêng board để điều khiển qua cảm biến con quay L3GD20, hiển thị trên màn hình TFT 2.4" và gửi log điểm qua UART1.',
-      visualHeading: "Ảnh thực tế trên phần cứng",
+      visualHeading: "Giao diện game thực tế",
       highlights: [
         "Điều khiển bằng thao tác nghiêng kit nhờ cảm biến con quay hồi chuyển L3GD20 tích hợp.",
         'Hiển thị mượt 240×320 trên màn hình TFT 2.4" qua LTDC và bộ nhớ đệm SDRAM 64 Mbit.',
         "Báo trạng thái khiên/hồi chiêu bằng LED trên board và xuất log điểm số + góc nghiêng qua UART1 (115200 baud)."
       ],
-      photoLabels: ["Màn hình chờ", "Kích hoạt Khiên", "Chơi thực tế", "Log UART1"]
+      photoLabels: ["Màn hình chờ", "Kích hoạt Khiên", "Chơi thực tế"]
     },
     type: "photos",
     photos: [
       { src: "assets/stm32-start.jpg", alt: "STM32 Gyro Dodge — Start Screen" },
       { src: "assets/stm32-shield.jpg", alt: "STM32 Gyro Dodge — Shield Active" },
-      { src: "assets/stm32-gameplay.jpg", alt: "STM32 Gyro Dodge — Gameplay" },
-      { src: "assets/stm32-uart.jpg", alt: "STM32 Gyro Dodge — UART1 Log" }
+      { src: "assets/stm32-gameplay.jpg", alt: "STM32 Gyro Dodge — Gameplay" }
     ]
   }
 };
