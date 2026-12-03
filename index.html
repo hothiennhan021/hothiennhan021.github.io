@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Ho Thien Nhan — Computer Engineering student at UIT, VNU-HCM. RTL design, FPGA and embedded systems." />
-  <meta name="theme-color" content="#0A0D12" />
-  <title>Ho Thien Nhan — RTL · FPGA · Embedded</title>
+  <meta name="description" content="Ho Thien Nhan — Computer Engineering undergraduate at UIT, VNU-HCM." />
+  <meta name="theme-color" content="#0B0D11" />
+  <title>Ho Thien Nhan</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -29,7 +29,6 @@
           <a href="#projects" class="nav-link" data-i18n="navProjects">Projects</a>
           <a href="#skills" class="nav-link" data-i18n="navSkills">Skills</a>
           <a href="#about" class="nav-link" data-i18n="navAbout">About</a>
-          <a href="#contact" class="nav-link" data-i18n="navContact">Contact</a>
         </nav>
 
         <div class="lang-switch" role="group" aria-label="Language">
@@ -44,15 +43,8 @@
   <main>
     <!-- ==================== HERO ==================== -->
     <section id="home" class="section-home">
-      <div class="container container-wide hero-grid">
+      <div class="container container-wide hero-single">
         <div class="hero reveal">
-          <div class="status-pill">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span data-i18n="heroStatus">Open to Design Verification / RTL internships</span>
-          </div>
-
-          <p class="hero-eyebrow">&gt; RTL Design &middot; FPGA &middot; Embedded</p>
-
           <h1 class="hero-title">Ho Thien Nhan</h1>
 
           <p class="hero-tagline" data-i18n="heroTagline">
@@ -73,83 +65,7 @@
               LinkedIn
             </a>
           </div>
-
-          <dl class="hero-stats">
-            <div class="stat">
-              <dt class="stat-value">8.0<span class="stat-unit">/10</span></dt>
-              <dd class="stat-label" data-i18n="statGpa">GPA at UIT</dd>
-            </div>
-            <div class="stat">
-              <dt class="stat-value">3</dt>
-              <dd class="stat-label" data-i18n="statProjects">Projects on GitHub</dd>
-            </div>
-            <div class="stat">
-              <dt class="stat-value">2027</dt>
-              <dd class="stat-label" data-i18n="statGrad">Expected graduation</dd>
-            </div>
-          </dl>
         </div>
-
-        <!-- Signature visual: animated waveform viewer -->
-        <figure class="wave-window reveal" aria-label="Animated digital timing diagram">
-          <div class="wave-titlebar">
-            <span class="wave-lights" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="wave-file">tb_snake_top.vcd</span>
-            <span class="wave-time">25&nbsp;MHz</span>
-          </div>
-          <svg class="wave-svg" viewBox="0 0 520 262" role="img" aria-hidden="true">
-            <!-- time grid -->
-            <g class="wave-grid">
-              <line x1="160" y1="8" x2="160" y2="254" /><line x1="210" y1="8" x2="210" y2="254" />
-              <line x1="260" y1="8" x2="260" y2="254" /><line x1="310" y1="8" x2="310" y2="254" />
-              <line x1="360" y1="8" x2="360" y2="254" /><line x1="410" y1="8" x2="410" y2="254" />
-              <line x1="460" y1="8" x2="460" y2="254" />
-            </g>
-
-            <!-- signal names -->
-            <g class="wave-names">
-              <text x="12" y="35">clk</text>
-              <text x="12" y="85">rst_n</text>
-              <text x="12" y="135">valid</text>
-              <text x="12" y="185">data[7:0]</text>
-              <text x="12" y="235">state</text>
-            </g>
-
-            <!-- clk -->
-            <path class="wave-line wl-clk" pathLength="1" d="M110,41 V19 H122.5 V41 H135 V19 H147.5 V41 H160 V19 H172.5 V41 H185 V19 H197.5 V41 H210 V19 H222.5 V41 H235 V19 H247.5 V41 H260 V19 H272.5 V41 H285 V19 H297.5 V41 H310 V19 H322.5 V41 H335 V19 H347.5 V41 H360 V19 H372.5 V41 H385 V19 H397.5 V41 H410 V19 H422.5 V41 H435 V19 H447.5 V41 H460 V19 H472.5 V41 H485 V19 H497.5 V41 H510" />
-            <!-- rst_n -->
-            <path class="wave-line wl-rst" pathLength="1" d="M110,91 H160 V69 H510" />
-            <!-- valid -->
-            <path class="wave-line wl-valid" pathLength="1" d="M110,141 H210 V119 H285 V141 H335 V119 H435 V141 H510" />
-
-            <!-- data[7:0] bus -->
-            <g class="wave-bus bus-data">
-              <path class="bus-x" d="M110,169 H156 L160,180 L156,191 H110 Z" /><text class="bus-x-text" x="133" y="184">XX</text>
-              <path d="M164,180 L168,169 H206 L210,180 L206,191 H168 Z" /><text x="187" y="184">00</text>
-              <path d="M210,180 L214,169 H281 L285,180 L281,191 H214 Z" /><text x="247.5" y="184">3A</text>
-              <path d="M285,180 L289,169 H356 L360,180 L356,191 H289 Z" /><text x="322.5" y="184">7F</text>
-              <path d="M360,180 L364,169 H431 L435,180 L431,191 H364 Z" /><text x="397.5" y="184">C4</text>
-              <path d="M435,180 L439,169 H510 V191 H439 Z" /><text x="472.5" y="184">1E</text>
-            </g>
-
-            <!-- state bus -->
-            <g class="wave-bus bus-state">
-              <path d="M110,219 H156 L160,230 L156,241 H110 Z" /><text x="133" y="234">IDLE</text>
-              <path d="M160,230 L164,219 H256 L260,230 L256,241 H164 Z" /><text x="210" y="234">MENU</text>
-              <path d="M260,230 L264,219 H510 V241 H264 Z" /><text x="385" y="234">PLAYING</text>
-            </g>
-
-            <!-- moving time cursor -->
-            <g class="wave-cursor">
-              <line x1="110" y1="6" x2="110" y2="256" />
-              <rect x="96" y="0" width="28" height="12" rx="3" />
-            </g>
-          </svg>
-          <figcaption class="wave-caption">
-            <span>// VGA 640&times;480 @ 60&nbsp;Hz</span>
-            <span>5-state FSM &middot; LFSR-16</span>
-          </figcaption>
-        </figure>
       </div>
     </section>
 
@@ -157,17 +73,41 @@
     <section id="projects" class="content-section">
       <div class="container container-wide section-stack">
         <div class="heading-row reveal">
-          <span class="section-index">// 01</span>
+          <span class="section-index">01</span>
           <h2 class="section-title" data-i18n="projectsTitle">Projects</h2>
           <div class="heading-line" aria-hidden="true"></div>
         </div>
 
         <div class="projects-grid">
-          <!-- Featured: FPGA -->
-          <button type="button" class="project-card project-featured reveal" data-cat="fpga" onclick="openProjectModal('fpga-de2-snake-vga')">
+          <!-- Featured: AI skills -->
+          <button type="button" class="project-card project-featured reveal" data-cat="ai" onclick="openProjectModal('ai-review-skills')">
+            <div class="project-thumb thumb-diagram">
+              <img src="assets/skill-gemini-claude-codex.svg" alt="Tri-model review workflow diagram" loading="lazy" />
+              <span class="thumb-badge" data-i18n="featured">Featured</span>
+            </div>
+            <div class="project-body">
+              <span class="project-cat" data-i18n="catAi">AI Workflows</span>
+              <h3 class="project-title">ai-review-skills</h3>
+              <p class="project-desc" data-i18n="projDesc">
+                Multi-model AI code review &amp; orchestration skills for Google Antigravity and Claude Code.
+              </p>
+              <div class="spec-chips">
+                <span class="spec-chip">7 skills</span>
+                <span class="spec-chip">3 models</span>
+              </div>
+              <div class="meta-pills">
+                <span class="meta-pill">Antigravity</span>
+                <span class="meta-pill">Gemini</span>
+                <span class="meta-pill">Codex</span>
+              </div>
+              <span class="project-cta" data-i18n="inspectCta">View details →</span>
+            </div>
+          </button>
+
+          <!-- FPGA -->
+          <button type="button" class="project-card reveal" data-cat="fpga" onclick="openProjectModal('fpga-de2-snake-vga')">
             <div class="project-thumb">
               <img src="assets/snake-de2-kit.jpg" alt="Altera DE2 board running the FPGA Snake game on a VGA monitor" loading="lazy" />
-              <span class="thumb-badge" data-i18n="featured">Featured</span>
             </div>
             <div class="project-body">
               <span class="project-cat" data-i18n="catFpga">FPGA · Digital Design</span>
@@ -213,31 +153,6 @@
               <span class="project-cta" data-i18n="inspectCta">View details →</span>
             </div>
           </button>
-
-          <!-- AI skills -->
-          <button type="button" class="project-card reveal" data-cat="ai" onclick="openProjectModal('ai-review-skills')">
-            <div class="project-thumb thumb-diagram">
-              <img src="assets/skill-gemini-claude-codex.svg" alt="Tri-model review workflow diagram" loading="lazy" />
-            </div>
-            <div class="project-body">
-              <span class="project-cat" data-i18n="catAi">AI Workflows</span>
-              <h3 class="project-title">ai-review-skills</h3>
-              <p class="project-desc" data-i18n="projDesc">
-                Multi-model AI code review &amp; orchestration skills for Google Antigravity and Claude Code.
-              </p>
-              <div class="spec-chips">
-                <span class="spec-chip">6 skills</span>
-                <span class="spec-chip">3 models</span>
-              </div>
-              <div class="meta-pills">
-                <span class="meta-pill">Claude Code</span>
-                <span class="meta-pill">Antigravity</span>
-                <span class="meta-pill">Gemini</span>
-                <span class="meta-pill">Codex</span>
-              </div>
-              <span class="project-cta" data-i18n="inspectCta">View details →</span>
-            </div>
-          </button>
         </div>
       </div>
     </section>
@@ -246,7 +161,7 @@
     <section id="skills" class="content-section">
       <div class="container container-wide section-stack">
         <div class="heading-row reveal">
-          <span class="section-index">// 02</span>
+          <span class="section-index">02</span>
           <h2 class="section-title" data-i18n="skillsTitle">Tech Stack</h2>
           <div class="heading-line" aria-hidden="true"></div>
         </div>
@@ -288,7 +203,7 @@
             </div>
             <h3 class="skill-title" data-i18n="skEnv">Environment &amp; Tools</h3>
             <div class="spec-chips">
-              <span class="chip">Linux</span><span class="chip">Git</span><span class="chip">STM32 bare-metal</span><span class="chip">Claude Code</span>
+              <span class="chip">Linux</span><span class="chip">Git</span><span class="chip">STM32 bare-metal</span>
             </div>
           </div>
         </div>
@@ -299,7 +214,7 @@
     <section id="about" class="content-section">
       <div class="container container-wide section-stack">
         <div class="heading-row reveal">
-          <span class="section-index">// 03</span>
+          <span class="section-index">03</span>
           <h2 class="section-title" data-i18n="aboutTitle">About Me</h2>
           <div class="heading-line" aria-hidden="true"></div>
         </div>
@@ -310,19 +225,17 @@
               I'm a Computer Engineering undergraduate at UIT (VNU-HCM) with a strong foundation in digital logic, RTL design and functional verification.
             </p>
             <p class="about-body" data-i18n="aboutBody">
-              I enjoy taking a design all the way to real hardware — writing the Verilog, simulating it, and watching it run on an FPGA board or a microcontroller. I'm currently looking for a Design Verification or RTL internship.
+              I enjoy taking a design all the way to real hardware — writing the Verilog, simulating it, and watching it run on an FPGA board or a microcontroller.
             </p>
           </div>
 
           <div class="surface-card edu-card reveal">
             <div class="edu-top">
               <span class="project-cat" data-i18n="eduHeading">Education</span>
-              <span class="edu-dates">09/2023 &ndash; 03/2027</span>
             </div>
             <h3 class="edu-school">University of Information Technology (UIT), VNU-HCM</h3>
             <p class="edu-degree" data-i18n="eduDegree">Bachelor's Degree in Computer Engineering</p>
             <div class="edu-meta">
-              <span class="spec-chip">GPA 8.0 / 10</span>
               <span class="meta-pill" data-i18n="courseHdl">HDL</span>
               <span class="meta-pill" data-i18n="courseVlsi">VLSI Design</span>
               <span class="meta-pill" data-i18n="courseEmb">Embedded Systems</span>
@@ -331,17 +244,7 @@
         </div>
 
         <!-- Interests (compact) -->
-        <div class="interests-row reveal">
-          <div class="surface-card interest-card">
-            <h4 class="interest-title" data-i18n="aiTitle">Emerging Tech &amp; Tools</h4>
-            <p class="interest-desc" data-i18n="aiDesc">Exploring interesting new tools and modern workflows.</p>
-            <div class="tag-list">
-              <span class="tag-soft">Terminal</span>
-              <span class="tag-soft">Claude</span>
-              <span class="tag-soft">Antigravity</span>
-            </div>
-          </div>
-
+        <div class="interests-row interests-single reveal">
           <div class="surface-card interest-card">
             <h4 class="interest-title" data-i18n="gamesTitle">Video Games</h4>
             <p class="interest-desc" data-i18n="gamesDesc">Enjoying popular competitive and strategy games in my free time.</p>
@@ -351,29 +254,6 @@
               <button type="button" class="tag-soft tag-interactive" onclick="toggleGame('lq', this)" data-i18n="gameLq">Arena of Valor (AoV)</button>
             </div>
             <div id="game-detail" class="reveal-detail hidden"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== CONTACT ==================== -->
-    <section id="contact" class="content-section contact-section">
-      <div class="container container-wide">
-        <div class="contact-card reveal">
-          <div class="contact-text">
-            <span class="section-index">// 04</span>
-            <h2 class="contact-title" data-i18n="contactTitle">Let's build something on silicon.</h2>
-            <p class="contact-sub" data-i18n="contactSub">Open to Design Verification / RTL internships. The fastest way to reach me is email.</p>
-          </div>
-          <div class="contact-actions">
-            <a href="mailto:hothiennhan021@gmail.com" class="btn btn-primary">
-              <svg class="icon-sm" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
-              hothiennhan021@gmail.com
-            </a>
-            <div class="contact-links">
-              <a href="https://github.com/hothiennhan021" target="_blank" rel="noreferrer" class="text-link">GitHub &nearr;</a>
-              <a href="https://linkedin.com/in/honhanuit123" target="_blank" rel="noreferrer" class="text-link">LinkedIn &nearr;</a>
-            </div>
           </div>
         </div>
       </div>
