@@ -88,7 +88,7 @@ const skillImages = {
   "claude-codex-review": "assets/skill-claude-codex-review.svg",
   "gemini-claude-codex": "assets/skill-gemini-claude-codex.svg",
   "claude-anti": "assets/skill-claude-anti.svg",
-  "claude-solo": "assets/skill-claude-solo.svg",
+  "claude": "assets/skill-claude.svg",
   "agy-review": "assets/skill-agy-review.svg"
 };
 
