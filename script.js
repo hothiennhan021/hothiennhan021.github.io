@@ -125,6 +125,7 @@ const skillImages = {
   "gemini-claude-codex": "assets/skill-gemini-claude-codex.svg",
   "claude-anti": "assets/skill-claude-anti.svg",
   "claude": "assets/skill-claude.svg",
+  "codex": "assets/skill-codex.svg",
   "skill-update": "assets/skill-skill-update.svg",
   "agy-review": "assets/skill-agy-review.svg"
 };
@@ -141,7 +142,7 @@ const projectsData = {
         "Custom Agent Skills for Google Antigravity and Claude Code combining Gemini, Claude, and Codex with strict read-only reviewers, clear role boundaries, and unattended execution.",
       visualHeading: "Skill Workflows",
       highlights: [
-        "7 modular skills covering solo Claude delegation, skill sync automation, single/dual-reviewer loops, and tri-model overnight pipelines.",
+        "8 modular skills covering solo Claude delegation, Gemini-directed Codex execution, skill sync automation, single/dual-reviewer loops, and tri-model overnight pipelines.",
         "Strict read-only reviewer roles with anti-spam and convergence guardrails.",
         "Compact Markdown handoffs between architect, reviewer, and implementer."
       ]
@@ -152,7 +153,7 @@ const projectsData = {
         "Bộ Agent Skills tùy biến cho Google Antigravity và Claude Code, phối hợp Gemini, Claude và Codex với cơ chế reviewer chỉ đọc, phân vai rõ ràng và hỗ trợ chạy tự động.",
       visualHeading: "Sơ đồ từng Skill",
       highlights: [
-        "7 skill chuyên biệt: từ gọi Claude làm trọn gói, tự động đồng bộ skill, review đơn/hai tầng đến pipeline 3 mô hình chạy xuyên đêm.",
+        "8 skill chuyên biệt: từ gọi Claude trọn gói, Gemini giao việc cho Codex làm chính, tự động đồng bộ skill, review đơn/hai tầng đến pipeline 3 mô hình chạy xuyên đêm.",
         "Cơ chế reviewer chỉ đọc nghiêm ngặt, chống lặp vô ích và đảm bảo hội tụ.",
         "Trao đổi ngắn gọn qua báo cáo Markdown giữa các vai trò thiết kế, review và thực thi."
       ]
