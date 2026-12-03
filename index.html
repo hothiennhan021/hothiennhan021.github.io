@@ -26,7 +26,6 @@
 
       <div class="nav-right">
         <nav class="nav-links" aria-label="Primary">
-          <a href="#home" class="nav-link" data-i18n="navHome">Home</a>
           <a href="#projects" class="nav-link" data-i18n="navProjects">Projects</a>
           <a href="#skills" class="nav-link" data-i18n="navSkills">Skills</a>
           <a href="#about" class="nav-link" data-i18n="navAbout">About</a>
@@ -49,16 +48,17 @@
           <h1 class="hero-title">Hi, I'm Nhan</h1>
 
           <p class="hero-tagline" data-i18n="heroTagline">
-            Computer Engineering undergraduate at the University of Information Technology (UIT), VNU-HCM.
+            Computer Engineering student at UIT, building digital hardware from Verilog RTL to bare-metal firmware.
           </p>
 
           <div class="hero-actions">
             <a href="#projects" class="btn btn-primary">
               <span data-i18n="btnProjects">View Projects</span>
-              <span class="btn-arrow" aria-hidden="true">&darr;</span>
+              <span class="btn-arrow" aria-hidden="true">&rarr;</span>
             </a>
-            <a href="#about" class="btn btn-ghost">
-              <span data-i18n="btnAbout">About Me</span>
+            <a href="https://linkedin.com/in/honhanuit123" target="_blank" rel="noreferrer" class="btn btn-ghost">
+              <svg class="icon-sm" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+              LinkedIn
             </a>
           </div>
         </div>
@@ -215,23 +215,38 @@
           <div class="heading-line" aria-hidden="true"></div>
         </div>
 
-        <div class="surface-card edu-card reveal">
-          <div class="edu-top">
-            <span class="project-cat" data-i18n="eduHeading">Education</span>
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <p class="about-lead" data-i18n="aboutLead">
+              I'm a Computer Engineering undergraduate at UIT (VNU-HCM) with a strong foundation in digital logic, RTL design and functional verification.
+            </p>
+            <p class="about-body" data-i18n="aboutBody">
+              I enjoy taking a design all the way to real hardware — writing the Verilog, simulating it, and watching it run on an FPGA board or a microcontroller.
+            </p>
           </div>
-          <h3 class="edu-school">University of Information Technology (UIT), VNU-HCM</h3>
-          <p class="edu-degree" data-i18n="eduDegree">Bachelor's Degree in Computer Engineering</p>
-          <p class="edu-bio" data-i18n="eduBio">Undergraduate in Computer Engineering at UIT.</p>
+
+          <div class="surface-card edu-card reveal">
+            <div class="edu-top">
+              <span class="project-cat" data-i18n="eduHeading">Education</span>
+            </div>
+            <h3 class="edu-school">University of Information Technology (UIT), VNU-HCM</h3>
+            <p class="edu-degree" data-i18n="eduDegree">Bachelor's Degree in Computer Engineering</p>
+            <div class="edu-meta">
+              <span class="meta-pill" data-i18n="courseHdl">HDL</span>
+              <span class="meta-pill" data-i18n="courseVlsi">VLSI Design</span>
+              <span class="meta-pill" data-i18n="courseEmb">Embedded Systems</span>
+            </div>
+          </div>
         </div>
 
-        <!-- Interests -->
+        <!-- Interests (compact) -->
         <div class="interests-row interests-single reveal">
           <div class="surface-card interest-card">
             <h4 class="interest-title" data-i18n="gamesTitle">Video Games</h4>
             <p class="interest-desc" data-i18n="gamesDesc">Enjoying popular competitive and strategy games in my free time.</p>
             <div class="tag-list">
-              <button type="button" class="tag-soft tag-interactive" onclick="toggleGame('lol', this)">League of Legends (LoL)</button>
-              <button type="button" class="tag-soft tag-interactive" onclick="toggleGame('tft', this)">Teamfight Tactics (TFT)</button>
+              <button type="button" class="tag-soft tag-interactive" onclick="toggleGame('lol', this)">League of Legends</button>
+              <button type="button" class="tag-soft tag-interactive" onclick="toggleGame('tft', this)">Teamfight Tactics</button>
               <button type="button" class="tag-soft tag-interactive" onclick="toggleGame('lq', this)" data-i18n="gameLq">Arena of Valor (AoV)</button>
             </div>
             <div id="game-detail" class="reveal-detail hidden"></div>
