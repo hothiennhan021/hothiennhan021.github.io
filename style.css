@@ -463,8 +463,42 @@ footer {
 }
 
 .hero-single {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
   padding-top: 5.5rem;
   padding-bottom: 4.5rem;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.info-card {
+  padding: 1.15rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.info-value {
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.info-links {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.edu-bio {
+  margin: 0.35rem 0 0;
+  font-size: 0.95rem;
+  color: var(--text-body);
 }
 
 .hero-grid {
@@ -1561,7 +1595,8 @@ footer {
 
   .projects-grid,
   .skills-grid,
-  .interests-row {
+  .interests-row,
+  .info-grid {
     grid-template-columns: 1fr;
   }
 
