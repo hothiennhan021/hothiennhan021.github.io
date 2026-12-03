@@ -128,28 +128,29 @@ const projectsData = {
       category: "FPGA · Digital Design",
       summary:
         "Hardware implementation of the classic Snake game written in Verilog HDL on the Altera DE2 FPGA (Cyclone II), driving a real-time 640×480 @ 60 Hz VGA display with on-board 7-segment and LED telemetry.",
-      visualHeading: "Game Screens",
+      visualHeading: "Hardware & Game Screens",
       highlights: [
         "Custom 25 MHz VGA timing controller rendering a 40×30 tile grid with a 26×26 playable arena.",
         "5-state game FSM (MENU, PLAYING, PAUSE, GAME_OVER, WIN) with 4 difficulty levels and progressive traps.",
         "Dynamic speed scaling (5 Hz → 25 Hz), 16-bit LFSR food spawning, Big Apple bonus, plus PS/2 Shield & Slow-Mo."
       ],
-      photoLabels: ["Start Menu", "Gameplay (Level 2)", "Gameplay (Level 4)", "Victory Screen"]
+      photoLabels: ["Altera DE2 Kit", "Start Menu", "Gameplay (Lv.2)", "Gameplay (Lv.4)", "Victory Screen"]
     },
     vi: {
       category: "FPGA · Thiết kế mạch số",
       summary:
         "Thiết kế phần cứng game Rắn săn mồi bằng Verilog HDL trên kit Altera DE2 FPGA (Cyclone II), xuất màn hình VGA 640×480 @ 60 Hz thời gian thực kèm hiển thị điểm số trên LED 7 đoạn và LED đỏ.",
-      visualHeading: "Giao diện game thực tế",
+      visualHeading: "Giao diện & Phần cứng",
       highlights: [
         "Bộ điều khiển VGA 25 MHz tự viết, dựng lưới 40×30 ô với vùng chơi 26×26 mượt mà ở 60 Hz.",
         "Máy trạng thái 5 trạng thái (MENU, PLAYING, PAUSE, GAME_OVER, WIN) kèm 4 mức độ khó và bẫy tĩnh.",
         "Tăng tốc động theo điểm số (5 Hz → 25 Hz), sinh mồi bằng LFSR 16-bit, Táo lớn (+3) và kỹ năng Khiên / Làm chậm qua bàn phím PS/2."
       ],
-      photoLabels: ["Màn hình chờ", "Màn chơi (Mức 2)", "Màn chơi (Mức 4)", "Màn hình thắng"]
+      photoLabels: ["Kit Altera DE2", "Màn hình chờ", "Màn chơi (Mức 2)", "Màn chơi (Mức 4)", "Màn hình thắng"]
     },
     type: "photos",
     photos: [
+      { src: "assets/snake-de2-kit.jpg", alt: "Altera DE2 FPGA Development Board" },
       { src: "assets/snake-menu.jpg", alt: "FPGA Snake — Start Menu" },
       { src: "assets/snake-level2.jpg", alt: "FPGA Snake — Level 2 Gameplay" },
       { src: "assets/snake-level4.jpg", alt: "FPGA Snake — Level 4 Gameplay" },
