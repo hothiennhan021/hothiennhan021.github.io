@@ -39,12 +39,12 @@ const i18n = {
     gameLq: "Arena of Valor (AoV)",
     projectsTitle: "Projects",
     catAi: "AI Workflows",
-    catFpga: "FPGA · Digital Design",
+    catFpga: "Digital Design",
     catStm: "Embedded · STM32",
     inspectCta: "View details →",
     projDesc: "Multi-model AI code review & orchestration skills for Google Antigravity and Claude Code.",
     snakeDesc:
-      "Verilog HDL Snake game with real-time 640×480 VGA display, 4 difficulty levels, and 7-segment telemetry on Altera DE2 FPGA.",
+      "Verilog HDL Snake game with real-time 640×480 VGA display, 4 difficulty levels, and 7-segment telemetry on Altera DE2.",
     stmDesc:
       'Bare-metal dodging game on STM32F429I-Discovery using onboard L3GD20 gyroscope, 2.4" TFT LCD (LTDC/SDRAM), and UART1 telemetry.',
     modalHighlights: "Highlights",
@@ -98,12 +98,12 @@ const i18n = {
     gameLq: "Liên Quân Mobile",
     projectsTitle: "Dự án",
     catAi: "Quy trình AI",
-    catFpga: "FPGA · Thiết kế mạch số",
+    catFpga: "Thiết kế mạch số",
     catStm: "Hệ thống nhúng · STM32",
     inspectCta: "Xem chi tiết →",
     projDesc: "Bộ Agent Skills điều phối & review code đa mô hình AI cho Google Antigravity và Claude Code.",
     snakeDesc:
-      "Game rắn săn mồi bằng Verilog HDL hiển thị VGA 640×480 thời gian thực, 4 mức độ khó và LED 7 đoạn trên kit Altera DE2 FPGA.",
+      "Game rắn săn mồi bằng Verilog HDL hiển thị VGA 640×480 thời gian thực, 4 mức độ khó và LED 7 đoạn trên kit Altera DE2.",
     stmDesc:
       'Game né cầu lửa chạy bare-metal trên kit STM32F429I-Discovery, dùng cảm biến L3GD20, màn hình TFT 2.4" (LTDC/SDRAM) và log UART1.',
     modalHighlights: "Điểm nổi bật",
@@ -161,13 +161,13 @@ const projectsData = {
   },
   "fpga-de2-snake-vga": {
     cat: "fpga",
-    title: "fpga-de2-snake-vga",
+    title: "de2-snake-vga",
     github: "https://github.com/hothiennhan021/fpga-de2-snake-vga",
     tags: ["Verilog HDL", "Altera DE2", "VGA 640×480", "5-State FSM", "16-bit LFSR", "PS/2"],
     en: {
-      category: "FPGA · Digital Design",
+      category: "Digital Design",
       summary:
-        "Hardware implementation of the classic Snake game written in Verilog HDL on the Altera DE2 FPGA (Cyclone II), driving a real-time 640×480 @ 60 Hz VGA display with on-board 7-segment and LED telemetry.",
+        "Hardware implementation of the classic Snake game written in Verilog HDL on the Altera DE2 (Cyclone II), driving a real-time 640×480 @ 60 Hz VGA display with on-board 7-segment and LED telemetry.",
       visualHeading: "Hardware & Game Screens",
       highlights: [
         "Custom 25 MHz VGA timing controller rendering a 40×30 tile grid with a 26×26 playable arena.",
@@ -177,9 +177,9 @@ const projectsData = {
       photoLabels: ["Altera DE2 Kit", "Start Menu", "Gameplay (Level 4)", "Victory Screen"]
     },
     vi: {
-      category: "FPGA · Thiết kế mạch số",
+      category: "Thiết kế mạch số",
       summary:
-        "Thiết kế phần cứng game Rắn săn mồi bằng Verilog HDL trên kit Altera DE2 FPGA (Cyclone II), xuất màn hình VGA 640×480 @ 60 Hz thời gian thực kèm hiển thị điểm số trên LED 7 đoạn và LED đỏ.",
+        "Thiết kế phần cứng game Rắn săn mồi bằng Verilog HDL trên kit Altera DE2 (Cyclone II), xuất màn hình VGA 640×480 @ 60 Hz thời gian thực kèm hiển thị điểm số trên LED 7 đoạn và LED đỏ.",
       visualHeading: "Giao diện & Phần cứng",
       highlights: [
         "Bộ điều khiển VGA 25 MHz tự viết, dựng lưới 40×30 ô với vùng chơi 26×26 mượt mà ở 60 Hz.",
@@ -190,10 +190,10 @@ const projectsData = {
     },
     type: "photos",
     photos: [
-      { src: "assets/snake-de2-kit.jpg", alt: "Altera DE2 FPGA Development Board — Live Hardware Demo" },
-      { src: "assets/snake-menu.jpg", alt: "FPGA Snake — Start Menu" },
-      { src: "assets/snake-level4.jpg", alt: "FPGA Snake — Level 4 Gameplay" },
-      { src: "assets/snake-win.jpg", alt: "FPGA Snake — Victory Screen" }
+      { src: "assets/snake-de2-kit.jpg", alt: "Altera DE2 Development Board — Live Hardware Demo" },
+      { src: "assets/snake-menu.jpg", alt: "DE2 Snake — Start Menu" },
+      { src: "assets/snake-level4.jpg", alt: "DE2 Snake — Level 4 Gameplay" },
+      { src: "assets/snake-win.jpg", alt: "DE2 Snake — Victory Screen" }
     ]
   },
   "stm32-gyro-dodge": {
