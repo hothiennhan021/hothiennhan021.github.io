@@ -1,5 +1,6 @@
 const i18n = {
   en: {
+    navHome: "Home",
     navProjects: "Projects",
     navSkills: "Skills",
     navAbout: "About",
@@ -53,6 +54,7 @@ const i18n = {
     }
   },
   vi: {
+    navHome: "Trang chủ",
     navProjects: "Dự án",
     navSkills: "Kỹ năng",
     navAbout: "Giới thiệu",
