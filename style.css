@@ -463,10 +463,81 @@ footer {
 
 /* ==================== HERO ==================== */
 .section-home {
-  min-height: 58vh;
+  min-height: calc(100vh - 4rem);
   display: flex;
   align-items: center;
   scroll-margin-top: 4rem;
+}
+
+.home-inner {
+  padding-top: 3.5rem;
+  padding-bottom: 3rem;
+  position: relative;
+}
+
+.section-divider {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 2.75rem 0;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.info-grid-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.info-card {
+  padding: 1.2rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.info-value {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.scroll-cue {
+  display: flex;
+  justify-content: center;
+  margin-top: 3.25rem;
+  opacity: 0.55;
+  transition: opacity 0.2s ease;
+}
+
+.scroll-cue:hover {
+  opacity: 1;
+}
+
+.scroll-cue-line {
+  width: 1px;
+  height: 2.5rem;
+  background: linear-gradient(180deg, var(--accent), transparent);
+}
+
+.edu-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.edu-bio {
+  margin: 0.25rem 0 0;
+  font-size: 0.96rem;
+  color: var(--text-body);
+}
+
+.interests-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
 }
 
 .hero-single {
@@ -1568,7 +1639,9 @@ footer {
 
   .projects-grid,
   .skills-grid,
-  .interests-row {
+  .interests-row,
+  .info-grid,
+  .info-grid-2 {
     grid-template-columns: 1fr;
   }
 

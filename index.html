@@ -44,7 +44,7 @@
   <main>
     <!-- ==================== HERO ==================== -->
     <section id="home" class="section-home">
-      <div class="container container-wide hero-single">
+      <div class="container container-wide home-inner">
         <div class="hero reveal">
           <h1 class="hero-title">Hi, I'm Nhan</h1>
 
@@ -55,10 +55,31 @@
           <div class="hero-actions">
             <a href="#projects" class="btn btn-primary">
               <span data-i18n="btnProjects">View Projects</span>
-              <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+              <span class="btn-arrow" aria-hidden="true">&darr;</span>
+            </a>
+            <a href="#about" class="btn btn-ghost">
+              <span data-i18n="btnAbout">About Me</span>
             </a>
           </div>
         </div>
+
+        <hr class="section-divider reveal" />
+
+        <div class="info-grid info-grid-2 reveal">
+          <div class="surface-card info-card">
+            <div class="label-caps" data-i18n="infoLocLabel">Location</div>
+            <div class="info-value">Ho Chi Minh City, Vietnam</div>
+          </div>
+
+          <div class="surface-card info-card">
+            <div class="label-caps" data-i18n="infoUniLabel">University</div>
+            <div class="info-value">UIT &middot; VNU-HCM</div>
+          </div>
+        </div>
+
+        <a href="#about" class="scroll-cue" aria-label="Scroll to About">
+          <span class="scroll-cue-line"></span>
+        </a>
       </div>
     </section>
 
@@ -71,33 +92,37 @@
           <div class="heading-line" aria-hidden="true"></div>
         </div>
 
-        <div class="about-grid">
-          <div class="about-text reveal">
-            <p class="about-lead" data-i18n="aboutLead">
-              Undergraduate in Computer Engineering at UIT.
-            </p>
+        <!-- Education -->
+        <div class="surface-card edu-card reveal">
+          <div class="edu-top">
+            <h3 class="label-caps" data-i18n="eduHeading">Education</h3>
           </div>
 
-          <div class="surface-card edu-card reveal">
-            <div class="edu-top">
-              <span class="project-cat" data-i18n="eduHeading">Education</span>
-            </div>
-            <h3 class="edu-school">University of Information Technology (UIT), VNU-HCM</h3>
+          <div class="edu-main">
+            <h4 class="edu-school">University of Information Technology (UIT), VNU-HCM</h4>
             <p class="edu-degree" data-i18n="eduDegree">Bachelor's Degree in Computer Engineering</p>
           </div>
+
+          <p class="edu-bio" data-i18n="eduBio">
+            Undergraduate in Computer Engineering at UIT.
+          </p>
         </div>
 
-        <!-- Interests (compact) -->
-        <div class="interests-row interests-single reveal">
-          <div class="surface-card interest-card">
-            <h4 class="interest-title" data-i18n="gamesTitle">Video Games</h4>
-            <p class="interest-desc" data-i18n="gamesDesc">Enjoying popular competitive and strategy games in my free time.</p>
-            <div class="tag-list">
-              <button type="button" class="tag-soft tag-interactive" onclick="toggleGame('lol', this)">League of Legends</button>
-              <button type="button" class="tag-soft tag-interactive" onclick="toggleGame('tft', this)">Teamfight Tactics</button>
-              <button type="button" class="tag-soft tag-interactive" onclick="toggleGame('lq', this)" data-i18n="gameLq">Arena of Valor (AoV)</button>
+        <!-- Interests -->
+        <div class="interests-section reveal">
+          <h3 class="label-caps" data-i18n="interestsHeading">Interests</h3>
+
+          <div class="interests-row interests-single">
+            <div class="surface-card interest-card">
+              <h4 class="interest-title" data-i18n="gamesTitle">Video Games</h4>
+              <p class="interest-desc" data-i18n="gamesDesc">Enjoying popular competitive and strategy games in my free time.</p>
+              <div class="tag-list">
+                <button type="button" class="tag-soft tag-interactive" onclick="toggleGame('lol', this)">League of Legends (LoL)</button>
+                <button type="button" class="tag-soft tag-interactive" onclick="toggleGame('tft', this)">Teamfight Tactics (TFT)</button>
+                <button type="button" class="tag-soft tag-interactive" onclick="toggleGame('lq', this)" data-i18n="gameLq">Arena of Valor (AoV)</button>
+              </div>
+              <div id="game-detail" class="reveal-detail hidden"></div>
             </div>
-            <div id="game-detail" class="reveal-detail hidden"></div>
           </div>
         </div>
       </div>
