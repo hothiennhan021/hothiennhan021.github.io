@@ -1,19 +1,31 @@
 const i18n = {
   en: {
-    navHome: "Home",
-    navAbout: "About",
     navProjects: "Projects",
+    navSkills: "Skills",
+    navAbout: "About",
+    navContact: "Contact",
+    heroStatus: "Open to Design Verification / RTL internships",
+    heroTagline: "Computer Engineering student at UIT, building digital hardware from Verilog RTL to bare-metal firmware.",
     btnProjects: "View Projects",
-    btnAbout: "About Me",
-    btnDownloadCv: "Download CV",
-    infoLocLabel: "Location",
-    infoUniLabel: "University",
-    infoLinksLabel: "Connect",
+    statGpa: "GPA at UIT",
+    statProjects: "Projects on GitHub",
+    statGrad: "Expected graduation",
+    featured: "Featured",
+    skillsTitle: "Tech Stack",
+    skHdl: "HDL & Digital Design",
+    skEda: "EDA & Simulation",
+    skLang: "Programming & Scripting",
+    skEnv: "Environment & Tools",
     aboutTitle: "About Me",
+    aboutLead: "I'm a Computer Engineering undergraduate at UIT (VNU-HCM) with a strong foundation in digital logic, RTL design and functional verification.",
+    aboutBody: "I enjoy taking a design all the way to real hardware — writing the Verilog, simulating it, and watching it run on an FPGA board or a microcontroller. I'm currently looking for a Design Verification or RTL internship.",
     eduHeading: "Education",
     eduDegree: "Bachelor's Degree in Computer Engineering",
-    eduBio: "Undergraduate in Computer Engineering at UIT.",
-    interestsHeading: "Interests",
+    courseHdl: "HDL",
+    courseVlsi: "VLSI Design",
+    courseEmb: "Embedded Systems",
+    contactTitle: "Let's build something on silicon.",
+    contactSub: "Open to Design Verification / RTL internships. The fastest way to reach me is email.",
     aiTitle: "Emerging Tech & Tools",
     aiDesc: "Exploring interesting new tools and modern workflows.",
     gamesTitle: "Video Games",
@@ -23,7 +35,7 @@ const i18n = {
     catAi: "AI Workflows",
     catFpga: "FPGA · Digital Design",
     catStm: "Embedded · STM32",
-    inspectCta: "Read review →",
+    inspectCta: "View details →",
     projDesc: "Multi-model AI code review & orchestration skills for Google Antigravity and Claude Code.",
     snakeDesc:
       "Verilog HDL Snake game with real-time 640×480 VGA display, 4 difficulty levels, and 7-segment telemetry on Altera DE2 FPGA.",
@@ -41,20 +53,32 @@ const i18n = {
     }
   },
   vi: {
-    navHome: "Trang chủ",
-    navAbout: "Giới thiệu",
     navProjects: "Dự án",
+    navSkills: "Kỹ năng",
+    navAbout: "Giới thiệu",
+    navContact: "Liên hệ",
+    heroStatus: "Đang tìm thực tập Design Verification / RTL",
+    heroTagline: "Sinh viên Kỹ thuật Máy tính tại UIT, thiết kế phần cứng số từ RTL Verilog đến firmware bare-metal.",
     btnProjects: "Xem Dự án",
-    btnAbout: "Về bản thân",
-    btnDownloadCv: "Tải CV",
-    infoLocLabel: "Khu vực",
-    infoUniLabel: "Trường học",
-    infoLinksLabel: "Kết nối",
+    statGpa: "GPA tại UIT",
+    statProjects: "Dự án trên GitHub",
+    statGrad: "Dự kiến tốt nghiệp",
+    featured: "Nổi bật",
+    skillsTitle: "Kỹ năng",
+    skHdl: "HDL & Thiết kế số",
+    skEda: "EDA & Mô phỏng",
+    skLang: "Lập trình & Scripting",
+    skEnv: "Môi trường & Công cụ",
     aboutTitle: "Về bản thân",
+    aboutLead: "Mình là sinh viên Kỹ thuật Máy tính tại UIT (ĐHQG-HCM), có nền tảng vững về logic số, thiết kế RTL và kiểm chứng chức năng.",
+    aboutBody: "Mình thích đưa một thiết kế đi đến tận phần cứng thật — viết Verilog, mô phỏng, rồi chạy trên kit FPGA hoặc vi điều khiển. Hiện mình đang tìm vị trí thực tập Design Verification hoặc RTL.",
     eduHeading: "Học vấn",
     eduDegree: "Cử nhân Kỹ thuật Máy tính",
-    eduBio: "Sinh viên Cử nhân Kỹ thuật Máy tính tại UIT.",
-    interestsHeading: "Sở thích & Quan tâm",
+    courseHdl: "Ngôn ngữ mô tả phần cứng",
+    courseVlsi: "Thiết kế VLSI",
+    courseEmb: "Hệ thống nhúng",
+    contactTitle: "Cùng xây dựng phần cứng nhé.",
+    contactSub: "Đang tìm thực tập Design Verification / RTL. Cách nhanh nhất để liên hệ là qua email.",
     aiTitle: "Công nghệ & Công cụ mới",
     aiDesc: "Hứng thú tìm hiểu và trải nghiệm các công nghệ, công cụ mới mẻ.",
     gamesTitle: "Trò chơi điện tử",
@@ -95,6 +119,7 @@ const skillImages = {
 
 const projectsData = {
   "ai-review-skills": {
+    cat: "ai",
     title: "ai-review-skills",
     github: "https://github.com/hothiennhan021/ai-review-skills",
     tags: ["Google Antigravity", "Claude Code", "Gemini", "Claude", "Codex"],
@@ -123,6 +148,7 @@ const projectsData = {
     type: "skills"
   },
   "fpga-de2-snake-vga": {
+    cat: "fpga",
     title: "fpga-de2-snake-vga",
     github: "https://github.com/hothiennhan021/fpga-de2-snake-vga",
     tags: ["Verilog HDL", "Altera DE2", "VGA 640×480", "5-State FSM", "16-bit LFSR", "PS/2"],
@@ -159,6 +185,7 @@ const projectsData = {
     ]
   },
   "stm32-gyro-dodge": {
+    cat: "embedded",
     title: "stm32-gyro-dodge",
     github: "https://github.com/hothiennhan021/stm32-gyro-dodge",
     tags: ["STM32F429", "C (Bare-metal)", "L3GD20 Gyro", "LTDC / SDRAM", "UART1"],
@@ -200,22 +227,13 @@ let activeGame = null;
 let activeSkill = "codex-review";
 let activeProjectId = null;
 
-function setTheme(themeName) {
-  document.documentElement.setAttribute("data-theme", themeName);
-  document.querySelectorAll("[data-theme-btn]").forEach((btn) => {
-    btn.classList.toggle("active", btn.getAttribute("data-theme-btn") === themeName);
-  });
-  try {
-    localStorage.setItem("portfolio-theme", themeName);
-  } catch (_) {}
-}
-
 function renderProjectModal() {
   if (!activeProjectId) return;
   const proj = projectsData[activeProjectId];
   const copy = proj[currentLang];
 
   document.getElementById("modal-category").textContent = copy.category;
+  document.querySelector("#project-modal .modal-panel").setAttribute("data-cat", proj.cat);
   document.getElementById("modal-title").textContent = proj.title;
   document.getElementById("modal-summary").textContent = copy.summary;
   document.getElementById("modal-visual-heading").textContent = copy.visualHeading;
@@ -267,7 +285,7 @@ function renderProjectModal() {
       .map(
         (p, idx) => `
         <button type="button" class="photo-tile" onclick="openLightbox('${p.src}', '${p.alt}')">
-          <img src="${p.src}" alt="${p.alt}" loading="lazy" />
+          <img src="${p.src}" alt="${p.alt}" />
           <span class="photo-label">${copy.photoLabels[idx]}</span>
         </button>
       `
@@ -451,13 +469,6 @@ function initAmbientGlow() {
 }
 
 window.addEventListener("DOMContentLoaded", () => {
-  try {
-    const savedTheme = localStorage.getItem("portfolio-theme");
-    if (savedTheme && ["sage", "ocean", "amber", "rose"].includes(savedTheme)) {
-      setTheme(savedTheme);
-    }
-  } catch (_) {}
-
   initScrollExperience();
   initAmbientGlow();
 });
