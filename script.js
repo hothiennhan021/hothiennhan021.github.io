@@ -39,7 +39,7 @@ const i18n = {
     gameLq: "Arena of Valor (AoV)",
     projectsTitle: "Projects",
     catAi: "AI Workflows",
-    catFpga: "Digital Design",
+    catFpga: "FPGA · DE2",
     catStm: "Embedded · STM32",
     inspectCta: "View details →",
     projDesc: "Multi-model AI code review & orchestration skills for Google Antigravity and Claude Code.",
@@ -98,7 +98,7 @@ const i18n = {
     gameLq: "Liên Quân Mobile",
     projectsTitle: "Dự án",
     catAi: "Quy trình AI",
-    catFpga: "Thiết kế mạch số",
+    catFpga: "FPGA · DE2",
     catStm: "Hệ thống nhúng · STM32",
     inspectCta: "Xem chi tiết →",
     projDesc: "Bộ Agent Skills điều phối & review code đa mô hình AI cho Google Antigravity và Claude Code.",
@@ -162,10 +162,10 @@ const projectsData = {
   "fpga-de2-snake-vga": {
     cat: "fpga",
     title: "de2-snake-vga",
-    github: "https://github.com/hothiennhan021/fpga-de2-snake-vga",
+    github: "https://github.com/hothiennhan021/de2-snake-vga",
     tags: ["Verilog HDL", "Altera DE2", "VGA 640×480", "5-State FSM", "16-bit LFSR", "PS/2"],
     en: {
-      category: "Digital Design",
+      category: "FPGA · DE2",
       summary:
         "Hardware implementation of the classic Snake game written in Verilog HDL on the Altera DE2 (Cyclone II), driving a real-time 640×480 @ 60 Hz VGA display with on-board 7-segment and LED telemetry.",
       visualHeading: "Hardware & Game Screens",
@@ -177,7 +177,7 @@ const projectsData = {
       photoLabels: ["Altera DE2 Kit", "Start Menu", "Gameplay (Level 4)", "Victory Screen"]
     },
     vi: {
-      category: "Thiết kế mạch số",
+      category: "FPGA · DE2",
       summary:
         "Thiết kế phần cứng game Rắn săn mồi bằng Verilog HDL trên kit Altera DE2 (Cyclone II), xuất màn hình VGA 640×480 @ 60 Hz thời gian thực kèm hiển thị điểm số trên LED 7 đoạn và LED đỏ.",
       visualHeading: "Giao diện & Phần cứng",
