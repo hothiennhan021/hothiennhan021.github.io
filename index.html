@@ -6,17 +6,16 @@
   <meta name="description" content="Ho Thien Nhan — Computer Engineering undergraduate at UIT, VNU-HCM." />
   <meta name="theme-color" content="#0A0D12" />
   <title>Ho Thien Nhan</title>
+  <link rel="stylesheet" href="style.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <script src="script.js" defer></script>
 </head>
 <body>
-  <!-- Background: engineering grid + hero glow -->
   <div class="grid-backdrop" aria-hidden="true"></div>
   <div class="ambient-glow" id="ambient-glow" aria-hidden="true"></div>
 
-  <!-- Sticky Header -->
   <header class="nav-bar">
     <div class="container nav-inner">
       <a href="#home" class="brand-link">
@@ -26,14 +25,14 @@
 
       <div class="nav-right">
         <nav class="nav-links" aria-label="Primary">
-          <a href="#home" class="nav-link" data-i18n="navHome">Home</a>
+          <a href="#home" class="nav-link active" data-i18n="navHome">Home</a>
           <a href="#about" class="nav-link" data-i18n="navAbout">About</a>
           <a href="#projects" class="nav-link" data-i18n="navProjects">Projects</a>
         </nav>
 
         <div class="lang-switch" role="group" aria-label="Language">
-          <button type="button" id="btn-en" class="lang-btn active" onclick="setLang('en')">EN</button>
-          <button type="button" id="btn-vi" class="lang-btn" onclick="setLang('vi')">VI</button>
+          <button type="button" id="btn-en" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" id="btn-vi" class="lang-btn" data-lang="vi" aria-pressed="false">VI</button>
         </div>
       </div>
     </div>
@@ -41,7 +40,6 @@
   </header>
 
   <main>
-    <!-- ==================== HERO ==================== -->
     <section id="home" class="section-home">
       <div class="container container-wide home-inner">
         <div class="hero reveal">
@@ -64,7 +62,7 @@
 
         <hr class="section-divider reveal" />
 
-        <div class="info-grid info-grid-2 reveal">
+        <div class="info-grid-2 reveal">
           <div class="surface-card info-card">
             <div class="label-caps" data-i18n="infoLocLabel">Location</div>
             <div class="info-value">Ho Chi Minh City, Vietnam</div>
@@ -82,7 +80,6 @@
       </div>
     </section>
 
-    <!-- ==================== ABOUT ==================== -->
     <section id="about" class="content-section">
       <div class="container container-wide section-stack">
         <div class="heading-row reveal">
@@ -91,7 +88,6 @@
           <div class="heading-line" aria-hidden="true"></div>
         </div>
 
-        <!-- Education -->
         <div class="surface-card edu-card reveal">
           <div class="edu-top">
             <h3 class="label-caps" data-i18n="eduHeading">Education</h3>
@@ -108,27 +104,25 @@
           </p>
         </div>
 
-        <!-- Interests -->
         <div class="interests-section reveal">
           <h3 class="label-caps" data-i18n="interestsHeading">Interests</h3>
 
-          <div class="interests-row interests-single">
+          <div class="interests-single">
             <div class="surface-card interest-card">
               <h4 class="interest-title" data-i18n="gamesTitle">Video Games</h4>
               <p class="interest-desc" data-i18n="gamesDesc">Enjoying popular competitive and strategy games in my free time.</p>
               <div class="tag-list">
-                <button type="button" class="tag-soft tag-interactive" onclick="toggleGame('lol', this)">League of Legends (LoL)</button>
-                <button type="button" class="tag-soft tag-interactive" onclick="toggleGame('tft', this)">Teamfight Tactics (TFT)</button>
-                <button type="button" class="tag-soft tag-interactive" onclick="toggleGame('lq', this)" data-i18n="gameLq">Arena of Valor (AoV)</button>
+                <button type="button" class="tag-soft tag-interactive" data-game="lol" aria-expanded="false" aria-controls="game-detail">League of Legends (LoL)</button>
+                <button type="button" class="tag-soft tag-interactive" data-game="tft" aria-expanded="false" aria-controls="game-detail">Teamfight Tactics (TFT)</button>
+                <button type="button" class="tag-soft tag-interactive" data-game="lq" data-i18n="gameLq" aria-expanded="false" aria-controls="game-detail">Arena of Valor (AoV)</button>
               </div>
-              <div id="game-detail" class="reveal-detail hidden"></div>
+              <div id="game-detail" class="reveal-detail hidden" aria-live="polite"></div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== PROJECTS ==================== -->
     <section id="projects" class="content-section">
       <div class="container container-wide section-stack">
         <div class="heading-row reveal">
@@ -138,10 +132,9 @@
         </div>
 
         <div class="projects-grid">
-          <!-- Featured: AI skills -->
-          <button type="button" class="project-card project-featured reveal" data-cat="ai" onclick="openProjectModal('ai-review-skills')">
+          <button type="button" class="project-card project-featured reveal" data-cat="ai" data-project-id="ai-review-skills">
             <div class="project-thumb thumb-diagram">
-              <img src="assets/skill-gemini-claude-codex.svg" alt="Tri-model review workflow diagram" loading="lazy" />
+              <img src="assets/skill-gemini-claude-codex.svg" alt="Tri-model review workflow diagram" width="940" height="232" loading="lazy" decoding="async" />
               <span class="thumb-badge" data-i18n="featured">Featured</span>
             </div>
             <div class="project-body">
@@ -163,10 +156,9 @@
             </div>
           </button>
 
-          <!-- Snake -->
-          <button type="button" class="project-card reveal" data-cat="fpga" onclick="openProjectModal('fpga-de2-snake-vga')">
+          <button type="button" class="project-card reveal" data-cat="fpga" data-project-id="fpga-de2-snake-vga">
             <div class="project-thumb">
-              <img src="assets/snake-de2-kit.jpg" alt="Altera DE2 board running the Snake game on a VGA monitor" loading="lazy" />
+              <img src="assets/snake-de2-kit.jpg" alt="Altera DE2 board running the Snake game on a VGA monitor" width="1920" height="1440" loading="lazy" decoding="async" />
             </div>
             <div class="project-body">
               <span class="project-cat" data-i18n="catFpga">FPGA · DE2</span>
@@ -189,10 +181,9 @@
             </div>
           </button>
 
-          <!-- STM32 -->
-          <button type="button" class="project-card reveal" data-cat="embedded" onclick="openProjectModal('stm32-gyro-dodge')">
+          <button type="button" class="project-card reveal" data-cat="embedded" data-project-id="stm32-gyro-dodge">
             <div class="project-thumb">
-              <img src="assets/stm32-gameplay.jpg" alt="STM32 Gyro Dodge gameplay on the STM32F429I-Discovery LCD" loading="lazy" />
+              <img src="assets/stm32-gameplay.jpg" alt="STM32 Gyro Dodge gameplay on the STM32F429I-Discovery LCD" width="610" height="811" loading="lazy" decoding="async" />
             </div>
             <div class="project-body">
               <span class="project-cat" data-i18n="catStm">Embedded · STM32</span>
@@ -224,15 +215,14 @@
     </div>
   </footer>
 
-  <!-- Project Review Modal -->
-  <div id="project-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title" onclick="closeProjectModal(event)">
+  <div id="project-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title" inert>
     <div class="modal-panel">
       <div class="modal-header">
         <div class="modal-header-text">
           <span id="modal-category" class="project-cat"></span>
           <h2 id="modal-title" class="modal-title"></h2>
         </div>
-        <button type="button" class="modal-close-btn" onclick="closeProjectModal()" aria-label="Close">&times;</button>
+        <button type="button" id="modal-close-btn" class="modal-close-btn" aria-label="Close">&times;</button>
       </div>
 
       <div id="modal-body" class="modal-body">
@@ -262,14 +252,11 @@
     </div>
   </div>
 
-  <!-- Lightbox -->
-  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Image preview" onclick="closeLightbox(event)">
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Image preview" inert>
     <div class="lightbox-inner">
-      <button type="button" class="lightbox-close" onclick="closeLightbox()" aria-label="Close preview">&times;</button>
-      <img id="lightbox-img" src="" alt="" />
+      <button type="button" id="lightbox-close-btn" class="lightbox-close" aria-label="Close preview">&times;</button>
+      <img id="lightbox-img" alt="" decoding="async" />
     </div>
   </div>
-
-  <script src="script.js"></script>
 </body>
 </html>
