@@ -202,7 +202,16 @@
           "Asynchronous TCP server (:8888) handling 15s MatchFound queue confirmation, 4-digit private rooms, dual 10-minute clocks, live chat, draw offers, rematches, and CSPRNG Email OTP auth.",
           "Post-game analysis window replaying UCI move history with Lichess Cloud Eval (plus Chess-API fallback), 4-tier move classification (Brilliant, Best, Mistake, Blunder), and best-move arrows."
         ],
-        photoLabels: ["Live Match (WPF)", "Cloud Engine Analysis", "6-Project TCP Architecture"],
+        photoLabels: [
+          "Dual-Client TCP Sync",
+          "Live Match & Chat",
+          "Checkmate & DB Log",
+          "15s Match Confirmation",
+          "Best-Move Cloud Arrow",
+          "Move Quality Stats",
+          "Elo Leaderboard",
+          "6-Project TCP Architecture"
+        ],
         tech: [
           ["C# · .NET 8 (6 Projects)", "Architecture", "Modular solution decoupling ChessLogic, ChessData, ChessClient, Server, ChessUI, and AccountUI."],
           ["Async TCP Sockets", "Networking", "UTF-8 line-framed protocol guarded by SemaphoreSlim write/session locks and delimiter sanitization."],
@@ -222,7 +231,16 @@
           "TCP Server bất đồng bộ (:8888) điều phối ghép trận ngẫu nhiên có xác nhận 15 giây, phòng riêng 4 chữ số, đồng hồ đôi 10 phút, chat trực tiếp, xin hòa, tái đấu và OTP Email chống vét cạn.",
           "Cửa sổ phân tích sau trận tái hiện biên bản UCI qua Lichess Cloud Eval (tự động chuyển dự phòng Chess-API), chấm 4 mức chất lượng nước đi (Xuất sắc, Tốt nhất, Sai lầm, Đi sót) và vẽ mũi tên gợi ý."
         ],
-        photoLabels: ["Bàn cờ trực tuyến (WPF)", "Phân tích nước đi đám mây", "Kiến trúc TCP 6 Project"],
+        photoLabels: [
+          "Đồng bộ 2 Client TCP",
+          "Ván đấu & Chat trực tiếp",
+          "Chiếu bí & Lưu kết quả",
+          "Xác nhận ghép trận 15s",
+          "Mũi tên gợi ý nước đi",
+          "Thống kê chất lượng nước",
+          "Bảng xếp hạng Elo",
+          "Kiến trúc TCP 6 Project"
+        ],
         tech: [
           ["C# · .NET 8 (6 Projects)", "Kiến trúc", "Tách biệt rõ ChessLogic, ChessData, ChessClient, Server, ChessUI và AccountUI trong một Solution."],
           ["Async TCP Sockets", "Mạng", "Giao thức đóng khung theo dòng UTF-8, đồng bộ luồng bằng SemaphoreSlim và chống tiêm ký tự phân tách."],
@@ -234,8 +252,13 @@
       },
       type: "photos",
       photos: [
-        ["kyvuong-gameplay.svg", "Kỳ Vương Online — Live WPF Multiplayer Match UI", 1200, 900],
-        ["kyvuong-analysis.svg", "Kỳ Vương Online — Post-Game Cloud Engine Analysis", 1200, 900],
+        ["kyvuong-dual-sync.webp", "Kỳ Vương Online — Real-time Dual-Client White/Black Sync & TCP Server Log", 1842, 1080],
+        ["kyvuong-gameplay.webp", "Kỳ Vương Online — Live WPF Match, Legal Move Highlights & Chat", 1536, 1045],
+        ["kyvuong-checkmate.webp", "Kỳ Vương Online — Checkmate Overlay & Database Persistence Log", 1536, 1045],
+        ["kyvuong-match-found.webp", "Kỳ Vương Online — 15-Second Matchmaking Confirmation Dialog", 1372, 883],
+        ["kyvuong-analysis-arrow.webp", "Kỳ Vương Online — Post-Game Analysis Board & Best-Move Suggestion Arrow", 1432, 937],
+        ["kyvuong-analysis-stats.webp", "Kỳ Vương Online — Lichess Cloud Eval Move Classification & Mate-in-1", 1531, 1080],
+        ["kyvuong-leaderboard.webp", "Kỳ Vương Online — Global Elo Rating Leaderboard", 1275, 974],
         ["kyvuong-arch.svg", "Kỳ Vương Online — 6-Project .NET 8 TCP Architecture", 1200, 900]
       ]
     },
