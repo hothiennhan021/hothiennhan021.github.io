@@ -53,22 +53,22 @@
   <g transform="translate(22, 54)">
     <rect x="0" y="0" width="204" height="58" rx="8" class="step"/>
     <use href="#icon-claude" x="10" y="11"/>
-    <text x="38" y="26" class="step-title">Phase 1: Review</text>
-    <text x="38" y="44" class="step-desc">Read-only initial audit</text>
+    <text x="38" y="26" class="step-title">1. Parallel Council</text>
+    <text x="38" y="44" class="step-desc">Claude + Codex scan together</text>
 
     <line x1="204" y1="29" x2="228" y2="29" class="conn"/>
 
     <rect x="230" y="0" width="204" height="58" rx="8" class="step"/>
     <use href="#icon-gemini" x="240" y="11"/>
-    <text x="268" y="26" class="step-title">Fix &amp; Verify</text>
-    <text x="268" y="44" class="step-desc">Batch fixes + local checks</text>
+    <text x="268" y="26" class="step-title">2. Ledger &amp; Fix</text>
+    <text x="268" y="44" class="step-desc">Deduplicate -&gt; batch fix</text>
 
     <line x1="434" y1="29" x2="458" y2="29" class="conn"/>
 
     <rect x="460" y="0" width="204" height="58" rx="8" class="step"/>
     <use href="#icon-codex" x="470" y="11"/>
-    <text x="498" y="26" class="step-title">Phase 2: Loop</text>
-    <text x="498" y="44" class="step-desc">Fixes P0/P1/P2 -&gt; APPROVED</text>
+    <text x="498" y="26" class="step-title">3. KV-Cached Loop</text>
+    <text x="498" y="44" class="step-desc">No-MCP stdin -&gt; APPROVED</text>
 
     <line x1="664" y1="29" x2="688" y2="29" class="conn"/>
 

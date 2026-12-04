@@ -125,14 +125,15 @@
   };
 
   const skillKeys = [
-    "codex-review",
-    "claude-codex-review",
+    "orchestrator",
+    "max-optimize",
     "gemini-claude-codex",
     "claude-anti",
-    "claude",
-    "codex",
     "claude-codex",
-    "max-optimize",
+    "codex",
+    "claude",
+    "codex-review",
+    "claude-codex-review",
     "skill-update",
     "agy-review"
   ];
@@ -150,39 +151,39 @@
       en: {
         category: "AI Workflows",
         summary:
-          "Custom Agent Skills for Google Antigravity and Claude Code combining Gemini, Claude, and Codex with strict read-only reviewers, clear role boundaries, and unattended execution.",
+          "Token-optimized Agent Skills for Google Antigravity and Claude Code combining Gemini, Claude, and Codex with adaptive Wave DAG routing, sharded review councils, Static-Prefix KV caching, and unattended overnight execution.",
         visualHeading: "Skill Workflows",
         highlights: [
-          "10 modular skills covering cascading perfection loops, solo Claude delegation, Claude-planned Codex builds, Gemini-directed Codex execution, and tri-model overnight pipelines.",
-          "Strict read-only reviewer roles with anti-spam and convergence guardrails.",
-          "Compact Markdown handoffs between architect, reviewer, and implementer."
+          "11 modular skills led by an adaptive Master Orchestrator (Tier S/M/L Wave DAGs), Sharded run_workflow Councils, parallel Claude+Codex review, and tri-model overnight pipelines.",
+          "4-layer token economy: 0-tool Claude brain calls (--tools \"\"), MCP-stripped ephemeral Codex, Static-Prefix 75%-90% KV-cache prompts, and shell-edge log compression.",
+          "Append-only ISSUES_LEDGER.md and monotonic non-regression ratchets preventing false-positive re-litigation and A->B->A oscillation."
         ],
         tech: [
-          ["Antigravity & Claude Code", "Host IDE", "Loads modular SKILL.md instructions, slash commands, and multi-agent toolchains."],
-          ["Gemini (Native Agent)", "Orchestrator", "Drives fast workspace context relay, native execution loops, and adversarial subagent checks."],
-          ["Claude CLI (claude -p)", "Architect", "Runs headless architectural planning (PLAN_PROMPT.md) and strict read-only code audits."],
-          ["Codex CLI (exec / review)", "Worker & Audit", "Executes sandboxed workspace-write implementations and independent read-only diff reviews."],
-          ["Antigravity CLI & PowerShell", "Automation", "Powers read-only agy -p reviews inside Claude Code and unattended overnight-runner.ps1 loops."],
-          ["Markdown State (.ai-workflow)", "Protocol", "Persists compact specs, execution digests, and monotonic non-regression gates across rounds."]
+          ["Antigravity & run_workflow", "Host & DAG", "Executes parallel branch/worktree waves, sharded JSON-schema councils, and tiered subagent firewalls."],
+          ["Gemini (Native Agent)", "Orchestrator", "Routes Tier S/M/L tasks, slices context under 40k tokens, and compresses build/test logs."],
+          ["Claude CLI (claude -p)", "Architect", "Runs 0-tool pure-brain specs (--tools \"\") and KV-cached read-only code rulings."],
+          ["Codex CLI (exec / review)", "Worker & Audit", "Executes ephemeral MCP-stripped implementations, --worktree waves, and parallel diff audits."],
+          ["Antigravity CLI & PowerShell", "Automation", "Powers structured --json-schema agy reviews and pre-flight overnight-runner.ps1 v2 loops."],
+          ["Static-Prefix + ISSUES_LEDGER", "Protocol", "Preserves 75%-90% prefix KV cache across rounds while tracking every finding to convergence."]
         ]
       },
       vi: {
         category: "Quy trình AI",
         summary:
-          "Bộ Agent Skills tùy biến cho Google Antigravity và Claude Code, phối hợp Gemini, Claude và Codex với cơ chế reviewer chỉ đọc, phân vai rõ ràng và hỗ trợ chạy tự động.",
+          "Bộ 11 Agent Skills tối ưu token cho Google Antigravity và Claude Code, phối hợp Gemini, Claude và Codex với điều phối DAG theo Wave, hội đồng kiểm định phân mảnh, Static-Prefix KV Cache và chạy tự động xuyên đêm.",
         visualHeading: "Sơ đồ từng Skill",
         highlights: [
-          "10 skill chuyên biệt: từ vòng lặp tối ưu tuyệt đối phân cấp model, gọi Claude trọn gói, Claude lập kế hoạch cho Codex đến pipeline 3 mô hình chạy xuyên đêm.",
-          "Cơ chế reviewer chỉ đọc nghiêm ngặt, chống lặp vô ích và đảm bảo hội tụ.",
-          "Trao đổi ngắn gọn qua báo cáo Markdown giữa các vai trò thiết kế, review và thực thi."
+          "11 skill chuyên biệt dẫn đầu bởi Master Orchestrator (phân tầng Tier S/M/L & chạy Wave song song), hội đồng Sharded Council trên max-optimize, review kép song song và pipeline 3 mô hình chạy đêm.",
+          "4 tầng tiết kiệm token sâu: Claude 0-tool (--tools \"\"), Codex tắt MCP thừa (--ephemeral), cấu trúc prompt Static-Prefix giữ 75%–90% KV Cache và lọc nén log tại biên Shell.",
+          "Sổ cái chỉ-nối-thêm ISSUES_LEDGER.md kết hợp chốt chặn chống tụt lùi, triệt tiêu bắt lặp lỗi giả và dao động A->B->A."
         ],
         tech: [
-          ["Antigravity & Claude Code", "Nền tảng", "Nạp trực tiếp các bộ quy tắc SKILL.md, slash command và chuỗi công cụ đa tác tử."],
-          ["Gemini (Native Agent)", "Điều phối", "Chuyển tiếp ngữ cảnh gọn nhẹ, thực thi trực tiếp và đối chiếu chéo qua subagent độc lập."],
-          ["Claude CLI (claude -p)", "Kiến trúc", "Khởi tạo đặc tả thiết kế (PLAN_PROMPT.md) và kiểm toán mã nguồn ở chế độ chỉ đọc nghiêm ngặt."],
-          ["Codex CLI (exec / review)", "Thực thi", "Triển khai code trong sandbox workspace-write và kiểm toán bản sửa độc lập chỉ đọc."],
-          ["Antigravity CLI & PowerShell", "Tự động hóa", "Chạy agy -p review chỉ đọc từ Claude Code và kịch bản overnight-runner.ps1 xuyên đêm."],
-          ["Markdown (.ai-workflow)", "Giao thức", "Lưu đặc tả ngắn gọn, báo cáo vòng lặp và chốt chặn chống hồi quy giữa các mô hình."]
+          ["Antigravity & run_workflow", "Nền tảng & DAG", "Thực thi Wave song song cô lập nhánh, hội đồng kiểm định ép JSON Schema và tường lửa subagent."],
+          ["Gemini (Native Agent)", "Điều phối", "Phân loại độ khó Tier S/M/L, cắt lát ngữ cảnh giữ luồng chính < 40k token và nén log kiểm thử."],
+          ["Claude CLI (claude -p)", "Kiến trúc", "Chạy chế độ não thuần 0-tool (--tools \"\") lập đặc tả và phán quyết review giữ trọn KV Cache."],
+          ["Codex CLI (exec / review)", "Thực thi", "Triển khai code --ephemeral tắt MCP thừa, hỗ trợ --worktree song song và kiểm toán diff độc lập."],
+          ["Antigravity CLI & PowerShell", "Tự động hóa", "Chạy agy -p --json-schema gọn nhẹ từ Claude Code và overnight-runner.ps1 v2 có chống kẹt."],
+          ["Static-Prefix + ISSUES_LEDGER", "Giao thức", "Giữ 75%–90% giảm giá KV Cache qua các vòng lặp và khóa trạng thái từng lỗi tới khi hội tụ."]
         ]
       },
       type: "skills"

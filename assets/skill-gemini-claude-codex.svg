@@ -53,23 +53,23 @@
 
   <g transform="translate(22, 54)">
     <rect x="0" y="0" width="204" height="58" rx="8" class="step"/>
-    <use href="#icon-gemini" x="10" y="10"/>
-    <text x="38" y="25" class="step-title">1. Refine Prompt</text>
-    <text x="38" y="44" class="step-desc">Writes REQUIREMENTS.md</text>
+    <use href="#icon-claude" x="10" y="10"/>
+    <text x="38" y="25" class="step-title">1. 0-Tool Plan</text>
+    <text x="38" y="44" class="step-desc">--tools "" -&gt; PLAN_PROMPT.md</text>
 
     <line x1="204" y1="29" x2="228" y2="29" class="conn"/>
 
     <rect x="230" y="0" width="204" height="58" rx="8" class="step"/>
     <use href="#icon-codex" x="240" y="10"/>
-    <text x="268" y="25" class="step-title">2. Repo Digest</text>
-    <text x="268" y="44" class="step-desc">PROJECT_SUMMARY.md</text>
+    <text x="268" y="25" class="step-title">2. Low-Effort Scout</text>
+    <text x="268" y="44" class="step-desc">No-MCP ephemeral SUMMARY.md</text>
 
     <line x1="434" y1="29" x2="458" y2="29" class="conn"/>
 
     <rect x="460" y="0" width="204" height="58" rx="8" class="step"/>
     <use href="#icon-claude" x="470" y="10"/>
-    <text x="498" y="25" class="step-title">3. Design Spec</text>
-    <text x="498" y="44" class="step-desc">Reads .md only -&gt; M1..Mk</text>
+    <text x="498" y="25" class="step-title">3. Wave Spec</text>
+    <text x="498" y="44" class="step-desc">Static-Prefix M1..Mk + rules</text>
 
     <line x1="664" y1="29" x2="688" y2="29" class="conn"/>
 

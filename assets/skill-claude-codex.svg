@@ -56,14 +56,14 @@
 
     <rect x="460" y="0" width="204" height="58" rx="8" class="step"/>
     <use href="#icon-claude" x="470" y="11"/>
-    <text x="498" y="26" class="step-title">3. Dual Review</text>
-    <text x="498" y="44" class="step-desc">Claude + Codex audit [P0]-[P2]</text>
+    <text x="498" y="26" class="step-title">3. Parallel Review</text>
+    <text x="498" y="44" class="step-desc">Claude || Codex (-50% wait)</text>
 
     <line x1="664" y1="29" x2="688" y2="29" class="conn"/>
 
     <rect x="690" y="0" width="206" height="58" rx="8" class="step"/>
     <use href="#icon-codex" x="700" y="11"/>
-    <text x="728" y="26" class="step-title">4. Fix &amp; Converge</text>
+    <text x="728" y="26" class="step-title">4. Ledger &amp; Fix</text>
     <text x="728" y="44" class="step-desc">Loops until both APPROVED</text>
   </g>
 </svg>
