@@ -22,10 +22,13 @@
       gameLq: "Arena of Valor (AoV)",
       projectsTitle: "Projects",
       catAi: "AI Workflows",
+      catNet: "Networked · .NET 8",
       catFpga: "FPGA · DE2",
       catStm: "Embedded · STM32",
       inspectCta: "View details & tech →",
       projDesc: "Multi-model AI code review & orchestration skills for Google Antigravity and Claude Code.",
+      kyvuongDesc:
+        "Multiplayer online Chess desktop platform in C# (.NET 8) with authoritative TCP sockets, Elo matchmaking, SQL Server accounts, and cloud engine analysis.",
       snakeDesc:
         "Verilog HDL Snake game with real-time 640×480 VGA display, 4 difficulty levels, and 7-segment telemetry on Altera DE2.",
       stmDesc:
@@ -52,7 +55,11 @@
         ps2: "Hardware shift-register decoder for PS/2 keyboard controls & skills.",
         stm32: "180 MHz ARM Cortex-M4F MCU driving bare-metal game loop & LCD.",
         barec: "Direct HAL/register firmware in C with deterministic 20 ms frame timing.",
-        l3gd20: "3-axis SPI5 MEMS gyroscope (±500 dps) with 4°/s deadzone filtering."
+        l3gd20: "3-axis SPI5 MEMS gyroscope (±500 dps) with 4°/s deadzone filtering.",
+        dotnet8: "6-project C# / .NET 8 solution separating domain logic, TCP transport, server, SQL data, and UI.",
+        wpf: "WPF game board & engine analysis views paired with a WinForms auth, lobby, and friend client.",
+        tcpsock: "Line-framed UTF-8 asynchronous TCP protocol with server-side move validation & SemaphoreSlim locks.",
+        mssql: "SQL Server persistence with BCrypt password hashing, OTP verification, Elo ratings, and avatars."
       }
     },
     vi: {
@@ -75,10 +82,13 @@
       gameLq: "Liên Quân Mobile",
       projectsTitle: "Dự án",
       catAi: "Quy trình AI",
+      catNet: "Lập trình mạng · .NET 8",
       catFpga: "FPGA · DE2",
       catStm: "Hệ thống nhúng · STM32",
       inspectCta: "Xem chi tiết & công nghệ →",
       projDesc: "Bộ Agent Skills điều phối & review code đa mô hình AI cho Google Antigravity và Claude Code.",
+      kyvuongDesc:
+        "Nền tảng Cờ vua trực tuyến nhiều người chơi bằng C# (.NET 8) với TCP Socket Server, ghép trận Elo, quản lý tài khoản SQL Server và phân tích ván đấu đám mây.",
       snakeDesc:
         "Game rắn săn mồi bằng Verilog HDL hiển thị VGA 640×480 thời gian thực, 4 mức độ khó và LED 7 đoạn trên kit Altera DE2.",
       stmDesc:
@@ -105,7 +115,11 @@
         ps2: "Mạch thanh ghi dịch giải mã tín hiệu bàn phím PS/2 và kỹ năng trong game.",
         stm32: "Vi điều khiển ARM Cortex-M4F 180 MHz chạy vòng lặp game và quét LCD.",
         barec: "Firmware C chạy trực tiếp trên HAL/thanh ghi với chu kỳ khung hình 20 ms.",
-        l3gd20: "Con quay hồi chuyển 3 trục SPI5 (±500 dps) tích hợp lọc vùng chết 4°/s."
+        l3gd20: "Con quay hồi chuyển 3 trục SPI5 (±500 dps) tích hợp lọc vùng chết 4°/s.",
+        dotnet8: "Solution C# / .NET 8 gồm 6 project tách biệt engine cờ vua, mạng TCP, server, dữ liệu SQL và giao diện.",
+        wpf: "Bàn cờ & cửa sổ phân tích WPF kết hợp sảnh chờ, xác thực OTP và bạn bè trên WinForms.",
+        tcpsock: "Giao thức TCP bất đồng bộ đóng khung theo dòng UTF-8, kiểm tra nước đi hợp lệ tại Server.",
+        mssql: "Lưu trữ SQL Server băm mật khẩu BCrypt, xếp hạng Elo (K=32), bảng xếp hạng và ảnh đại diện."
       }
     }
   };
@@ -172,6 +186,57 @@
         ]
       },
       type: "skills"
+    },
+    "ky-vuong-online": {
+      cat: "net",
+      title: "ky-vuong-online",
+      github: "https://github.com/hothiennhan021/ky-vuong-online",
+      en: {
+        category: "Networked · .NET 8",
+        summary:
+          "Multiplayer desktop Chess platform built across a 6-project C# / .NET 8 solution, pairing an authoritative asynchronous TCP socket server and full FIDE chess engine with WPF/WinForms interfaces, SQL Server Elo rankings, and post-game cloud engine analysis.",
+        visualHeading: "Gameplay, Analysis & Architecture",
+        highlights: [
+          "Full FIDE rule engine (ChessLogic) enforcing pin/check legality, KQkq castling rights, En Passant, 4-piece promotion, threefold repetition, and 50-move draws on both client and server.",
+          "Asynchronous TCP server (:8888) handling 15s MatchFound queue confirmation, 4-digit private rooms, dual 10-minute clocks, live chat, draw offers, rematches, and CSPRNG Email OTP auth.",
+          "Post-game analysis window replaying UCI move history with Lichess Cloud Eval (plus Chess-API fallback), 4-tier move classification (Brilliant, Best, Mistake, Blunder), and best-move arrows."
+        ],
+        photoLabels: ["Live Match (WPF)", "Cloud Engine Analysis", "6-Project TCP Architecture"],
+        tech: [
+          ["C# · .NET 8 (6 Projects)", "Architecture", "Modular solution decoupling ChessLogic, ChessData, ChessClient, Server, ChessUI, and AccountUI."],
+          ["Async TCP Sockets", "Networking", "UTF-8 line-framed protocol guarded by SemaphoreSlim write/session locks and delimiter sanitization."],
+          ["ChessLogic FIDE Engine", "Domain Core", "Generates legal moves, syncs FEN/UCI & KQkq castling state, and detects checkmate and draw rules."],
+          ["WPF & WinForms Hybrid UI", "Desktop UI", "Perspective-flipped WPF chessboard & analysis views launched from a WinForms lobby & friend manager."],
+          ["SQL Server & BCrypt", "Persistence", "Stores BCrypt password hashes, K=32 Elo ratings, play-time stats, friend graphs, and 2 MB avatars."],
+          ["Lichess Cloud Eval & SMTP", "Integrations", "Queries Stockfish cloud evaluations with automatic fallback and sends TLS 587 Email OTP codes."]
+        ]
+      },
+      vi: {
+        category: "Lập trình mạng · .NET 8",
+        summary:
+          "Nền tảng Cờ vua trực tuyến nhiều người chơi trên Desktop gồm 6 project C# / .NET 8, kết hợp TCP Socket Server bất đồng bộ kiểm tra luật FIDE tại máy chủ, giao diện WPF/WinForms, xếp hạng Elo trên SQL Server và phân tích ván đấu sau trận.",
+        visualHeading: "Bàn cờ, Phân tích & Kiến trúc",
+        highlights: [
+          "Engine luật cờ vua FIDE đầy đủ (ChessLogic): lọc nước đi hợp lệ khi bị ghim/chiếu, đồng bộ quyền nhập thành KQkq, bắt tốt qua đường, phong cấp 4 quân, lặp thế cờ 3 lần và luật 50 nước.",
+          "TCP Server bất đồng bộ (:8888) điều phối ghép trận ngẫu nhiên có xác nhận 15 giây, phòng riêng 4 chữ số, đồng hồ đôi 10 phút, chat trực tiếp, xin hòa, tái đấu và OTP Email chống vét cạn.",
+          "Cửa sổ phân tích sau trận tái hiện biên bản UCI qua Lichess Cloud Eval (tự động chuyển dự phòng Chess-API), chấm 4 mức chất lượng nước đi (Xuất sắc, Tốt nhất, Sai lầm, Đi sót) và vẽ mũi tên gợi ý."
+        ],
+        photoLabels: ["Bàn cờ trực tuyến (WPF)", "Phân tích nước đi đám mây", "Kiến trúc TCP 6 Project"],
+        tech: [
+          ["C# · .NET 8 (6 Projects)", "Kiến trúc", "Tách biệt rõ ChessLogic, ChessData, ChessClient, Server, ChessUI và AccountUI trong một Solution."],
+          ["Async TCP Sockets", "Mạng", "Giao thức đóng khung theo dòng UTF-8, đồng bộ luồng bằng SemaphoreSlim và chống tiêm ký tự phân tách."],
+          ["ChessLogic FIDE Engine", "Luật cờ", "Sinh nước đi hợp lệ, chuyển đổi FEN/UCI, đồng bộ quyền nhập thành KQkq và phát hiện chiếu bí / hòa cờ."],
+          ["WPF & WinForms UI", "Giao diện", "Bàn cờ xoay góc nhìn Trắng/Đen và phân tích trên WPF kết hợp sảnh chờ, OTP và bạn bè trên WinForms."],
+          ["SQL Server & BCrypt", "Dữ liệu", "Lưu mật khẩu băm BCrypt, tính điểm Elo (K=32), thống kê thời gian chơi, danh sách bạn bè và Avatar 2 MB."],
+          ["Lichess Cloud Eval & SMTP", "Tích hợp", "Chấm điểm thế cờ bằng Stockfish đám mây kèm cơ chế fallback và gửi mã xác thực OTP qua TLS 587."]
+        ]
+      },
+      type: "photos",
+      photos: [
+        ["kyvuong-gameplay.svg", "Kỳ Vương Online — Live WPF Multiplayer Match UI", 1200, 900],
+        ["kyvuong-analysis.svg", "Kỳ Vương Online — Post-Game Cloud Engine Analysis", 1200, 900],
+        ["kyvuong-arch.svg", "Kỳ Vương Online — 6-Project .NET 8 TCP Architecture", 1200, 900]
+      ]
     },
     "fpga-de2-snake-vga": {
       cat: "fpga",

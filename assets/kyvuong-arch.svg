@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-label="Kỳ Vương Online — 6-Project .NET 8 Client-Server Architecture">
+  <defs>
+    <linearGradient id="bgArch" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1018"/>
+      <stop offset="100%" stop-color="#111927"/>
+    </linearGradient>
+    <marker id="arrCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#5cc8dc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#52d1a0"/>
+    </marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#dfb26b"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="900" fill="url(#bgArch)"/>
+
+  <text x="600" y="132" text-anchor="middle" fill="#e6edf5" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="24" font-weight="700">Kỳ Vương Online — 6-Project .NET 8 Architecture</text>
+  <text x="600" y="160" text-anchor="middle" fill="#8fa0b5" font-family="JetBrains Mono, Consolas, monospace" font-size="13">AccountUI.sln · Async UTF-8 TCP Sockets · FIDE Engine · SQL Server Elo (K=32)</text>
+
+  <!-- Client Tier (Left) -->
+  <rect x="92" y="198" width="320" height="584" rx="14" fill="#131923" stroke="#2c3a4f" stroke-width="1.5"/>
+  <text x="118" y="232" fill="#52d1a0" font-family="JetBrains Mono, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.5">DESKTOP CLIENT (.NET 8 WINDOWS)</text>
+
+  <rect x="116" y="254" width="272" height="142" rx="10" fill="#182232" stroke="#52d1a0" stroke-opacity="0.45"/>
+  <text x="136" y="284" fill="#ffffff" font-family="JetBrains Mono, Consolas, monospace" font-size="15" font-weight="700">AccountUI (WinForms)</text>
+  <text x="136" y="310" fill="#aebac9" font-family="Segoe UI, sans-serif" font-size="13">• Login / OTP Signup / Recovery</text>
+  <text x="136" y="334" fill="#aebac9" font-family="Segoe UI, sans-serif" font-size="13">• Lobby: Random Queue &amp; 4-Digit Room</text>
+  <text x="136" y="358" fill="#aebac9" font-family="Segoe UI, sans-serif" font-size="13">• 15s MatchFound Dialog &amp; Friends</text>
+
+  <rect x="116" y="418" width="272" height="162" rx="10" fill="#182232" stroke="#5cc8dc" stroke-opacity="0.5"/>
+  <text x="136" y="448" fill="#ffffff" font-family="JetBrains Mono, Consolas, monospace" font-size="15" font-weight="700">ChessUI (WPF)</text>
+  <text x="136" y="474" fill="#aebac9" font-family="Segoe UI, sans-serif" font-size="13">• Flipped White/Black 8×8 Board</text>
+  <text x="136" y="498" fill="#aebac9" font-family="Segoe UI, sans-serif" font-size="13">• Dual Clocks, Chat, Draw/Rematch</text>
+  <text x="136" y="522" fill="#aebac9" font-family="Segoe UI, sans-serif" font-size="13">• Post-Game Analysis &amp; Best Arrow</text>
+  <text x="136" y="546" fill="#aebac9" font-family="Segoe UI, sans-serif" font-size="13">• Elo Profile, Avatars &amp; Leaderboard</text>
+
+  <rect x="116" y="602" width="272" height="154" rx="10" fill="#182232" stroke="#aba0f3" stroke-opacity="0.5"/>
+  <text x="136" y="632" fill="#ffffff" font-family="JetBrains Mono, Consolas, monospace" font-size="15" font-weight="700">ChessClient</text>
+  <text x="136" y="658" fill="#aebac9" font-family="Segoe UI, sans-serif" font-size="13">• NetworkClient + SemaphoreSlim</text>
+  <text x="136" y="682" fill="#aebac9" font-family="Segoe UI, sans-serif" font-size="13">• Bounded ConcurrentQueue Stream</text>
+  <text x="136" y="706" fill="#aebac9" font-family="Segoe UI, sans-serif" font-size="13">• ServerConfig (Env / appsettings)</text>
+
+  <!-- Center Tier: Server + Shared ChessLogic -->
+  <rect x="466" y="198" width="320" height="352" rx="14" fill="#131923" stroke="#5cc8dc" stroke-opacity="0.55" stroke-width="1.5"/>
+  <text x="492" y="232" fill="#5cc8dc" font-family="JetBrains Mono, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.5">AUTHORITATIVE TCP SERVER (:8888)</text>
+
+  <rect x="490" y="254" width="272" height="272" rx="10" fill="#182232" stroke="#364863"/>
+  <text x="510" y="284" fill="#ffffff" font-family="JetBrains Mono, Consolas, monospace" font-size="15" font-weight="700">Server (MyTcpServer)</text>
+  <text x="510" y="312" fill="#aebac9" font-family="Segoe UI, sans-serif" font-size="13">• GameManager Matchmaking &amp; Rooms</text>
+  <text x="510" y="338" fill="#aebac9" font-family="Segoe UI, sans-serif" font-size="13">• GameSession Lock + ChessTimer</text>
+  <text x="510" y="364" fill="#aebac9" font-family="Segoe UI, sans-serif" font-size="13">• Server-Side Move &amp; Draw Validation</text>
+  <text x="510" y="390" fill="#aebac9" font-family="Segoe UI, sans-serif" font-size="13">• CSPRNG Email OTP (5-Try Lockout)</text>
+  <text x="510" y="416" fill="#aebac9" font-family="Segoe UI, sans-serif" font-size="13">• Redacted Protocol Audit Logging</text>
+  <text x="510" y="442" fill="#aebac9" font-family="Segoe UI, sans-serif" font-size="13">• Single-Session Duplicate Guard</text>
+  <text x="510" y="468" fill="#86efac" font-family="JetBrains Mono, Consolas, monospace" font-size="11.5">UPDATE|board|turn|w|b|ep|KQkq</text>
+
+  <rect x="466" y="576" width="320" height="206" rx="14" fill="#131923" stroke="#dfb26b" stroke-opacity="0.55" stroke-width="1.5"/>
+  <text x="492" y="608" fill="#dfb26b" font-family="JetBrains Mono, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.5">SHARED FIDE DOMAIN ENGINE</text>
+  <text x="492" y="638" fill="#ffffff" font-family="JetBrains Mono, Consolas, monospace" font-size="15" font-weight="700">ChessLogic</text>
+  <text x="492" y="666" fill="#aebac9" font-family="Segoe UI, sans-serif" font-size="13">• LegalMovesForPiece &amp; Pin/Check Filter</text>
+  <text x="492" y="690" fill="#aebac9" font-family="Segoe UI, sans-serif" font-size="13">• CastleKS/QS, En Passant, 4x Promo</text>
+  <text x="492" y="714" fill="#aebac9" font-family="Segoe UI, sans-serif" font-size="13">• 3-Fold Repetition &amp; 50-Move Rule</text>
+  <text x="492" y="738" fill="#aebac9" font-family="Segoe UI, sans-serif" font-size="13">• FEN &amp; UCI Serialization</text>
+
+  <!-- Data & Cloud Tier (Right) -->
+  <rect x="840" y="198" width="268" height="352" rx="14" fill="#131923" stroke="#2c3a4f" stroke-width="1.5"/>
+  <text x="864" y="232" fill="#aba0f3" font-family="JetBrains Mono, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.5">PERSISTENCE &amp; SMTP</text>
+
+  <rect x="862" y="254" width="224" height="176" rx="10" fill="#182232" stroke="#aba0f3" stroke-opacity="0.45"/>
+  <text x="880" y="284" fill="#ffffff" font-family="JetBrains Mono, Consolas, monospace" font-size="15" font-weight="700">ChessData + SQL</text>
+  <text x="880" y="310" fill="#aebac9" font-family="Segoe UI, sans-serif" font-size="12.5">• BCrypt Password Hashing</text>
+  <text x="880" y="334" fill="#aebac9" font-family="Segoe UI, sans-serif" font-size="12.5">• Elo Rating (K = 32)</text>
+  <text x="880" y="358" fill="#aebac9" font-family="Segoe UI, sans-serif" font-size="12.5">• Friends &amp; Top Leaderboard</text>
+  <text x="880" y="382" fill="#aebac9" font-family="Segoe UI, sans-serif" font-size="12.5">• Binary Avatar Storage</text>
+
+  <rect x="862" y="446" width="224" height="80" rx="10" fill="#182232" stroke="#364863"/>
+  <text x="880" y="476" fill="#ffffff" font-family="JetBrains Mono, Consolas, monospace" font-size="14" font-weight="700">SMTP OTP Service</text>
+  <text x="880" y="502" fill="#aebac9" font-family="Segoe UI, sans-serif" font-size="12.5">• TLS 587 Gmail App Auth</text>
+
+  <rect x="840" y="576" width="268" height="206" rx="14" fill="#131923" stroke="#52d1a0" stroke-opacity="0.45" stroke-width="1.5"/>
+  <text x="864" y="608" fill="#52d1a0" font-family="JetBrains Mono, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.5">CLOUD ANALYSIS API</text>
+  <text x="864" y="640" fill="#ffffff" font-family="JetBrains Mono, Consolas, monospace" font-size="14.5" font-weight="700">Lichess Cloud Eval</text>
+  <text x="864" y="668" fill="#aebac9" font-family="Segoe UI, sans-serif" font-size="12.5">• Primary Stockfish PV / CP / Mate</text>
+  <text x="864" y="694" fill="#aebac9" font-family="Segoe UI, sans-serif" font-size="12.5">• Automatic Chess-API.com Fallback</text>
+  <text x="864" y="720" fill="#aebac9" font-family="Segoe UI, sans-serif" font-size="12.5">• 4-Tier Move Classifier (!! ★ ? ??)</text>
+
+  <!-- Connector Arrows -->
+  <line x1="392" y1="676" x2="486" y2="430" stroke="#5cc8dc" stroke-width="2.4" marker-start="url(#arrCyan)" marker-end="url(#arrCyan)"/>
+  <line x1="762" y1="344" x2="858" y2="344" stroke="#52d1a0" stroke-width="2.4" marker-start="url(#arrGreen)" marker-end="url(#arrGreen)"/>
+  <line x1="762" y1="486" x2="858" y2="486" stroke="#5cc8dc" stroke-width="2.2" marker-end="url(#arrCyan)"/>
+  <line x1="626" y1="530" x2="626" y2="572" stroke="#dfb26b" stroke-width="2.4" marker-end="url(#arrAmber)"/>
+  <line x1="392" y1="534" x2="462" y2="650" stroke="#dfb26b" stroke-width="2.2" stroke-dasharray="5,4" marker-end="url(#arrAmber)"/>
+  <path d="M 388 498 C 430 498, 430 806, 974 806 L 974 786" fill="none" stroke="#52d1a0" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#arrGreen)"/>
+</svg>

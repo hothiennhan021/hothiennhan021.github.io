@@ -1,0 +1,219 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-label="Kỳ Vương Online — Live WPF Multiplayer Match UI">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1018"/>
+      <stop offset="100%" stop-color="#121a26"/>
+    </linearGradient>
+    <linearGradient id="winBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1c2432"/>
+      <stop offset="100%" stop-color="#161d29"/>
+    </linearGradient>
+    <g id="wP">
+      <circle cx="32" cy="20" r="8.5" fill="#ffffff" stroke="#1b2636" stroke-width="2.4"/>
+      <path d="M23 47 C23 35 27 31 32 31 C37 31 41 35 41 47 Z" fill="#ffffff" stroke="#1b2636" stroke-width="2.4" stroke-linejoin="round"/>
+      <rect x="19" y="47" width="26" height="6" rx="2.5" fill="#ffffff" stroke="#1b2636" stroke-width="2.4"/>
+    </g>
+    <g id="bP">
+      <circle cx="32" cy="20" r="8.5" fill="#1e2430" stroke="#e8eef6" stroke-width="2.2"/>
+      <path d="M23 47 C23 35 27 31 32 31 C37 31 41 35 41 47 Z" fill="#1e2430" stroke="#e8eef6" stroke-width="2.2" stroke-linejoin="round"/>
+      <rect x="19" y="47" width="26" height="6" rx="2.5" fill="#1e2430" stroke="#e8eef6" stroke-width="2.2"/>
+    </g>
+    <g id="wR">
+      <path d="M20 16 H25 V22 H29.5 V16 H34.5 V22 H39 V16 H44 V27 L40 31 V46 H24 V31 L20 27 Z" fill="#ffffff" stroke="#1b2636" stroke-width="2.4" stroke-linejoin="round"/>
+      <rect x="18" y="46" width="28" height="7" rx="2.5" fill="#ffffff" stroke="#1b2636" stroke-width="2.4"/>
+    </g>
+    <g id="bR">
+      <path d="M20 16 H25 V22 H29.5 V16 H34.5 V22 H39 V16 H44 V27 L40 31 V46 H24 V31 L20 27 Z" fill="#1e2430" stroke="#e8eef6" stroke-width="2.2" stroke-linejoin="round"/>
+      <rect x="18" y="46" width="28" height="7" rx="2.5" fill="#1e2430" stroke="#e8eef6" stroke-width="2.2"/>
+    </g>
+    <g id="wN">
+      <path d="M22 46 L24 31 L19 28 L25 17 L32 14 L36 18 C42 21 44 29 42 46 Z" fill="#ffffff" stroke="#1b2636" stroke-width="2.4" stroke-linejoin="round"/>
+      <circle cx="28" cy="22" r="2" fill="#1b2636"/>
+      <rect x="18" y="46" width="28" height="7" rx="2.5" fill="#ffffff" stroke="#1b2636" stroke-width="2.4"/>
+    </g>
+    <g id="bN">
+      <path d="M22 46 L24 31 L19 28 L25 17 L32 14 L36 18 C42 21 44 29 42 46 Z" fill="#1e2430" stroke="#e8eef6" stroke-width="2.2" stroke-linejoin="round"/>
+      <circle cx="28" cy="22" r="2" fill="#e8eef6"/>
+      <rect x="18" y="46" width="28" height="7" rx="2.5" fill="#1e2430" stroke="#e8eef6" stroke-width="2.2"/>
+    </g>
+    <g id="wB">
+      <circle cx="32" cy="13" r="3.5" fill="#ffffff" stroke="#1b2636" stroke-width="2.2"/>
+      <path d="M23 46 C22 33 25 22 32 17 C39 22 42 33 41 46 Z" fill="#ffffff" stroke="#1b2636" stroke-width="2.4" stroke-linejoin="round"/>
+      <line x1="29" y1="26" x2="35" y2="32" stroke="#1b2636" stroke-width="2.2" stroke-linecap="round"/>
+      <rect x="18" y="46" width="28" height="7" rx="2.5" fill="#ffffff" stroke="#1b2636" stroke-width="2.4"/>
+    </g>
+    <g id="bB">
+      <circle cx="32" cy="13" r="3.5" fill="#1e2430" stroke="#e8eef6" stroke-width="2.2"/>
+      <path d="M23 46 C22 33 25 22 32 17 C39 22 42 33 41 46 Z" fill="#1e2430" stroke="#e8eef6" stroke-width="2.2" stroke-linejoin="round"/>
+      <line x1="29" y1="26" x2="35" y2="32" stroke="#e8eef6" stroke-width="2.2" stroke-linecap="round"/>
+      <rect x="18" y="46" width="28" height="7" rx="2.5" fill="#1e2430" stroke="#e8eef6" stroke-width="2.2"/>
+    </g>
+    <g id="wQ">
+      <path d="M16 22 L23 36 L28 19 L32 34 L36 19 L41 36 L48 22 L43 46 H21 Z" fill="#ffffff" stroke="#1b2636" stroke-width="2.3" stroke-linejoin="round"/>
+      <circle cx="16" cy="20" r="2.6" fill="#ffffff" stroke="#1b2636" stroke-width="2"/>
+      <circle cx="28" cy="17" r="2.6" fill="#ffffff" stroke="#1b2636" stroke-width="2"/>
+      <circle cx="36" cy="17" r="2.6" fill="#ffffff" stroke="#1b2636" stroke-width="2"/>
+      <circle cx="48" cy="20" r="2.6" fill="#ffffff" stroke="#1b2636" stroke-width="2"/>
+      <rect x="18" y="46" width="28" height="7" rx="2.5" fill="#ffffff" stroke="#1b2636" stroke-width="2.4"/>
+    </g>
+    <g id="bQ">
+      <path d="M16 22 L23 36 L28 19 L32 34 L36 19 L41 36 L48 22 L43 46 H21 Z" fill="#1e2430" stroke="#e8eef6" stroke-width="2.1" stroke-linejoin="round"/>
+      <circle cx="16" cy="20" r="2.5" fill="#1e2430" stroke="#e8eef6" stroke-width="1.8"/>
+      <circle cx="28" cy="17" r="2.5" fill="#1e2430" stroke="#e8eef6" stroke-width="1.8"/>
+      <circle cx="36" cy="17" r="2.5" fill="#1e2430" stroke="#e8eef6" stroke-width="1.8"/>
+      <circle cx="48" cy="20" r="2.5" fill="#1e2430" stroke="#e8eef6" stroke-width="1.8"/>
+      <rect x="18" y="46" width="28" height="7" rx="2.5" fill="#1e2430" stroke="#e8eef6" stroke-width="2.2"/>
+    </g>
+    <g id="wK">
+      <line x1="32" y1="9" x2="32" y2="18" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+      <line x1="28" y1="13" x2="36" y2="13" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+      <line x1="32" y1="9" x2="32" y2="18" stroke="#1b2636" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="28" y1="13" x2="36" y2="13" stroke="#1b2636" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M21 46 C19 31 24 22 32 20 C40 22 45 31 43 46 Z" fill="#ffffff" stroke="#1b2636" stroke-width="2.4" stroke-linejoin="round"/>
+      <rect x="18" y="46" width="28" height="7" rx="2.5" fill="#ffffff" stroke="#1b2636" stroke-width="2.4"/>
+    </g>
+    <g id="bK">
+      <line x1="32" y1="9" x2="32" y2="18" stroke="#e8eef6" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="28" y1="13" x2="36" y2="13" stroke="#e8eef6" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M21 46 C19 31 24 22 32 20 C40 22 45 31 43 46 Z" fill="#1e2430" stroke="#e8eef6" stroke-width="2.2" stroke-linejoin="round"/>
+      <rect x="18" y="46" width="28" height="7" rx="2.5" fill="#1e2430" stroke="#e8eef6" stroke-width="2.2"/>
+    </g>
+    <pattern id="boardPat" width="128" height="128" patternUnits="userSpaceOnUse">
+      <rect width="64" height="64" fill="#DDE7F0"/>
+      <rect x="64" width="64" height="64" fill="#4B7399"/>
+      <rect y="64" width="64" height="64" fill="#4B7399"/>
+      <rect x="64" y="64" width="64" height="64" fill="#DDE7F0"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="900" fill="url(#bgGrad)"/>
+
+  <!-- Window Shell (Safe inside y=88..812 so both 16:10 and 4:3 crops keep entire frame) -->
+  <rect x="86" y="88" width="1028" height="724" rx="14" fill="#202020" stroke="#34435a" stroke-width="2"/>
+  <path d="M86 102 C86 94.3 92.3 88 100 88 H1100 C1107.7 88 1114 94.3 1114 102 V128 H86 Z" fill="url(#winBar)"/>
+  <circle cx="112" cy="108" r="6" fill="#ff5f57"/>
+  <circle cx="132" cy="108" r="6" fill="#febc2e"/>
+  <circle cx="152" cy="108" r="6" fill="#28c840"/>
+  <text x="600" y="113" text-anchor="middle" fill="#dce6f2" font-family="Segoe UI, Inter, sans-serif" font-size="14" font-weight="600">Kỳ Vương Online — Bạn là quân: Trắng (TCP 127.0.0.1:8888)</text>
+
+  <!-- Opponent Bar -->
+  <rect x="114" y="144" width="600" height="54" rx="7" fill="#303030" stroke="#3f3f46"/>
+  <circle cx="142" cy="171" r="16" fill="#3b82f6" opacity="0.22" stroke="#60a5fa" stroke-width="1.5"/>
+  <text x="142" y="176" text-anchor="middle" fill="#93c5fd" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700">M</text>
+  <text x="168" y="167" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="15" font-weight="700">MinhKhoa_GM</text>
+  <text x="168" y="186" fill="#9ca3af" font-family="Consolas, monospace" font-size="12">Elo: 1548 · Hạng Vàng</text>
+  <rect x="598" y="152" width="104" height="38" rx="5" fill="#111111" stroke="#374151"/>
+  <text x="650" y="178" text-anchor="middle" fill="#ffffff" font-family="Consolas, monospace" font-size="22" font-weight="700">08:42</text>
+
+  <!-- 8x8 Chessboard (512x512 centered inside 600px column -> x=158, y=212) -->
+  <rect x="154" y="208" width="520" height="520" rx="6" fill="#161d27" stroke="#475569" stroke-width="2"/>
+  <g transform="translate(158, 212)">
+    <rect width="512" height="512" fill="url(#boardPat)"/>
+
+    <!-- Selected Square c4 (row 4, col 2) & Legal Move Highlights -->
+    <rect x="128" y="256" width="64" height="64" fill="#facc15" opacity="0.42"/>
+    <rect x="192" y="192" width="64" height="64" fill="#7dff7d" opacity="0.58"/>
+    <rect x="256" y="128" width="64" height="64" fill="#7dff7d" opacity="0.58"/>
+    <rect x="320" y="64" width="64" height="64" fill="#7dff7d" opacity="0.62"/>
+    <rect x="64" y="320" width="64" height="64" fill="#7dff7d" opacity="0.58"/>
+
+    <!-- Rank 8 (Black back rank after 0-0 & Nc6/Bc5) -->
+    <use href="#bR" x="0" y="0"/>
+    <use href="#bB" x="128" y="0"/>
+    <use href="#bQ" x="192" y="0"/>
+    <use href="#bR" x="320" y="0"/>
+    <use href="#bK" x="384" y="0"/>
+
+    <!-- Rank 7 -->
+    <use href="#bP" x="0" y="64"/>
+    <use href="#bP" x="64" y="64"/>
+    <use href="#bP" x="128" y="64"/>
+    <use href="#bP" x="192" y="64"/>
+    <use href="#bP" x="320" y="64"/>
+    <use href="#bP" x="384" y="64"/>
+    <use href="#bP" x="448" y="64"/>
+
+    <!-- Rank 6 -->
+    <use href="#bN" x="128" y="128"/>
+    <use href="#bN" x="320" y="128"/>
+
+    <!-- Rank 5 -->
+    <use href="#bB" x="128" y="192"/>
+    <use href="#bP" x="256" y="192"/>
+
+    <!-- Rank 4 -->
+    <use href="#wB" x="128" y="256"/>
+    <use href="#wP" x="256" y="256"/>
+
+    <!-- Rank 3 -->
+    <use href="#wP" x="192" y="320"/>
+    <use href="#wN" x="320" y="320"/>
+
+    <!-- Rank 2 -->
+    <use href="#wP" x="0" y="384"/>
+    <use href="#wP" x="64" y="384"/>
+    <use href="#wP" x="128" y="384"/>
+    <use href="#wP" x="320" y="384"/>
+    <use href="#wP" x="384" y="384"/>
+    <use href="#wP" x="448" y="384"/>
+
+    <!-- Rank 1 (White castled kingside) -->
+    <use href="#wR" x="0" y="448"/>
+    <use href="#wN" x="64" y="448"/>
+    <use href="#wB" x="128" y="448"/>
+    <use href="#wQ" x="192" y="448"/>
+    <use href="#wR" x="320" y="448"/>
+    <use href="#wK" x="384" y="448"/>
+  </g>
+
+  <!-- Player Bar (You - Active Red Clock) -->
+  <rect x="114" y="742" width="600" height="54" rx="7" fill="#303030" stroke="#52d1a0" stroke-opacity="0.5"/>
+  <circle cx="142" cy="769" r="16" fill="#52d1a0" opacity="0.2" stroke="#52d1a0" stroke-width="1.5"/>
+  <text x="142" y="774" text-anchor="middle" fill="#6ee7b7" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700">N</text>
+  <text x="168" y="765" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="15" font-weight="700">ThienNhan</text>
+  <text x="168" y="784" fill="#9ca3af" font-family="Consolas, monospace" font-size="12">Elo: 1612 · Hạng Vàng (Lượt của bạn)</text>
+  <rect x="598" y="750" width="104" height="38" rx="5" fill="#111111" stroke="#ef4444"/>
+  <text x="650" y="776" text-anchor="middle" fill="#ef4444" font-family="Consolas, monospace" font-size="22" font-weight="700">09:15</text>
+
+  <!-- Right Sidebar: Chat + Match Controls -->
+  <rect x="734" y="144" width="352" height="652" rx="8" fill="#252525" stroke="#404040"/>
+  <text x="756" y="176" fill="#e5e7eb" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">Phòng Chat</text>
+  <rect x="752" y="190" width="316" height="492" rx="6" fill="#151515"/>
+
+  <text x="768" y="220" font-family="Segoe UI, sans-serif" font-size="13">
+    <tspan fill="#facc15" font-weight="700">Hệ thống: </tspan>
+    <tspan fill="#9ca3af">Trận đấu bắt đầu (10:00)</tspan>
+  </text>
+  <text x="768" y="250" font-family="Segoe UI, sans-serif" font-size="13">
+    <tspan fill="#60a5fa" font-weight="700">Trắng: </tspan>
+    <tspan fill="#f3f4f6">Chúc ván cờ hay nhé!</tspan>
+  </text>
+  <text x="768" y="280" font-family="Segoe UI, sans-serif" font-size="13">
+    <tspan fill="#fb923c" font-weight="700">Đen: </tspan>
+    <tspan fill="#f3f4f6">Khai cuộc Ý chuẩn bài luôn</tspan>
+  </text>
+  <text x="768" y="310" font-family="Segoe UI, sans-serif" font-size="13">
+    <tspan fill="#60a5fa" font-weight="700">Hệ thống: </tspan>
+    <tspan fill="#86efac">Đồng bộ KQkq -&gt; - | EP: null</tspan>
+  </text>
+
+  <!-- Draw Offer Notification Card -->
+  <rect x="766" y="576" width="288" height="92" rx="6" fill="#222222" stroke="#ffd700" stroke-width="1.2"/>
+  <text x="910" y="604" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700">Đối thủ xin hòa (12s)</text>
+  <rect x="820" y="620" width="82" height="32" rx="4" fill="#4caf50"/>
+  <text x="861" y="641" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700">Đồng ý</text>
+  <rect x="916" y="620" width="82" height="32" rx="4" fill="#f44336"/>
+  <text x="957" y="641" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700">Từ chối</text>
+
+  <!-- Action Buttons -->
+  <rect x="752" y="696" width="152" height="38" rx="5" fill="#444444" stroke="#666666"/>
+  <text x="828" y="720" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">Xin Hòa</text>
+  <rect x="916" y="696" width="152" height="38" rx="5" fill="#880000" stroke="#aa0000"/>
+  <text x="992" y="720" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">Đầu Hàng</text>
+
+  <!-- Chat Input -->
+  <rect x="752" y="746" width="250" height="36" rx="5" fill="#303030"/>
+  <text x="766" y="769" fill="#9ca3af" font-family="Segoe UI, sans-serif" font-size="12">Nhập tin nhắn...</text>
+  <rect x="1010" y="746" width="58" height="36" rx="5" fill="#3b82f6"/>
+  <text x="1039" y="769" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700">Gửi</text>
+</svg>

@@ -22,6 +22,8 @@
   --amber-rgb: 223, 178, 107;
   --violet: #aba0f3;
   --violet-rgb: 171, 160, 243;
+  --emerald: #52d1a0;
+  --emerald-rgb: 82, 209, 160;
   --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
@@ -30,9 +32,10 @@
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-[data-cat="fpga"]     { --cat: var(--accent); --cat-rgb: var(--accent-rgb); }
-[data-cat="embedded"] { --cat: var(--amber);  --cat-rgb: var(--amber-rgb); }
-[data-cat="ai"]       { --cat: var(--violet); --cat-rgb: var(--violet-rgb); }
+[data-cat="fpga"]     { --cat: var(--accent);  --cat-rgb: var(--accent-rgb); }
+[data-cat="embedded"] { --cat: var(--amber);   --cat-rgb: var(--amber-rgb); }
+[data-cat="ai"]       { --cat: var(--violet);  --cat-rgb: var(--violet-rgb); }
+[data-cat="net"]      { --cat: var(--emerald); --cat-rgb: var(--emerald-rgb); }
 
 html {
   scroll-behavior: smooth;
@@ -313,6 +316,7 @@ header, main, footer {
 .home-inner > .reveal:not(.is-settled):nth-child(3) { transition-delay: 110ms; }
 .projects-grid > .reveal:not(.is-settled):nth-child(2) { transition-delay: 80ms; }
 .projects-grid > .reveal:not(.is-settled):nth-child(3) { transition-delay: 160ms; }
+.projects-grid > .reveal:not(.is-settled):nth-child(4) { transition-delay: 240ms; }
 
 /* Interactive Cursor Spotlight on Cards */
 .surface-card {
@@ -665,7 +669,7 @@ header, main, footer {
 
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.5rem;
 }
 
@@ -1388,8 +1392,13 @@ header, main, footer {
   }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 980px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .project-featured {
+    grid-column: auto;
     flex-direction: column;
   }
 
@@ -1403,6 +1412,10 @@ header, main, footer {
 
   .project-featured .project-body {
     padding: 1.5rem 1.6rem 1.6rem;
+  }
+
+  .project-featured .project-title {
+    font-size: 1.4rem;
   }
 }
 
