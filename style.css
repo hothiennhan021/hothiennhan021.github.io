@@ -80,51 +80,79 @@ button, a {
   border-radius: 4px;
 }
 
-.grid-backdrop {
-  position: absolute;
-  inset: 0 0 auto 0;
-  width: 100%;
-  height: 110vh;
-  pointer-events: none;
-  z-index: 0;
-  contain: layout paint style;
-  background-image:
-    linear-gradient(rgba(148, 163, 184, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 20%, transparent 75%);
-  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 20%, transparent 75%);
-}
-
-.grid-backdrop::after {
-  content: "";
-  position: absolute;
-  top: 8%;
-  right: 8%;
-  width: 640px;
-  height: 640px;
-  background: radial-gradient(circle, rgba(var(--accent-rgb), 0.1), transparent 65%);
-  filter: blur(12px);
-}
-
+.ambient-trail,
 .ambient-glow {
   position: fixed;
   left: 0;
   top: 0;
-  width: 840px;
-  height: 840px;
   pointer-events: none;
   z-index: 0;
-  background: radial-gradient(420px circle at 50% 50%, rgba(var(--accent-rgb), 0.055), transparent 70%);
-  transform: translate3d(calc(50vw - 420px), calc(20vh - 420px), 0);
+  contain: layout paint style;
+}
+
+.ambient-trail {
+  width: 760px;
+  height: 760px;
+  background: radial-gradient(
+    380px circle at 50% 50%,
+    rgba(var(--violet-rgb), 0.082) 0%,
+    rgba(var(--violet-rgb), 0.068) 20%,
+    rgba(var(--accent-rgb), 0.036) 48%,
+    rgba(var(--accent-rgb), 0.011) 76%,
+    transparent 100%
+  );
+  transform: translate3d(calc(64vw - 380px), calc(18vh - 380px), 0);
+}
+
+.ambient-glow {
+  width: 560px;
+  height: 560px;
+  background: radial-gradient(
+    280px circle at 50% 50%,
+    rgba(var(--accent-rgb), 0.125) 0%,
+    rgba(var(--accent-rgb), 0.105) 18%,
+    rgba(var(--accent-rgb), 0.06) 42%,
+    rgba(var(--violet-rgb), 0.022) 68%,
+    rgba(var(--violet-rgb), 0.006) 86%,
+    transparent 100%
+  );
+  transform: translate3d(calc(52vw - 280px), calc(24vh - 280px), 0);
+}
+
+.grid-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  contain: layout paint style;
+  background-image:
+    linear-gradient(rgba(4, 7, 12, 0.72) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(4, 7, 12, 0.72) 1px, transparent 1px),
+    linear-gradient(rgba(4, 7, 12, 0.34) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(4, 7, 12, 0.34) 1px, transparent 1px),
+    linear-gradient(rgba(148, 163, 184, 0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.022) 1px, transparent 1px);
+  background-size: 48px 48px, 48px 48px, 24px 24px, 24px 24px, 48px 48px, 48px 48px;
+  background-position: 0 0, 0 0, 0 0, 0 0, 1px 1px, 1px 1px;
+  mask-image: radial-gradient(ellipse 92% 86% at 50% 42%, #000 32%, transparent 94%);
+  -webkit-mask-image: radial-gradient(ellipse 92% 86% at 50% 42%, #000 32%, transparent 94%);
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .ambient-glow { will-change: transform; }
+  .ambient-trail,
+  .ambient-glow {
+    will-change: transform;
+  }
 }
 
 @media (hover: none), (pointer: coarse) {
-  .ambient-glow { display: none; }
+  .ambient-trail {
+    display: none;
+  }
+
+  .ambient-glow {
+    transform: translate3d(calc(50vw - 280px), calc(16vh - 280px), 0);
+  }
 }
 
 header, main, footer {
@@ -1421,6 +1449,7 @@ header, main, footer {
     scroll-behavior: auto;
   }
 
+  .ambient-trail,
   .ambient-glow,
   .surface-card::after,
   .project-card::after,

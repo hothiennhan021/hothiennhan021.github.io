@@ -289,11 +289,12 @@
   let lbOpen = false;
   let i18nNodes = [];
   let shellEls = [];
-  let modalEl, modalPanel, modalBody, lbEl, lbImg, tipEl, scheduleMeasure;
+  let modalEl, modalPanel, modalBody, lbEl, lbImg, tipEl, scheduleMeasure, wakeAmbient;
   let activeTipPill = null;
   let tipHideT = 0;
 
   const dlg = { modal: { t: 0, fn: null, tr: null }, lb: { t: 0, fn: null, tr: null } };
+  const isOverlayOpen = () => Boolean(activeProject || lbOpen || dlg.modal.t || dlg.lb.t);
   const warmed = new Set();
   const rmq = window.matchMedia("(prefers-reduced-motion: reduce)");
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
@@ -460,6 +461,7 @@
       el.classList.add("hidden");
       if (doneCb) doneCb();
       syncLock();
+      if (wakeAmbient) wakeAmbient();
     };
 
     if (rmq.matches) finish();
@@ -757,50 +759,144 @@
     }
   }
 
-  // Smooth spring-interpolated ambient glow + card spotlight coordinates
+  // Smooth dual-spring Gaussian aurora behind stationary backlit blueprint grid + card spotlights
   function initPointerMotion() {
     const glow = $("ambient-glow");
+    const trail = $("ambient-trail");
 
-    let tx = window.innerWidth * 0.5;
-    let ty = window.innerHeight * 0.2;
-    let cx = tx;
-    let cy = ty;
+    let tx = 0;
+    let ty = 0;
+    let cx = 0;
+    let cy = 0;
+    let ox = 0;
+    let oy = 0;
+    let cs = 1;
     let lastT = 0;
+    let hasPointer = false;
+    let originSynced = false;
     let glowActive = false;
     let rafQueued = false;
     let spotCard = null;
     let sx = 0;
     let sy = 0;
 
+    const queueTick = () => {
+      if (!rafQueued) {
+        rafQueued = true;
+        requestAnimationFrame(tickPointer);
+      }
+    };
+
+    const resetMotion = () => {
+      if (!rmq.matches && finePointer.matches) return;
+      spotCard = null;
+      glowActive = false;
+      lastT = 0;
+      cs = 1;
+      hasPointer = false;
+      originSynced = false;
+      if (glow) glow.style.transform = "";
+      if (trail) trail.style.transform = "";
+    };
+    rmq.addEventListener("change", resetMotion);
+    finePointer.addEventListener("change", resetMotion);
+
+    window.addEventListener("resize", () => {
+      if (!hasPointer) return;
+      const w = window.innerWidth || 1;
+      const h = window.innerHeight || 1;
+      sx = Math.min(w, Math.max(0, sx));
+      sy = Math.min(h, Math.max(0, sy));
+      tx = Math.min(w, Math.max(0, tx));
+      ty = Math.min(h, Math.max(0, ty));
+      if (
+        originSynced &&
+        (cx < 0 || cy < 0 || cx > w || cy > h || ox < 0 || oy < 0 || ox > w || oy > h) &&
+        !isOverlayOpen() &&
+        finePointer.matches &&
+        !rmq.matches
+      ) {
+        glowActive = true;
+        queueTick();
+      }
+    }, { passive: true });
+
+    wakeAmbient = () => {
+      if (!hasPointer || !glow || isOverlayOpen() || rmq.matches || !finePointer.matches) return;
+      tx = sx;
+      ty = sy;
+      glowActive = true;
+      queueTick();
+    };
+
     const tickPointer = (now) => {
       rafQueued = false;
-      if (rmq.matches || !finePointer.matches || lbOpen) {
+      if (rmq.matches || !finePointer.matches || lbOpen || dlg.lb.t) {
         spotCard = null;
         glowActive = false;
         lastT = 0;
         return;
       }
 
+      // 1. Read phase (strictly before style mutations)
       const c = spotCard;
       spotCard = null;
       const rect = c && c.isConnected ? c.getBoundingClientRect() : null;
+      const canGlow = glowActive && Boolean(glow) && !isOverlayOpen();
+      if (!originSynced && canGlow) {
+        originSynced = true;
+        const gr = glow.getBoundingClientRect();
+        cx = gr.left + gr.width * 0.5;
+        cy = gr.top + gr.height * 0.5;
+        if (trail) {
+          const tr = trail.getBoundingClientRect();
+          ox = tr.left + tr.width * 0.5;
+          oy = tr.top + tr.height * 0.5;
+        }
+      }
 
+      // 2. Write phase
       if (rect) {
         c.style.setProperty("--px", `${(sx - rect.left).toFixed(1)}px`);
         c.style.setProperty("--py", `${(sy - rect.top).toFixed(1)}px`);
       }
 
-      if (glowActive && glow && !activeProject) {
+      if (canGlow) {
         const dt = lastT ? Math.min(50, Math.max(1, now - lastT)) : 16.67;
         lastT = now;
-        const a = 1 - Math.pow(0.84, dt / 16.67);
-        cx += (tx - cx) * a;
-        cy += (ty - cy) * a;
-        glow.style.transform = `translate3d(${(cx - 420).toFixed(1)}px, ${(cy - 420).toFixed(1)}px, 0)`;
-        if (Math.abs(tx - cx) > 0.4 || Math.abs(ty - cy) > 0.4) {
-          rafQueued = true;
-          requestAnimationFrame(tickPointer);
+        const f = dt / 16.67;
+        const aGlow = 1 - Math.pow(0.8, f);
+        const aTrail = 1 - Math.pow(0.925, f);
+
+        const dist = Math.hypot(tx - cx, ty - cy);
+        const ts = 1 + Math.min(0.14, dist * 0.00055);
+
+        cx += (tx - cx) * aGlow;
+        cy += (ty - cy) * aGlow;
+        cs += (ts - cs) * aGlow;
+        ox += (tx - ox) * aTrail;
+        oy += (ty - oy) * aTrail;
+
+        if (
+          Math.hypot(tx - cx, ty - cy) > 0.35 ||
+          Math.hypot(tx - ox, ty - oy) > 0.6 ||
+          Math.abs(cs - 1) > 0.002
+        ) {
+          glow.style.transform = `translate3d(${(cx - 280).toFixed(1)}px, ${(cy - 280).toFixed(1)}px, 0) scale(${cs.toFixed(3)})`;
+          if (trail) {
+            trail.style.transform = `translate3d(${(ox - 380).toFixed(1)}px, ${(oy - 380).toFixed(1)}px, 0)`;
+          }
+          queueTick();
         } else {
+          cx = tx;
+          cy = ty;
+          ox = tx;
+          oy = ty;
+          cs = 1;
+          glow.style.transform = `translate3d(${(cx - 280).toFixed(1)}px, ${(cy - 280).toFixed(1)}px, 0)`;
+          if (trail) {
+            trail.style.transform = `translate3d(${(ox - 380).toFixed(1)}px, ${(oy - 380).toFixed(1)}px, 0)`;
+          }
           glowActive = false;
           lastT = 0;
         }
@@ -811,23 +907,24 @@
     };
 
     window.addEventListener("pointermove", (e) => {
-      if (e.pointerType === "touch" || !finePointer.matches || rmq.matches || lbOpen) return;
-      sx = e.clientX;
-      sy = e.clientY;
+      if (e.pointerType === "touch" || !finePointer.matches || rmq.matches) return;
+      const w = window.innerWidth || 1;
+      const h = window.innerHeight || 1;
+      sx = Math.min(w, Math.max(0, e.clientX));
+      sy = Math.min(h, Math.max(0, e.clientY));
+      hasPointer = true;
+      if (lbOpen || dlg.lb.t) return;
 
       const card = e.target.closest(".surface-card, .project-card, .tech-card");
       if (card) spotCard = card;
 
-      if (glow && !activeProject) {
+      if (glow && !isOverlayOpen()) {
         tx = sx;
         ty = sy;
         glowActive = true;
       }
 
-      if ((spotCard || glowActive) && !rafQueued) {
-        rafQueued = true;
-        requestAnimationFrame(tickPointer);
-      }
+      if (spotCard || glowActive) queueTick();
     }, { passive: true });
   }
 
