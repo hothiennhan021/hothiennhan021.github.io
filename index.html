@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Ho Thien Nhan — Computer Engineering undergraduate at UIT, VNU-HCM." />
-  <meta name="theme-color" content="#0A0D12" />
+  <meta name="theme-color" content="#0C1017" />
   <title>Ho Thien Nhan</title>
   <link rel="stylesheet" href="style.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -144,15 +144,16 @@
                 Multi-model AI code review &amp; orchestration skills for Google Antigravity and Claude Code.
               </p>
               <div class="spec-chips">
-                <span class="spec-chip">7 skills</span>
+                <span class="spec-chip">10 skills</span>
                 <span class="spec-chip">3 models</span>
               </div>
               <div class="meta-pills">
-                <span class="meta-pill">Antigravity</span>
-                <span class="meta-pill">Gemini</span>
-                <span class="meta-pill">Codex</span>
+                <span class="meta-pill" data-tip="agy">Antigravity</span>
+                <span class="meta-pill" data-tip="gemini">Gemini</span>
+                <span class="meta-pill" data-tip="claude">Claude</span>
+                <span class="meta-pill" data-tip="codex">Codex</span>
               </div>
-              <span class="project-cta" data-i18n="inspectCta">View details →</span>
+              <span class="project-cta" data-i18n="inspectCta">View details &amp; tech →</span>
             </div>
           </button>
 
@@ -172,12 +173,12 @@
                 <span class="spec-chip">LFSR-16</span>
               </div>
               <div class="meta-pills">
-                <span class="meta-pill">Verilog HDL</span>
-                <span class="meta-pill">Altera DE2</span>
-                <span class="meta-pill">Cyclone II</span>
-                <span class="meta-pill">PS/2</span>
+                <span class="meta-pill" data-tip="verilog">Verilog HDL</span>
+                <span class="meta-pill" data-tip="de2">Altera DE2</span>
+                <span class="meta-pill" data-tip="cyclone2">Cyclone II</span>
+                <span class="meta-pill" data-tip="ps2">PS/2</span>
               </div>
-              <span class="project-cta" data-i18n="inspectCta">View details →</span>
+              <span class="project-cta" data-i18n="inspectCta">View details &amp; tech →</span>
             </div>
           </button>
 
@@ -196,11 +197,11 @@
                 <span class="spec-chip">115200 baud</span>
               </div>
               <div class="meta-pills">
-                <span class="meta-pill">STM32F429</span>
-                <span class="meta-pill">C (Bare-metal)</span>
-                <span class="meta-pill">L3GD20</span>
+                <span class="meta-pill" data-tip="stm32">STM32F429</span>
+                <span class="meta-pill" data-tip="barec">C (Bare-metal)</span>
+                <span class="meta-pill" data-tip="l3gd20">L3GD20</span>
               </div>
-              <span class="project-cta" data-i18n="inspectCta">View details →</span>
+              <span class="project-cta" data-i18n="inspectCta">View details &amp; tech →</span>
             </div>
           </button>
         </div>
@@ -238,7 +239,10 @@
           <div id="modal-visuals"></div>
         </div>
 
-        <div id="modal-tags" class="meta-pills"></div>
+        <div class="modal-section">
+          <h3 class="label-caps" data-i18n="modalTech">Technologies Used</h3>
+          <div id="modal-tech" class="tech-grid"></div>
+        </div>
 
         <div class="modal-github-footer">
           <span class="modal-github-note" data-i18n="modalGithubNote">Source code &amp; documentation</span>
@@ -258,5 +262,7 @@
       <img id="lightbox-img" alt="" decoding="async" />
     </div>
   </div>
+
+  <div id="tech-tip" class="tech-tip" role="tooltip" aria-hidden="true"></div>
 </body>
 </html>

@@ -24,13 +24,14 @@
       catAi: "AI Workflows",
       catFpga: "FPGA · DE2",
       catStm: "Embedded · STM32",
-      inspectCta: "View details →",
+      inspectCta: "View details & tech →",
       projDesc: "Multi-model AI code review & orchestration skills for Google Antigravity and Claude Code.",
       snakeDesc:
         "Verilog HDL Snake game with real-time 640×480 VGA display, 4 difficulty levels, and 7-segment telemetry on Altera DE2.",
       stmDesc:
         'Bare-metal dodging game on STM32F429I-Discovery using onboard L3GD20 gyroscope, 2.4" TFT LCD (LTDC/SDRAM), and UART1 telemetry.',
       modalHighlights: "Highlights",
+      modalTech: "Technologies Used",
       modalGithubNote: "Source code & documentation",
       modalViewGithub: "View Repository on GitHub",
       expandLabel: "Expand ↗",
@@ -39,6 +40,19 @@
         lol: "League of Legends — Emerald (10/2023)",
         tft: "Teamfight Tactics — Top 800 Ladder, VN Server (09/2024)",
         lq: "Arena of Valor — Warlord (12/2025) · Server's Best Marja (02/2026)"
+      },
+      tips: {
+        agy: "Host agentic IDE & CLI executing modular SKILL.md workflows.",
+        gemini: "Native Antigravity model orchestrating state handoffs and fast verification.",
+        claude: "Headless Claude Code CLI (claude -p) for architecture specs and read-only audits.",
+        codex: "Sandboxed Codex CLI for workspace-write implementation and read-only diff review.",
+        verilog: "Synthesizable synchronous RTL for game logic, VGA timing, and I/O.",
+        de2: "Altera DE2 development board (50 MHz clock, VGA DAC, 7-seg LEDs).",
+        cyclone2: "EP2C35F672C6 FPGA fabric executing parallel hardware logic.",
+        ps2: "Hardware shift-register decoder for PS/2 keyboard controls & skills.",
+        stm32: "180 MHz ARM Cortex-M4F MCU driving bare-metal game loop & LCD.",
+        barec: "Direct HAL/register firmware in C with deterministic 20 ms frame timing.",
+        l3gd20: "3-axis SPI5 MEMS gyroscope (±500 dps) with 4°/s deadzone filtering."
       }
     },
     vi: {
@@ -63,13 +77,14 @@
       catAi: "Quy trình AI",
       catFpga: "FPGA · DE2",
       catStm: "Hệ thống nhúng · STM32",
-      inspectCta: "Xem chi tiết →",
+      inspectCta: "Xem chi tiết & công nghệ →",
       projDesc: "Bộ Agent Skills điều phối & review code đa mô hình AI cho Google Antigravity và Claude Code.",
       snakeDesc:
         "Game rắn săn mồi bằng Verilog HDL hiển thị VGA 640×480 thời gian thực, 4 mức độ khó và LED 7 đoạn trên kit Altera DE2.",
       stmDesc:
         'Game né cầu lửa chạy bare-metal trên kit STM32F429I-Discovery, dùng cảm biến L3GD20, màn hình TFT 2.4" (LTDC/SDRAM) và log UART1.',
       modalHighlights: "Điểm nổi bật",
+      modalTech: "Công nghệ sử dụng",
       modalGithubNote: "Mã nguồn & tài liệu chi tiết",
       modalViewGithub: "Xem mã nguồn trên GitHub",
       expandLabel: "Phóng to ↗",
@@ -78,6 +93,19 @@
         lol: "Liên Minh Huyền Thoại — Lục Bảo (10/2023)",
         tft: "Đấu Trường Chân Lý (TFT) — Top 800 BXH Máy chủ VN (09/2024)",
         lq: "Liên Quân Mobile — Chiến Thần (12/2025) · Top Chiến Lực Server — Marja (02/2026)"
+      },
+      tips: {
+        agy: "IDE & CLI tác tử nạp quy trình SKILL.md và điều phối công cụ tự động.",
+        gemini: "Mô hình nền trên Antigravity điều phối trạng thái và kiểm chứng nhanh.",
+        claude: "Claude Code CLI (claude -p) lập đặc tả kiến trúc và kiểm toán chỉ đọc.",
+        codex: "Codex CLI triển khai code trong sandbox và review diff ở chế độ chỉ đọc.",
+        verilog: "Ngôn ngữ mô tả phần cứng RTL tổng hợp toàn bộ logic game, VGA và I/O.",
+        de2: "Kit phát triển Altera DE2 (xung 50 MHz, DAC VGA, LED 7 đoạn, nút nhấn).",
+        cyclone2: "Chip FPGA EP2C35F672C6 chạy song song toàn bộ các khối mạch số.",
+        ps2: "Mạch thanh ghi dịch giải mã tín hiệu bàn phím PS/2 và kỹ năng trong game.",
+        stm32: "Vi điều khiển ARM Cortex-M4F 180 MHz chạy vòng lặp game và quét LCD.",
+        barec: "Firmware C chạy trực tiếp trên HAL/thanh ghi với chu kỳ khung hình 20 ms.",
+        l3gd20: "Con quay hồi chuyển 3 trục SPI5 (±500 dps) tích hợp lọc vùng chết 4°/s."
       }
     }
   };
@@ -105,7 +133,6 @@
       cat: "ai",
       title: "ai-review-skills",
       github: "https://github.com/hothiennhan021/ai-review-skills",
-      tags: ["Google Antigravity", "Claude Code", "Gemini", "Claude", "Codex"],
       en: {
         category: "AI Workflows",
         summary:
@@ -115,6 +142,14 @@
           "10 modular skills covering cascading perfection loops, solo Claude delegation, Claude-planned Codex builds, Gemini-directed Codex execution, and tri-model overnight pipelines.",
           "Strict read-only reviewer roles with anti-spam and convergence guardrails.",
           "Compact Markdown handoffs between architect, reviewer, and implementer."
+        ],
+        tech: [
+          ["Antigravity & Claude Code", "Host IDE", "Loads modular SKILL.md instructions, slash commands, and multi-agent toolchains."],
+          ["Gemini (Native Agent)", "Orchestrator", "Drives fast workspace context relay, native execution loops, and adversarial subagent checks."],
+          ["Claude CLI (claude -p)", "Architect", "Runs headless architectural planning (PLAN_PROMPT.md) and strict read-only code audits."],
+          ["Codex CLI (exec / review)", "Worker & Audit", "Executes sandboxed workspace-write implementations and independent read-only diff reviews."],
+          ["Antigravity CLI & PowerShell", "Automation", "Powers read-only agy -p reviews inside Claude Code and unattended overnight-runner.ps1 loops."],
+          ["Markdown State (.ai-workflow)", "Protocol", "Persists compact specs, execution digests, and monotonic non-regression gates across rounds."]
         ]
       },
       vi: {
@@ -126,6 +161,14 @@
           "10 skill chuyên biệt: từ vòng lặp tối ưu tuyệt đối phân cấp model, gọi Claude trọn gói, Claude lập kế hoạch cho Codex đến pipeline 3 mô hình chạy xuyên đêm.",
           "Cơ chế reviewer chỉ đọc nghiêm ngặt, chống lặp vô ích và đảm bảo hội tụ.",
           "Trao đổi ngắn gọn qua báo cáo Markdown giữa các vai trò thiết kế, review và thực thi."
+        ],
+        tech: [
+          ["Antigravity & Claude Code", "Nền tảng", "Nạp trực tiếp các bộ quy tắc SKILL.md, slash command và chuỗi công cụ đa tác tử."],
+          ["Gemini (Native Agent)", "Điều phối", "Chuyển tiếp ngữ cảnh gọn nhẹ, thực thi trực tiếp và đối chiếu chéo qua subagent độc lập."],
+          ["Claude CLI (claude -p)", "Kiến trúc", "Khởi tạo đặc tả thiết kế (PLAN_PROMPT.md) và kiểm toán mã nguồn ở chế độ chỉ đọc nghiêm ngặt."],
+          ["Codex CLI (exec / review)", "Thực thi", "Triển khai code trong sandbox workspace-write và kiểm toán bản sửa độc lập chỉ đọc."],
+          ["Antigravity CLI & PowerShell", "Tự động hóa", "Chạy agy -p review chỉ đọc từ Claude Code và kịch bản overnight-runner.ps1 xuyên đêm."],
+          ["Markdown (.ai-workflow)", "Giao thức", "Lưu đặc tả ngắn gọn, báo cáo vòng lặp và chốt chặn chống hồi quy giữa các mô hình."]
         ]
       },
       type: "skills"
@@ -134,7 +177,6 @@
       cat: "fpga",
       title: "de2-snake-vga",
       github: "https://github.com/hothiennhan021/de2-snake-vga",
-      tags: ["Verilog HDL", "Altera DE2", "VGA 640×480", "5-State FSM", "16-bit LFSR", "PS/2"],
       en: {
         category: "FPGA · DE2",
         summary:
@@ -145,7 +187,15 @@
           "5-state game FSM (MENU, PLAYING, PAUSE, GAME_OVER, WIN) with 4 difficulty levels and progressive traps.",
           "Dynamic speed scaling (5 Hz → 25 Hz), 16-bit LFSR food spawning, Big Apple bonus, plus PS/2 Shield & Slow-Mo."
         ],
-        photoLabels: ["Altera DE2 Kit", "Start Menu", "Gameplay (Level 4)", "Victory Screen"]
+        photoLabels: ["Altera DE2 Kit", "Start Menu", "Gameplay (Level 4)", "Victory Screen"],
+        tech: [
+          ["Verilog HDL (RTL)", "Hardware", "Synthesizable synchronous RTL describing snake datapath, collision checks, and dynamic tick dividers."],
+          ["Altera DE2 · Cyclone II", "FPGA Target", "Runs at 50 MHz on EP2C35F672C6 with Quartus II synthesis, driving 7-segment BCD score displays."],
+          ["VGA 640×480 @ 60 Hz", "Display", "25 MHz pixel-clock HSYNC/VSYNC generator rendering RGB frames on the fly without a framebuffer."],
+          ["5-State Hardware FSM", "Control", "Deterministic state machine governing MENU, PLAYING, PAUSE, GAME_OVER, and WIN transitions."],
+          ["16-Bit LFSR", "PRNG", "Feedback polynomial shift register generating pseudo-random apple coordinates free of body/trap overlaps."],
+          ["PS/2 & Input Conditioning", "Peripherals", "11-bit PS/2 scan-code decoder, 10 ms KEY[3:0] button debouncers, and SW[1:2] edge detectors."]
+        ]
       },
       vi: {
         category: "FPGA · DE2",
@@ -157,7 +207,15 @@
           "Máy trạng thái 5 trạng thái (MENU, PLAYING, PAUSE, GAME_OVER, WIN) kèm 4 mức độ khó và bẫy tĩnh.",
           "Tăng tốc động theo điểm số (5 Hz → 25 Hz), sinh mồi bằng LFSR 16-bit, Táo lớn (+3) và kỹ năng Khiên / Làm chậm qua bàn phím PS/2."
         ],
-        photoLabels: ["Kit Altera DE2", "Màn hình chờ", "Màn chơi (Mức 4)", "Màn hình thắng"]
+        photoLabels: ["Kit Altera DE2", "Màn hình chờ", "Màn chơi (Mức 4)", "Màn hình thắng"],
+        tech: [
+          ["Verilog HDL (RTL)", "Phần cứng", "Mạch số đồng bộ khả tổng hợp mô tả thanh ghi thân rắn, kiểm tra va chạm và bộ chia xung tốc độ động."],
+          ["Altera DE2 · Cyclone II", "Kit FPGA", "Tổng hợp trên Quartus II nạp lên chip EP2C35F672C6 (50 MHz), giải mã BCD ra dãy LED 7 đoạn."],
+          ["VGA 640×480 @ 60 Hz", "Hiển thị", "Tạo xung đồng bộ ngang/dọc 25 MHz vẽ màu trực tiếp theo tọa độ tia quét, không tốn RAM đệm ảnh."],
+          ["Máy trạng thái 5 mức", "Điều khiển", "FSM đồng bộ quản lý chặt chẽ các pha MENU, PLAYING, PAUSE, GAME_OVER và WIN."],
+          ["Thanh ghi dịch LFSR 16-bit", "Sinh mồi", "Đa thức hồi tiếp tuyến tính tạo tọa độ mồi giả ngẫu nhiên và tự né các ô trùng thân rắn/bẫy."],
+          ["PS/2 & Xử lý tín hiệu vào", "Ngoại vi", "Giải mã khung 11-bit bàn phím PS/2, chống dội 10 ms cho KEY[3:0] và bắt cạnh lên SW[1:2]."]
+        ]
       },
       type: "photos",
       photos: [
@@ -171,7 +229,6 @@
       cat: "embedded",
       title: "stm32-gyro-dodge",
       github: "https://github.com/hothiennhan021/stm32-gyro-dodge",
-      tags: ["STM32F429", "C (Bare-metal)", "L3GD20 Gyro", "LTDC / SDRAM", "UART1"],
       en: {
         category: "Embedded · STM32",
         summary:
@@ -182,7 +239,15 @@
           'Smooth 240×320 rendering on the 2.4" TFT LCD backed by LTDC and 64 Mbit external SDRAM.',
           "Shield/dash cooldown feedback via onboard LEDs plus live 115200 baud UART1 score & gyro logging."
         ],
-        photoLabels: ["Start Screen", "Shield Active", "Gameplay"]
+        photoLabels: ["Start Screen", "Shield Active", "Gameplay"],
+        tech: [
+          ["STM32F429ZIT6", "MCU", "180 MHz ARM Cortex-M4F with FPU running 20 ms (50 FPS) game physics, collision, and RNG."],
+          ["Bare-Metal C (HAL/BSP)", "Firmware", "Deterministic super-loop firmware in C running directly on STM32CubeF4 HAL/BSP without an RTOS."],
+          ["L3GD20 Gyroscope", "MEMS SPI5", "3-axis angular-rate sensor over SPI5 (±500 dps) with 4°/s deadzone filtering for tilt control."],
+          ["LTDC & ILI9341 LCD", "Display", 'Hardware LCD-TFT controller + DMA2D rendering 32-bit ARGB8888 frames onto the 240×320 2.4" TFT.'],
+          ["64-Mbit External SDRAM", "Framebuffer", "FMC-mapped SDRAM at 0xD0000000 with bounds-checked dirty-circle redraw to prevent HardFaults."],
+          ["USART1 (115200 8N1)", "Telemetry", "Streams live printf logs of GyroX/GyroY angular rates, dash cooldowns, and scores over PA9/PA10."]
+        ]
       },
       vi: {
         category: "Hệ thống nhúng · STM32",
@@ -194,7 +259,15 @@
           'Hiển thị mượt 240×320 trên màn hình TFT 2.4" qua LTDC và bộ nhớ đệm SDRAM 64 Mbit.',
           "Báo trạng thái khiên/hồi chiêu bằng LED trên board và xuất log điểm số + góc nghiêng qua UART1 (115200 baud)."
         ],
-        photoLabels: ["Màn hình chờ", "Kích hoạt Khiên", "Chơi thực tế"]
+        photoLabels: ["Màn hình chờ", "Kích hoạt Khiên", "Chơi thực tế"],
+        tech: [
+          ["STM32F429ZIT6", "Vi điều khiển", "ARM Cortex-M4F 180 MHz tích hợp FPU xử lý vật lý, va chạm và sinh ngẫu nhiên ở nhịp 20 ms (50 FPS)."],
+          ["C Bare-Metal (HAL/BSP)", "Firmware", "Vòng lặp điều khiển C chạy trực tiếp trên STM32CubeF4 HAL/BSP không qua RTOS, phản hồi tức thời."],
+          ["Con quay L3GD20", "MEMS SPI5", "Cảm biến vận tốc góc 3 trục giao tiếp SPI5 (±500 dps), lọc vùng chết 4°/s để nghiêng mạch mượt."],
+          ["LTDC & LCD ILI9341", "Hiển thị", 'Bộ điều khiển đồ họa LTDC kết hợp DMA2D vẽ khung hình 32-bit ARGB8888 lên màn TFT 240×320 2.4".'],
+          ["SDRAM ngoài 64-Mbit", "Bộ nhớ khung", "Ánh xạ qua FMC tại 0xD0000000, xóa/vẽ lại vùng bẩn có kẹp biên an toàn chống lỗi HardFault."],
+          ["USART1 (115200 8N1)", "Truyền tin", "Xuất trực tiếp log printf vận tốc góc GyroX/GyroY, hồi chiêu tốc biến và điểm số qua chân PA9/PA10."]
+        ]
       },
       type: "photos",
       photos: [
@@ -216,11 +289,14 @@
   let lbOpen = false;
   let i18nNodes = [];
   let shellEls = [];
-  let modalEl, modalPanel, modalBody, lbEl, lbImg, scheduleMeasure;
+  let modalEl, modalPanel, modalBody, lbEl, lbImg, tipEl, scheduleMeasure;
+  let activeTipPill = null;
+  let tipHideT = 0;
 
   const dlg = { modal: { t: 0, fn: null, tr: null }, lb: { t: 0, fn: null, tr: null } };
   const warmed = new Set();
   const rmq = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
 
   function warmUrl(src) {
     if (!src || warmed.has(src) || (navigator.connection && navigator.connection.saveData)) return;
@@ -237,8 +313,71 @@
     });
   }
 
+  function hideTip() {
+    if (tipHideT) { clearTimeout(tipHideT); tipHideT = 0; }
+    if (activeTipPill) {
+      activeTipPill.removeAttribute("aria-describedby");
+      activeTipPill = null;
+    }
+    if (tipEl) {
+      tipEl.classList.remove("is-shown");
+      tipEl.setAttribute("aria-hidden", "true");
+    }
+  }
+
+  function showTip(pill) {
+    if (!tipEl || !finePointer.matches || activeProject || lbOpen) return;
+    const key = pill.getAttribute("data-tip");
+    const text = i18n[lang].tips[key];
+    if (!text) return;
+
+    if (tipHideT) { clearTimeout(tipHideT); tipHideT = 0; }
+    const prevPill = activeTipPill;
+    const glide =
+      tipEl.classList.contains("is-shown") &&
+      prevPill &&
+      prevPill.parentElement === pill.parentElement;
+
+    if (prevPill && prevPill !== pill) {
+      prevPill.removeAttribute("aria-describedby");
+    }
+    activeTipPill = pill;
+    pill.setAttribute("aria-describedby", "tech-tip");
+
+    const rect = pill.getBoundingClientRect();
+    const navBottom = shellEls[0] ? shellEls[0].getBoundingClientRect().bottom : 64;
+    const catHost = pill.closest("[data-cat]");
+    if (catHost) tipEl.setAttribute("data-cat", catHost.getAttribute("data-cat"));
+    else tipEl.removeAttribute("data-cat");
+    tipEl.textContent = text;
+    const tw = tipEl.offsetWidth || 260;
+    const th = tipEl.offsetHeight || 44;
+    const x = Math.min(window.innerWidth - tw - 12, Math.max(12, rect.left + rect.width * 0.5 - tw * 0.5));
+    const above = rect.top - th - 10;
+    const below = rect.bottom + 10;
+    const y =
+      above >= navBottom + 6 || below + th + 12 > window.innerHeight
+        ? Math.max(navBottom + 6, above)
+        : below;
+
+    if (!glide) {
+      tipEl.style.transition = "none";
+      tipEl.classList.remove("is-shown");
+      tipEl.style.setProperty("--tx", `${x.toFixed(1)}px`);
+      tipEl.style.setProperty("--ty", `${y.toFixed(1)}px`);
+      void tipEl.offsetWidth;
+      tipEl.style.transition = "";
+    } else {
+      tipEl.style.setProperty("--tx", `${x.toFixed(1)}px`);
+      tipEl.style.setProperty("--ty", `${y.toFixed(1)}px`);
+    }
+    tipEl.classList.add("is-shown");
+    tipEl.setAttribute("aria-hidden", "false");
+  }
+
   function syncLock() {
     const open = Boolean(activeProject || lbOpen);
+    if (open) hideTip();
     for (let i = 0; i < shellEls.length; i++) shellEls[i].inert = open;
     if (modalEl) modalEl.inert = !activeProject || lbOpen;
     if (lbEl) lbEl.inert = !lbOpen;
@@ -269,7 +408,12 @@
     $("modal-visual-heading").textContent = copy.visualHeading;
     $("modal-github-link").href = proj.github;
     $("modal-highlights").innerHTML = copy.highlights.map((h) => `<li>${esc(h)}</li>`).join("");
-    $("modal-tags").innerHTML = proj.tags.map((t) => `<span class="meta-pill">${esc(t)}</span>`).join("");
+    $("modal-tech").innerHTML = copy.tech
+      .map(
+        ([name, role, desc]) =>
+          `<div class="tech-card"><div class="tech-head"><span class="tech-name">${esc(name)}</span><span class="tech-role">${esc(role)}</span></div><p class="tech-desc">${esc(desc)}</p></div>`
+      )
+      .join("");
 
     const visuals = $("modal-visuals");
     if (proj.type === "skills") {
@@ -402,6 +546,7 @@
     }
     if (activeGame) $("game-detail").textContent = dict.ranks[activeGame];
     if (activeProject) renderModal();
+    if (activeTipPill) showTip(activeTipPill);
 
     const isEn = next === "en";
     setToggleState($("btn-en"), "active", "aria-pressed", isEn);
@@ -424,6 +569,7 @@
     if (e.key === "Escape") {
       if (lbOpen) { e.preventDefault(); closeLb(); }
       else if (activeProject) { e.preventDefault(); closeModal(); }
+      else if (activeTipPill) hideTip();
       return;
     }
     if (e.key !== "Tab" || (!lbOpen && !activeProject)) return;
@@ -472,6 +618,25 @@
     $("lightbox-close-btn").addEventListener("click", closeLb);
     bindBackdrop(modalEl, closeModal);
     bindBackdrop(lbEl, closeLb);
+
+    document.addEventListener("pointerover", (e) => {
+      if (e.pointerType === "touch") return;
+      const pill = e.target.closest(".meta-pill[data-tip]");
+      if (!pill) return;
+      if (tipHideT) { clearTimeout(tipHideT); tipHideT = 0; }
+      if (pill !== activeTipPill) showTip(pill);
+    }, { passive: true });
+
+    document.addEventListener("pointerout", (e) => {
+      if (!activeTipPill) return;
+      const pill = e.target.closest(".meta-pill[data-tip]");
+      if (pill === activeTipPill && !pill.contains(e.relatedTarget)) {
+        if (tipHideT) clearTimeout(tipHideT);
+        tipHideT = window.setTimeout(hideTip, 65);
+      }
+    }, { passive: true });
+
+    window.addEventListener("blur", hideTip, { passive: true });
 
     document.querySelectorAll(".project-card[data-project-id]").forEach((card) => {
       let done = false;
@@ -542,9 +707,13 @@
     };
 
     window.addEventListener("scroll", () => {
+      if (activeTipPill) hideTip();
       if (!scrollQ) { scrollQ = true; requestAnimationFrame(render); }
     }, { passive: true });
-    window.addEventListener("resize", scheduleMeasure, { passive: true });
+    window.addEventListener("resize", () => {
+      if (activeTipPill) hideTip();
+      scheduleMeasure();
+    }, { passive: true });
 
     if ("ResizeObserver" in window) {
       new ResizeObserver(() => {
@@ -588,22 +757,76 @@
     }
   }
 
-  function initGlow() {
+  // Smooth spring-interpolated ambient glow + card spotlight coordinates
+  function initPointerMotion() {
     const glow = $("ambient-glow");
-    if (!glow || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+
     let tx = window.innerWidth * 0.5;
     let ty = window.innerHeight * 0.2;
-    let q = false;
+    let cx = tx;
+    let cy = ty;
+    let lastT = 0;
+    let glowActive = false;
+    let rafQueued = false;
+    let spotCard = null;
+    let sx = 0;
+    let sy = 0;
+
+    const tickPointer = (now) => {
+      rafQueued = false;
+      if (rmq.matches || !finePointer.matches || lbOpen) {
+        spotCard = null;
+        glowActive = false;
+        lastT = 0;
+        return;
+      }
+
+      const c = spotCard;
+      spotCard = null;
+      const rect = c && c.isConnected ? c.getBoundingClientRect() : null;
+
+      if (rect) {
+        c.style.setProperty("--px", `${(sx - rect.left).toFixed(1)}px`);
+        c.style.setProperty("--py", `${(sy - rect.top).toFixed(1)}px`);
+      }
+
+      if (glowActive && glow && !activeProject) {
+        const dt = lastT ? Math.min(50, Math.max(1, now - lastT)) : 16.67;
+        lastT = now;
+        const a = 1 - Math.pow(0.84, dt / 16.67);
+        cx += (tx - cx) * a;
+        cy += (ty - cy) * a;
+        glow.style.transform = `translate3d(${(cx - 420).toFixed(1)}px, ${(cy - 420).toFixed(1)}px, 0)`;
+        if (Math.abs(tx - cx) > 0.4 || Math.abs(ty - cy) > 0.4) {
+          rafQueued = true;
+          requestAnimationFrame(tickPointer);
+        } else {
+          glowActive = false;
+          lastT = 0;
+        }
+      } else {
+        glowActive = false;
+        lastT = 0;
+      }
+    };
+
     window.addEventListener("pointermove", (e) => {
-      if (activeProject || lbOpen || rmq.matches) return;
-      tx = e.clientX;
-      ty = e.clientY;
-      if (!q) {
-        q = true;
-        requestAnimationFrame(() => {
-          q = false;
-          glow.style.transform = `translate3d(${(tx - 420).toFixed(1)}px, ${(ty - 420).toFixed(1)}px, 0)`;
-        });
+      if (e.pointerType === "touch" || !finePointer.matches || rmq.matches || lbOpen) return;
+      sx = e.clientX;
+      sy = e.clientY;
+
+      const card = e.target.closest(".surface-card, .project-card, .tech-card");
+      if (card) spotCard = card;
+
+      if (glow && !activeProject) {
+        tx = sx;
+        ty = sy;
+        glowActive = true;
+      }
+
+      if ((spotCard || glowActive) && !rafQueued) {
+        rafQueued = true;
+        requestAnimationFrame(tickPointer);
       }
     }, { passive: true });
   }
@@ -616,8 +839,9 @@
     modalBody = $("modal-body");
     lbEl = $("lightbox");
     lbImg = $("lightbox-img");
+    tipEl = $("tech-tip");
     initUI();
     initScroll();
-    initGlow();
+    initPointerMotion();
   });
 })();
