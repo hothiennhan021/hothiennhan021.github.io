@@ -252,13 +252,13 @@
       },
       type: "photos",
       photos: [
-        ["kyvuong-dual-sync.webp", "Kỳ Vương Online — Real-time Dual-Client White/Black Sync & TCP Server Log", 1842, 1080],
-        ["kyvuong-gameplay.webp", "Kỳ Vương Online — Live WPF Match, Legal Move Highlights & Chat", 1536, 1045],
-        ["kyvuong-checkmate.webp", "Kỳ Vương Online — Checkmate Overlay & Database Persistence Log", 1536, 1045],
-        ["kyvuong-match-found.webp", "Kỳ Vương Online — 15-Second Matchmaking Confirmation Dialog", 1372, 883],
-        ["kyvuong-analysis-arrow.webp", "Kỳ Vương Online — Post-Game Analysis Board & Best-Move Suggestion Arrow", 1432, 937],
-        ["kyvuong-analysis-stats.webp", "Kỳ Vương Online — Lichess Cloud Eval Move Classification & Mate-in-1", 1531, 1080],
-        ["kyvuong-leaderboard.webp", "Kỳ Vương Online — Global Elo Rating Leaderboard", 1275, 974],
+        ["kyvuong-dual-sync.webp", "Kỳ Vương Online — Real-time Dual-Client White/Black Sync & TCP Server Log", 3684, 2160],
+        ["kyvuong-gameplay.webp", "Kỳ Vương Online — Live WPF Match, Legal Move Highlights & Chat", 3072, 2090],
+        ["kyvuong-checkmate.webp", "Kỳ Vương Online — Checkmate Overlay & Database Persistence Log", 3072, 2090],
+        ["kyvuong-match-found.webp", "Kỳ Vương Online — 15-Second Matchmaking Confirmation Dialog", 2744, 1766],
+        ["kyvuong-analysis-arrow.webp", "Kỳ Vương Online — Post-Game Analysis Board & Best-Move Suggestion Arrow", 2864, 1874],
+        ["kyvuong-analysis-stats.webp", "Kỳ Vương Online — Lichess Cloud Eval Move Classification & Mate-in-1", 3062, 2160],
+        ["kyvuong-leaderboard.webp", "Kỳ Vương Online — Global Elo Rating Leaderboard", 2550, 1748],
         ["kyvuong-arch.svg", "Kỳ Vương Online — 6-Project .NET 8 TCP Architecture", 1200, 900]
       ]
     },
@@ -360,9 +360,9 @@
       },
       type: "photos",
       photos: [
-        ["stm32-start.jpg", "STM32 Gyro Dodge — Start Screen", 637, 742],
-        ["stm32-shield.jpg", "STM32 Gyro Dodge — Shield Active", 633, 777],
-        ["stm32-gameplay.jpg", "STM32 Gyro Dodge — Gameplay", 610, 811]
+        ["stm32-start.jpg", "STM32 Gyro Dodge — Start Screen", 1274, 1484],
+        ["stm32-shield.jpg", "STM32 Gyro Dodge — Shield Active", 1266, 1554],
+        ["stm32-gameplay.jpg", "STM32 Gyro Dodge — Gameplay", 1220, 1622]
       ]
     }
   };
