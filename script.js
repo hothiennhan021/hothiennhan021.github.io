@@ -151,39 +151,39 @@
       en: {
         category: "AI Workflows",
         summary:
-          "Token-optimized Agent Skills for Google Antigravity and Claude Code combining Gemini, Claude, and Codex with adaptive Wave DAG routing, sharded review councils, Static-Prefix KV caching, and unattended overnight execution.",
+          "Zero-loss token-optimized Agent Skills (v3) for Google Antigravity and Claude Code powered by a deterministic 0-token PowerShell engine (ai-flow.ps1), combining Gemini, Claude, and Codex with Wave DAG routing, Clean-CWD 90% KV caching, plugin-stripped CLIs, and unattended overnight execution.",
         visualHeading: "Skill Workflows",
         highlights: [
-          "11 modular skills led by an adaptive Master Orchestrator (Tier S/M/L Wave DAGs), Sharded run_workflow Councils, parallel Claude+Codex review, and tri-model overnight pipelines.",
-          "4-layer token economy: 0-tool Claude brain calls (--tools \"\"), MCP-stripped ephemeral Codex, Static-Prefix 75%-90% KV-cache prompts, and shell-edge log compression.",
-          "Append-only ISSUES_LEDGER.md and monotonic non-regression ratchets preventing false-positive re-litigation and A->B->A oscillation."
+          "11 modular skills backed by ai-flow.ps1 (0 LLM tokens): <40 ms secret-safe warm Git snapshots, 4-scope & inter-round 1-hop caller diff slicing, milestone spec packing, and dirty-safe detached worktree Waves.",
+          "Cuts idle <skills> prompt overhead by 55.6% and active SKILL.md bodies by 43.9%, runs 0-tool Claude (--tools=\"\") from Clean-CWD for 90% KV cache hits, and strips global MCPs/plugins from native codex.exe (-3k..8k cold tokens/call).",
+          "Immutable EOF-append ISSUES_LEDGER.md, 1-line JSONL / strict JSON-schema findings, and overnight-runner.ps1 v3 with exact terminal-event usage accounting across Gemini, OpenAI, and Anthropic."
         ],
         tech: [
-          ["Antigravity & run_workflow", "Host & DAG", "Executes parallel branch/worktree waves, sharded JSON-schema councils, and tiered subagent firewalls."],
-          ["Gemini (Native Agent)", "Orchestrator", "Routes Tier S/M/L tasks, slices context under 40k tokens, and compresses build/test logs."],
-          ["Claude CLI (claude -p)", "Architect", "Runs 0-tool pure-brain specs (--tools \"\") and KV-cached read-only code rulings."],
-          ["Codex CLI (exec / review)", "Worker & Audit", "Executes ephemeral MCP-stripped implementations, --worktree waves, and parallel diff audits."],
-          ["Antigravity CLI & PowerShell", "Automation", "Powers structured --json-schema agy reviews and pre-flight overnight-runner.ps1 v2 loops."],
-          ["Static-Prefix + ISSUES_LEDGER", "Protocol", "Preserves 75%-90% prefix KV cache across rounds while tracking every finding to convergence."]
+          ["ai-flow.ps1 (v3 Engine)", "0-Token Core", "Handles UTF-8 No-BOM I/O, <40 ms warm Git snapshots, 1-hop caller slicing, detached worktrees, and log compression."],
+          ["Antigravity & run_workflow", "Host & DAG", "Executes parallel branch waves, stateful sharded Cold-Eye councils, and subagent context firewalls (<35k tok)."],
+          ["Claude CLI (claude -p)", "Architect", "Runs Clean-CWD 0-tool pure-brain specs (--tools=\"\") preserving 90% prefix KV cache across edit rounds."],
+          ["Codex CLI (Native Rust)", "Worker & Audit", "Executes plugin/MCP-stripped workspace-write builds, detached worktree waves, and parallel read-only diff audits."],
+          ["Antigravity CLI & Runner v3", "Automation", "Powers schema-validated agy --mode plan reviews and milestone-scoped overnight-runner.ps1 v3 failover."],
+          ["Static-Prefix + ISSUES_LEDGER", "Protocol", "Append-only EOF ledger + 1-line JSONL findings eliminating false-positive re-litigation and A->B->A churn."]
         ]
       },
       vi: {
         category: "Quy trình AI",
         summary:
-          "Bộ 11 Agent Skills tối ưu token cho Google Antigravity và Claude Code, phối hợp Gemini, Claude và Codex với điều phối DAG theo Wave, hội đồng kiểm định phân mảnh, Static-Prefix KV Cache và chạy tự động xuyên đêm.",
+          "Bộ 11 Agent Skills tối ưu token không giảm hiệu suất (v3) cho Google Antigravity và Claude Code, vận hành trên động cơ tất định 0-token (ai-flow.ps1), phối hợp Gemini, Claude và Codex với điều phối Wave DAG, Clean-CWD giữ 90% KV Cache và chạy tự động xuyên đêm.",
         visualHeading: "Sơ đồ từng Skill",
         highlights: [
-          "11 skill chuyên biệt dẫn đầu bởi Master Orchestrator (phân tầng Tier S/M/L & chạy Wave song song), hội đồng Sharded Council trên max-optimize, review kép song song và pipeline 3 mô hình chạy đêm.",
-          "4 tầng tiết kiệm token sâu: Claude 0-tool (--tools \"\"), Codex tắt MCP thừa (--ephemeral), cấu trúc prompt Static-Prefix giữ 75%–90% KV Cache và lọc nén log tại biên Shell.",
-          "Sổ cái chỉ-nối-thêm ISSUES_LEDGER.md kết hợp chốt chặn chống tụt lùi, triệt tiêu bắt lặp lỗi giả và dao động A->B->A."
+          "11 skill tích hợp động cơ ai-flow.ps1 (0 LLM token): chụp warm Git snapshot bảo mật <40 ms, cắt lát diff liên vòng kèm caller 1-hop, đóng gói đặc tả theo Milestone và cô lập nhánh bằng detached worktree.",
+          "Giảm 55,6% thuế prompt YAML thụ động và 43,9% kích thước SKILL.md, chạy Claude 0-tool (--tools=\"\") từ Clean-CWD giữ trọn 90% KV Cache và gỡ sạch MCP/plugin thừa trên codex.exe (-3k..8k cold token/lệnh).",
+          "Sổ cái chỉ-nối-cuối-file ISSUES_LEDGER.md, chuẩn kết quả JSONL / strict JSON Schema không xung đột, và overnight-runner.ps1 v3 đo chính xác token thực tế của Gemini, OpenAI và Anthropic."
         ],
         tech: [
-          ["Antigravity & run_workflow", "Nền tảng & DAG", "Thực thi Wave song song cô lập nhánh, hội đồng kiểm định ép JSON Schema và tường lửa subagent."],
-          ["Gemini (Native Agent)", "Điều phối", "Phân loại độ khó Tier S/M/L, cắt lát ngữ cảnh giữ luồng chính < 40k token và nén log kiểm thử."],
-          ["Claude CLI (claude -p)", "Kiến trúc", "Chạy chế độ não thuần 0-tool (--tools \"\") lập đặc tả và phán quyết review giữ trọn KV Cache."],
-          ["Codex CLI (exec / review)", "Thực thi", "Triển khai code --ephemeral tắt MCP thừa, hỗ trợ --worktree song song và kiểm toán diff độc lập."],
-          ["Antigravity CLI & PowerShell", "Tự động hóa", "Chạy agy -p --json-schema gọn nhẹ từ Claude Code và overnight-runner.ps1 v2 có chống kẹt."],
-          ["Static-Prefix + ISSUES_LEDGER", "Giao thức", "Giữ 75%–90% giảm giá KV Cache qua các vòng lặp và khóa trạng thái từng lỗi tới khi hội tụ."]
+          ["ai-flow.ps1 (Động cơ v3)", "Lõi 0-Token", "Xử lý UTF-8 No-BOM, warm Git snapshot <40 ms, trích xuất caller 1-hop, detached worktree và nén log kiểm thử."],
+          ["Antigravity & run_workflow", "Nền tảng & DAG", "Thực thi Wave song song cô lập nhánh, hội đồng Cold-Eye giữ trạng thái và tường lửa ngữ cảnh (<35k token)."],
+          ["Claude CLI (claude -p)", "Kiến trúc", "Chạy não thuần 0-tool (--tools=\"\") tại Clean-CWD bảo toàn 90% giảm giá KV Cache qua mọi vòng sửa code."],
+          ["Codex CLI (Native Rust)", "Thực thi", "Triển khai code workspace-write tắt sạch plugin/MCP thừa, chạy Wave worktree và kiểm toán diff song song."],
+          ["Antigravity CLI & Runner v3", "Tự động hóa", "Chạy agy --mode plan ép JSON Schema từ Claude Code và overnight-runner.ps1 v3 có chống kẹt snapshot."],
+          ["Static-Prefix + ISSUES_LEDGER", "Giao thức", "Sổ cái nối cuối file + JSONL 1 dòng triệt tiêu bắt lặp lỗi giả và dao động A->B->A."]
         ]
       },
       type: "skills"

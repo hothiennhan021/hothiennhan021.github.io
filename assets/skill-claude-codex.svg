@@ -50,7 +50,7 @@
     <rect x="230" y="0" width="204" height="58" rx="8" class="step"/>
     <use href="#icon-codex" x="240" y="11"/>
     <text x="268" y="26" class="step-title">2. Codex Builds</text>
-    <text x="268" y="44" class="step-desc">full-auto code, test &amp; report</text>
+    <text x="268" y="44" class="step-desc">Pre-sliced lean build &amp; test</text>
 
     <line x1="434" y1="29" x2="458" y2="29" class="conn"/>
 
