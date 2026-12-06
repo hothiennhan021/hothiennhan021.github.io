@@ -155,7 +155,7 @@
         visualHeading: "Skill Workflows",
         highlights: [
           "11 modular skills backed by ai-flow.ps1 v4 (0 LLM tokens): 1-turn atomic spec/audit/delegation pipelines, <40 ms secret-safe warm Git snapshots, directory-grouped repo maps, 1-hop caller slicing, and detached worktree Waves.",
-          "Cuts total SKILL.md overhead by >72% vs. v1 (60%+ idle <skills> YAML reduction) with 100% v1 output quality parity via built-in role presets, automatic truncated-slice Read/Grep fallback, and plugin-stripped codex.exe (-3k..8k cold tokens/call).",
+          "Cuts SKILL.md token footprint by 72.5% per skill (~70% total across 11 skills vs. 10 in v1, 60% per-skill idle YAML cut) with 100% v1 output quality parity via built-in role presets, automatic truncated-slice Read/Grep fallback, and plugin-stripped codex.exe (-3k..8k cold tokens/call).",
           "Immutable EOF-append ISSUES_LEDGER.md, 1-line JSONL / strict JSON-schema findings, and overnight-runner.ps1 with exact terminal-event usage accounting across Gemini, OpenAI, and Anthropic."
         ],
         tech: [
@@ -174,7 +174,7 @@
         visualHeading: "Sơ đồ từng Skill",
         highlights: [
           "11 skill tích hợp động cơ ai-flow.ps1 v4 (0 LLM token): pipeline spec/audit/ủy quyền 1-turn nguyên tử, chụp warm Git snapshot bảo mật <40 ms, gom nhóm REPO_MAP theo thư mục, trích xuất caller 1-hop và cô lập nhánh bằng detached worktree.",
-          "Cắt giảm >72% tổng token SKILL.md so với v1 (>60% thuế YAML thụ động) mà giữ nguyên 100% chất lượng v1 nhờ preset đặc tả nhúng sẵn, tự động mở Read/Grep khi cắt lát file dài và gỡ sạch MCP/plugin thừa trên codex.exe (-3k..8k cold token/lệnh).",
+          "Cắt giảm 72.5% token mỗi SKILL.md (~70% tổng thể trên 11 skill so với 10 skill ở v1, giảm ~60% thuế YAML thụ động/skill) mà giữ nguyên 100% chất lượng v1 nhờ preset đặc tả nhúng sẵn, tự động mở Read/Grep khi cắt lát file dài và gỡ sạch MCP/plugin thừa trên codex.exe (-3k..8k cold token/lệnh).",
           "Sổ cái chỉ-nối-cuối-file ISSUES_LEDGER.md, chuẩn JSONL / strict JSON Schema không xung đột, và overnight-runner đo chính xác token thực tế của Gemini, OpenAI và Anthropic."
         ],
         tech: [
