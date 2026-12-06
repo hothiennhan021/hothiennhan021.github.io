@@ -30,36 +30,36 @@
   <rect x="116" y="19" width="76" height="20" rx="10" class="badge"/>
   <text x="154" y="33" text-anchor="middle" class="badge-txt">Antigravity</text>
 
-  <g transform="translate(716, 18)">
+  <g transform="translate(702, 18)">
     <use href="#icon-gemini" x="0" y="0"/>
-    <text x="28" y="15" class="legend-txt">Gemini (Meta-Automation)</text>
+    <text x="28" y="15" class="legend-txt">Atomic Rollback Sync</text>
   </g>
 
   <g transform="translate(22, 54)">
     <rect x="0" y="0" width="204" height="58" rx="8" class="step"/>
     <use href="#icon-gemini" x="10" y="11"/>
-    <text x="38" y="26" class="step-title">1. Edit &amp; Sync</text>
-    <text x="38" y="44" class="step-desc">Update SKILL.md + global dir</text>
+    <text x="38" y="26" class="step-title">1. Edit Skills &amp; Docs</text>
+    <text x="38" y="44" class="step-desc">SKILL.md, README, SVGs</text>
 
     <line x1="204" y1="29" x2="228" y2="29" class="conn"/>
 
     <rect x="230" y="0" width="204" height="58" rx="8" class="step"/>
     <use href="#icon-gemini" x="240" y="11"/>
-    <text x="268" y="26" class="step-title">2. Docs &amp; SVG</text>
-    <text x="268" y="44" class="step-desc">README, workflows.svg, notes</text>
+    <text x="268" y="26" class="step-title">2. Validate Upfront</text>
+    <text x="268" y="44" class="step-desc">YAML, table, XML &amp; JS</text>
 
     <line x1="434" y1="29" x2="458" y2="29" class="conn"/>
 
     <rect x="460" y="0" width="204" height="58" rx="8" class="step"/>
     <use href="#icon-gemini" x="470" y="11"/>
-    <text x="498" y="26" class="step-title">3. Web Profile</text>
-    <text x="498" y="44" class="step-desc">W3bPro5 SVG + script.js</text>
+    <text x="498" y="26" class="step-title">3. Atomic Swap</text>
+    <text x="498" y="44" class="step-desc">Backup + rollback sync</text>
 
     <line x1="664" y1="29" x2="688" y2="29" class="conn"/>
 
     <rect x="690" y="0" width="206" height="58" rx="8" class="step"/>
     <use href="#icon-gemini" x="700" y="11"/>
-    <text x="728" y="26" class="step-title">4. Push Both Repos</text>
-    <text x="728" y="44" class="step-desc">English commits -&gt; origin/main</text>
+    <text x="728" y="26" class="step-title">4. Checked Push</text>
+    <text x="728" y="44" class="step-desc">Clean tree -&gt; origin/main</text>
   </g>
 </svg>

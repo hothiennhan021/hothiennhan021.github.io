@@ -43,32 +43,32 @@
 
   <g transform="translate(468, 18)">
     <use href="#icon-claude" x="0" y="0"/>
-    <text x="28" y="15" class="legend-txt">M1 Brain</text>
-    <use href="#icon-codex" x="92" y="0"/>
-    <text x="120" y="15" class="legend-txt">M2 / M3 Delegated</text>
-    <use href="#icon-gemini" x="236" y="0"/>
-    <text x="264" y="15" class="legend-txt">Default: Native Model</text>
+    <text x="28" y="15" class="legend-txt">Claude Brain</text>
+    <use href="#icon-codex" x="116" y="0"/>
+    <text x="144" y="15" class="legend-txt">Codex Audit</text>
+    <use href="#icon-gemini" x="234" y="0"/>
+    <text x="262" y="15" class="legend-txt">Worker / Native</text>
   </g>
 
   <g transform="translate(22, 54)">
     <rect x="0" y="0" width="204" height="58" rx="8" class="step"/>
     <use href="#icon-claude" x="10" y="11"/>
-    <text x="38" y="26" class="step-title">1. Sharded Council</text>
-    <text x="38" y="44" class="step-desc">Parallel 6D shards + JSON</text>
+    <text x="38" y="26" class="step-title">1. Sharded Audit</text>
+    <text x="38" y="44" class="step-desc">Higher-rank 6D council</text>
 
     <line x1="204" y1="29" x2="228" y2="29" class="conn"/>
 
     <rect x="230" y="0" width="204" height="58" rx="8" class="step"/>
-    <use href="#icon-codex" x="240" y="11"/>
-    <text x="268" y="26" class="step-title">2. Batch Optimize</text>
-    <text x="268" y="44" class="step-desc">M1-&gt;M2-&gt;M3 or Native fix</text>
+    <use href="#icon-gemini" x="240" y="11"/>
+    <text x="268" y="26" class="step-title">2. Lowest-Rank Fix</text>
+    <text x="268" y="44" class="step-desc">Worker edits + verifies</text>
 
     <line x1="434" y1="29" x2="458" y2="29" class="conn"/>
 
     <rect x="460" y="0" width="204" height="58" rx="8" class="step"/>
-    <use href="#icon-gemini" x="470" y="11"/>
+    <use href="#icon-codex" x="470" y="11"/>
     <text x="498" y="26" class="step-title">3. Delta + Ratchet</text>
-    <text x="498" y="44" class="step-desc">1-hop slice + non-regression</text>
+    <text x="498" y="44" class="step-desc">1-hop slice + Carbon check</text>
 
     <line x1="664" y1="29" x2="688" y2="29" class="conn"/>
 

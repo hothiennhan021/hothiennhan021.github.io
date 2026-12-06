@@ -35,38 +35,38 @@
   <rect x="112" y="19" width="84" height="20" rx="10" class="badge"/>
   <text x="154" y="33" text-anchor="middle" class="badge-txt">Claude Code</text>
 
-  <g transform="translate(658, 18)">
+  <g transform="translate(598, 18)">
     <use href="#icon-claude" x="0" y="0"/>
-    <text x="28" y="15" class="legend-txt">Claude Code</text>
-    <use href="#icon-gemini" x="122" y="0"/>
-    <text x="150" y="15" class="legend-txt">Antigravity (agy)</text>
+    <text x="28" y="15" class="legend-txt">Claude (Judge)</text>
+    <use href="#icon-gemini" x="138" y="0"/>
+    <text x="166" y="15" class="legend-txt">agy (Audit &amp; Fix)</text>
   </g>
 
   <g transform="translate(22, 54)">
     <rect x="0" y="0" width="204" height="58" rx="8" class="step"/>
-    <use href="#icon-claude" x="10" y="11"/>
-    <text x="38" y="26" class="step-title">1. Code &amp; Scope</text>
-    <text x="38" y="44" class="step-desc">Detects diff &amp; local checks</text>
+    <use href="#icon-gemini" x="10" y="11"/>
+    <text x="38" y="26" class="step-title">1. agy Plan Audit</text>
+    <text x="38" y="44" class="step-desc">audit-agy --mode plan</text>
 
     <line x1="204" y1="29" x2="228" y2="29" class="conn"/>
 
     <rect x="230" y="0" width="204" height="58" rx="8" class="step"/>
-    <use href="#icon-gemini" x="240" y="11"/>
-    <text x="268" y="26" class="step-title">2. agy Review</text>
-    <text x="268" y="44" class="step-desc">agy -p --mode plan (read-only)</text>
+    <use href="#icon-claude" x="240" y="11"/>
+    <text x="268" y="26" class="step-title">2. Claude Ruling</text>
+    <text x="268" y="44" class="step-desc">Triage -&gt; FIX_PLAN.md</text>
 
     <line x1="434" y1="29" x2="458" y2="29" class="conn"/>
 
     <rect x="460" y="0" width="204" height="58" rx="8" class="step"/>
-    <use href="#icon-claude" x="470" y="11"/>
-    <text x="498" y="26" class="step-title">3. Triage &amp; Fix</text>
-    <text x="498" y="44" class="step-desc">Accepts valid P0/P1 findings</text>
+    <use href="#icon-gemini" x="470" y="11"/>
+    <text x="498" y="26" class="step-title">3. agy Auto Fix</text>
+    <text x="498" y="44" class="step-desc">ask-agy -Mode write</text>
 
     <line x1="664" y1="29" x2="688" y2="29" class="conn"/>
 
     <rect x="690" y="0" width="206" height="58" rx="8" class="step"/>
     <use href="#icon-claude" x="700" y="11"/>
-    <text x="728" y="26" class="step-title">4. Severity Gate</text>
-    <text x="728" y="44" class="step-desc">Stops once P0 = 0 &amp; P1 = 0</text>
+    <text x="728" y="26" class="step-title">4. Claude Verifies</text>
+    <text x="728" y="44" class="step-desc">Stops on P0=0 &amp; P1=0</text>
   </g>
 </svg>

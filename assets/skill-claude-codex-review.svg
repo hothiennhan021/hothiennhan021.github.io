@@ -41,40 +41,40 @@
   <rect x="176" y="19" width="76" height="20" rx="10" class="badge"/>
   <text x="214" y="33" text-anchor="middle" class="badge-txt">Antigravity</text>
 
-  <g transform="translate(598, 18)">
+  <g transform="translate(508, 18)">
     <use href="#icon-claude" x="0" y="0"/>
-    <text x="28" y="15" class="legend-txt">Claude</text>
-    <use href="#icon-gemini" x="92" y="0"/>
-    <text x="120" y="15" class="legend-txt">Gemini</text>
-    <use href="#icon-codex" x="184" y="0"/>
-    <text x="212" y="15" class="legend-txt">Codex</text>
+    <text x="28" y="15" class="legend-txt">Claude (Rank 1)</text>
+    <use href="#icon-codex" x="136" y="0"/>
+    <text x="164" y="15" class="legend-txt">Codex (Rank 2)</text>
+    <use href="#icon-gemini" x="272" y="0"/>
+    <text x="300" y="15" class="legend-txt">Gemini (Worker)</text>
   </g>
 
   <g transform="translate(22, 54)">
     <rect x="0" y="0" width="204" height="58" rx="8" class="step"/>
     <use href="#icon-claude" x="10" y="11"/>
     <text x="38" y="26" class="step-title">1. Parallel Council</text>
-    <text x="38" y="44" class="step-desc">Claude + Codex scan together</text>
+    <text x="38" y="44" class="step-desc">Claude + Codex read-only</text>
 
     <line x1="204" y1="29" x2="228" y2="29" class="conn"/>
 
     <rect x="230" y="0" width="204" height="58" rx="8" class="step"/>
     <use href="#icon-gemini" x="240" y="11"/>
-    <text x="268" y="26" class="step-title">2. Ledger &amp; Fix</text>
-    <text x="268" y="44" class="step-desc">Deduplicate -&gt; batch fix</text>
+    <text x="268" y="26" class="step-title">2. Worker &amp; Carbon</text>
+    <text x="268" y="44" class="step-desc">Gemini fixes + ledger</text>
 
     <line x1="434" y1="29" x2="458" y2="29" class="conn"/>
 
     <rect x="460" y="0" width="204" height="58" rx="8" class="step"/>
     <use href="#icon-codex" x="470" y="11"/>
-    <text x="498" y="26" class="step-title">3. KV-Cached Loop</text>
-    <text x="498" y="44" class="step-desc">No-MCP stdin -&gt; APPROVED</text>
+    <text x="498" y="26" class="step-title">3. audit-codex Loop</text>
+    <text x="498" y="44" class="step-desc">Delta audit -&gt; APPROVED</text>
 
     <line x1="664" y1="29" x2="688" y2="29" class="conn"/>
 
     <rect x="690" y="0" width="206" height="58" rx="8" class="step"/>
     <use href="#icon-claude" x="700" y="11"/>
-    <text x="728" y="26" class="step-title">Phase 3: Sign-Off</text>
-    <text x="728" y="44" class="step-desc">Final regression check</text>
+    <text x="728" y="26" class="step-title">4. Claude Sign-Off</text>
+    <text x="728" y="44" class="step-desc">Mandatory Phase-3 gate</text>
   </g>
 </svg>

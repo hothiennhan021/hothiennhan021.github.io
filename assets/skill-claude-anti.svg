@@ -36,25 +36,25 @@
   <rect x="110" y="19" width="76" height="20" rx="10" class="badge"/>
   <text x="148" y="33" text-anchor="middle" class="badge-txt">Antigravity</text>
 
-  <g transform="translate(690, 18)">
+  <g transform="translate(612, 18)">
     <use href="#icon-claude" x="0" y="0"/>
-    <text x="28" y="15" class="legend-txt">Claude (Brain)</text>
-    <use href="#icon-gemini" x="128" y="0"/>
-    <text x="156" y="15" class="legend-txt">Gemini</text>
+    <text x="28" y="15" class="legend-txt">Claude (Rank 1 Brain)</text>
+    <use href="#icon-gemini" x="166" y="0"/>
+    <text x="194" y="15" class="legend-txt">Gemini (Worker)</text>
   </g>
 
   <g transform="translate(22, 54)">
     <rect x="0" y="0" width="280" height="58" rx="8" class="step"/>
     <use href="#icon-claude" x="10" y="10"/>
-    <text x="38" y="25" class="step-title">1. Draft Design</text>
-    <text x="38" y="44" class="step-desc">Read-only Brain -&gt; DESIGN_DRAFT.md</text>
+    <text x="38" y="25" class="step-title">1. Grounded Spec</text>
+    <text x="38" y="44" class="step-desc">spec-claude -&gt; DESIGN_DRAFT/SPEC</text>
 
     <line x1="280" y1="29" x2="305" y2="29" class="conn"/>
 
     <rect x="308" y="0" width="280" height="58" rx="8" class="step"/>
     <use href="#icon-gemini" x="318" y="10"/>
-    <text x="346" y="25" class="step-title">2. Review &amp; Analyze</text>
-    <text x="346" y="44" class="step-desc">Checks repo &amp; toolchain -&gt; critique .md</text>
+    <text x="346" y="25" class="step-title">2. Carbon Critique</text>
+    <text x="346" y="44" class="step-desc">Checks repo &amp; edge cases .md</text>
 
     <line x1="588" y1="29" x2="613" y2="29" class="conn"/>
 
@@ -67,31 +67,31 @@
   <g transform="translate(22, 126)">
     <rect x="0" y="0" width="204" height="58" rx="8" class="step"/>
     <use href="#icon-gemini" x="10" y="10"/>
-    <text x="38" y="25" class="step-title">4. Implement &amp; .md</text>
-    <text x="38" y="44" class="step-desc">Build, test -&gt; IMPL_REPORT</text>
+    <text x="38" y="25" class="step-title">4. Build &amp; Verify</text>
+    <text x="38" y="44" class="step-desc">Gemini builds Mi + tests</text>
 
     <line x1="204" y1="29" x2="228" y2="29" class="conn"/>
 
     <rect x="230" y="0" width="204" height="58" rx="8" class="step"/>
     <use href="#icon-claude" x="240" y="10"/>
-    <text x="268" y="25" class="step-title">5. Review .md</text>
-    <text x="268" y="44" class="step-desc">Tags [P0]/[P1]/[P2] read-only</text>
+    <text x="268" y="25" class="step-title">5. KV-Cached Review</text>
+    <text x="268" y="44" class="step-desc">Read-only + ISSUES_LEDGER</text>
 
     <line x1="434" y1="29" x2="458" y2="29" class="conn"/>
 
     <rect x="460" y="0" width="204" height="58" rx="8" class="step"/>
     <use href="#icon-gemini" x="470" y="10"/>
-    <text x="498" y="25" class="step-title">6. Rebuttal</text>
-    <text x="498" y="44" class="step-desc">AGREE or REBUT w/ evidence</text>
+    <text x="498" y="25" class="step-title">6. Carbon Rebuttal</text>
+    <text x="498" y="44" class="step-desc">AGREE fix or REBUT proof</text>
 
     <line x1="664" y1="29" x2="688" y2="29" class="conn"/>
 
     <rect x="690" y="0" width="206" height="58" rx="8" class="step"/>
     <use href="#icon-claude" x="700" y="10"/>
-    <text x="728" y="25" class="step-title">7. Final Decision</text>
-    <text x="728" y="44" class="step-desc">Locks FIX_PLAN or APPROVED</text>
+    <text x="728" y="25" class="step-title">7. Final Ruling</text>
+    <text x="728" y="44" class="step-desc">0-tool ruling or APPROVED</text>
   </g>
 
   <rect x="22" y="196" width="896" height="20" rx="5" fill="#1E1B4B" stroke="#3730A3" stroke-width="0.8"/>
-  <text x="470" y="210" text-anchor="middle" class="loop-txt">Loops continuously (Steps 4 -&gt; 7) until Claude outputs MILESTONE_APPROVED / PROJECT_COMPLETE</text>
+  <text x="470" y="210" text-anchor="middle" class="loop-txt">Claude &gt; Gemini loop (Steps 4 -&gt; 7) until Claude outputs MILESTONE_APPROVED / PROJECT_COMPLETE</text>
 </svg>

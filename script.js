@@ -46,9 +46,9 @@
       },
       tips: {
         agy: "Host agentic IDE & CLI executing modular SKILL.md workflows.",
-        gemini: "Native Antigravity model orchestrating state handoffs and fast verification.",
-        claude: "Headless Claude Code CLI (claude -p) for architecture specs and read-only audits.",
-        codex: "Sandboxed Codex CLI for workspace-write implementation and read-only diff review.",
+        gemini: "Rank-3 worker executing delegated builds/tests, with Gemini Carbon re-analysis authority.",
+        claude: "Rank-1 architect & chief judge (claude -p) locking specs, rulings, and read-only sign-offs.",
+        codex: "Rank-2 read-only critic/auditor (and sole delegated writer in Claude+Codex or single-worker flows).",
         verilog: "Synthesizable synchronous RTL for game logic, VGA timing, and I/O.",
         de2: "Altera DE2 development board (50 MHz clock, VGA DAC, 7-seg LEDs).",
         cyclone2: "EP2C35F672C6 FPGA fabric executing parallel hardware logic.",
@@ -106,9 +106,9 @@
       },
       tips: {
         agy: "IDE & CLI tác tử nạp quy trình SKILL.md và điều phối công cụ tự động.",
-        gemini: "Mô hình nền trên Antigravity điều phối trạng thái và kiểm chứng nhanh.",
-        claude: "Claude Code CLI (claude -p) lập đặc tả kiến trúc và kiểm toán chỉ đọc.",
-        codex: "Codex CLI triển khai code trong sandbox và review diff ở chế độ chỉ đọc.",
+        gemini: "Worker Bậc 3 thực thi code/test được giao, kèm đặc quyền phân tích lại của Gemini Carbon.",
+        claude: "Kiến trúc sư & Giám khảo Bậc 1 (claude -p) khóa đặc tả, phán quyết tranh chấp và nghiệm thu chỉ-đọc.",
+        codex: "Kiểm toán viên chỉ-đọc Bậc 2 (và Worker thực thi khi đi cặp Claude+Codex hoặc gọi đơn).",
         verilog: "Ngôn ngữ mô tả phần cứng RTL tổng hợp toàn bộ logic game, VGA và I/O.",
         de2: "Kit phát triển Altera DE2 (xung 50 MHz, DAC VGA, LED 7 đoạn, nút nhấn).",
         cyclone2: "Chip FPGA EP2C35F672C6 chạy song song toàn bộ các khối mạch số.",
@@ -151,38 +151,38 @@
       en: {
         category: "AI Workflows",
         summary:
-          "Zero-loss token-optimized Agent Skills (v4) for Google Antigravity and Claude Code powered by an atomic 0-token PowerShell engine (ai-flow.ps1), combining Gemini, Claude, and Codex with Wave DAG routing, built-in v1 anti-drift presets, Clean-CWD 90% KV caching, and unattended overnight execution.",
+          "Zero-loss token-optimized Agent Skills (v4) for Google Antigravity and Claude Code powered by an atomic 0-token PowerShell engine (ai-flow.ps1), enforcing the Claude > Codex > Gemini cascading hierarchy (+ Gemini Carbon re-analysis), v1 anti-drift presets, Clean-CWD static-prefix KV caching, and unattended overnight execution.",
         visualHeading: "Skill Workflows",
         highlights: [
-          "11 modular skills backed by ai-flow.ps1 v4 (0 LLM tokens): 1-turn atomic spec/audit/delegation pipelines, <40 ms secret-safe warm Git snapshots, directory-grouped repo maps, 1-hop caller slicing, and detached worktree Waves.",
-          "Cuts SKILL.md token footprint by 72.5% per skill (~70% total across 11 skills vs. 10 in v1, 60% per-skill idle YAML cut) with 100% v1 output quality parity via built-in role presets, automatic truncated-slice Read/Grep fallback, and plugin-stripped codex.exe (-3k..8k cold tokens/call).",
-          "Immutable EOF-append ISSUES_LEDGER.md, 1-line JSONL / strict JSON-schema findings, and overnight-runner.ps1 with exact terminal-event usage accounting across Gemini, OpenAI, and Anthropic."
+          "Strict Claude > Codex > Gemini hierarchy across 11 modular skills: higher-ranked models architect, audit read-only, and rule on disputes while delegating code edits to the lowest-ranked model present (with Gemini Carbon re-analysis authority).",
+          "Cuts SKILL.md token footprint by 69.0% per skill (~66% total across 11 skills vs. 10 in v1, ~60% per-skill idle YAML cut) while preserving 100% of v1's anti-drift role presets and full-file visibility via ai-flow.ps1, truncated-slice Read/Grep auto-switch, and plugin-stripped codex.exe (-3k..8k cold tokens/call).",
+          "Hardened production engine: sub-second (~500-700 ms warm-index) --no-renames secret-safe Git snapshots, conflict-guarded wave-merge worktrees, atomic rollback sync-skills, dual stderr+stdout quota detection, and quota-confirmed overnight failover."
         ],
         tech: [
-          ["ai-flow.ps1 (v4 Engine)", "0-Token Core", "Embeds v1 anti-drift presets, 1-turn atomic pipelines, <40 ms warm Git snapshots, and log compression."],
-          ["Antigravity & run_workflow", "Host & DAG", "Executes parallel branch waves, stateful sharded Cold-Eye councils, and subagent context firewalls (<35k tok)."],
-          ["Claude CLI (claude -p)", "Architect", "Auto-switches between Clean-CWD 0-tool brain (--tools=\"\", 90% KV cache) and Read/Grep review when slices truncate."],
-          ["Codex CLI (Native Rust)", "Worker & Audit", "Executes plugin/MCP-stripped workspace-write builds, detached worktree waves, and parallel read-only diff audits."],
-          ["Antigravity CLI & Runner", "Automation", "Powers schema-validated agy --mode plan reviews and milestone-scoped overnight failover."],
+          ["ai-flow.ps1 (v4 Engine)", "0-Token Core", "Embeds v1 anti-drift presets, 1-turn atomic pipelines, sub-second warm Git snapshots, and atomic rollback sync."],
+          ["Antigravity & Gemini Carbon", "Rank-3 & Host", "Executes delegated Wave builds/tests and exercises evidence-backed Gemini Carbon spec/diff re-analysis."],
+          ["Claude CLI (claude -p)", "Rank-1 Brain", "Read-only architect & chief judge switching between Clean-CWD --tools=\"\" (static-prefix KV cache) and Read/Grep review."],
+          ["Codex CLI (Native Rust)", "Rank-2 Audit", "Plugin/MCP-stripped read-only diff/design auditor (and delegated writer in Claude+Codex or single-worker routes)."],
+          ["Antigravity CLI & Runner", "Automation", "Powers Claude > Gemini agy-review (--mode plan audit + --mode auto fix) and quota-confirmed overnight failover."],
           ["Static-Prefix + ISSUES_LEDGER", "Protocol", "Append-only EOF ledger + 1-line JSONL findings eliminating false-positive re-litigation and A->B->A churn."]
         ]
       },
       vi: {
         category: "Quy trình AI",
         summary:
-          "Bộ 11 Agent Skills tối ưu token tuyệt đối (v4) giữ nguyên 100% chất lượng v1 cho Google Antigravity và Claude Code, vận hành trên động cơ nguyên tử 0-token (ai-flow.ps1), phối hợp Gemini, Claude và Codex với Wave DAG, Clean-CWD 90% KV Cache và chạy xuyên đêm.",
+          "Bộ 11 Agent Skills tối ưu token tuyệt đối (v4) bảo toàn trọn vẹn 100% bộ khung đặc tả và tầm nhìn toàn file chuẩn v1 cho Google Antigravity và Claude Code, vận hành trên động cơ nguyên tử 0-token (ai-flow.ps1) theo luật phân cấp Claude > Codex > Gemini (kèm đặc quyền phân tích lại của Gemini Carbon), Clean-CWD static-prefix KV Cache và chạy xuyên đêm.",
         visualHeading: "Sơ đồ từng Skill",
         highlights: [
-          "11 skill tích hợp động cơ ai-flow.ps1 v4 (0 LLM token): pipeline spec/audit/ủy quyền 1-turn nguyên tử, chụp warm Git snapshot bảo mật <40 ms, gom nhóm REPO_MAP theo thư mục, trích xuất caller 1-hop và cô lập nhánh bằng detached worktree.",
-          "Cắt giảm 72.5% token mỗi SKILL.md (~70% tổng thể trên 11 skill so với 10 skill ở v1, giảm ~60% thuế YAML thụ động/skill) mà giữ nguyên 100% chất lượng v1 nhờ preset đặc tả nhúng sẵn, tự động mở Read/Grep khi cắt lát file dài và gỡ sạch MCP/plugin thừa trên codex.exe (-3k..8k cold token/lệnh).",
-          "Sổ cái chỉ-nối-cuối-file ISSUES_LEDGER.md, chuẩn JSONL / strict JSON Schema không xung đột, và overnight-runner đo chính xác token thực tế của Gemini, OpenAI và Anthropic."
+          "Luật phân cấp bất biến Claude > Codex > Gemini trên 11 skill: mô hình bậc cao chỉ lập đặc tả, kiểm toán chỉ-đọc và phán quyết, giao việc sửa code cho mô hình bậc thấp nhất có mặt (Gemini Carbon giữ quyền phân tích lại có bằng chứng).",
+          "Cắt giảm 69.0% token mỗi SKILL.md (~66% tổng thể trên 11 skill so với 10 skill ở v1, giảm ~60% thuế YAML thụ động/skill) mà vẫn giữ trọn 100% bộ khung đặc tả và tầm nhìn ngữ cảnh chuẩn v1 nhờ preset nhúng sẵn, tự mở Read/Grep khi cắt lát file dài và gỡ sạch plugin thừa trên codex.exe (-3k..8k cold token/lệnh).",
+          "Động cơ thực chiến chống lỗi biên: warm-index Git snapshot --no-renames bảo mật dưới 1 giây (~500–700 ms trên Windows), wave-merge chặn ghi đè xung đột, sync-skills hoán đổi hoàn tác nguyên tử, bắt quota kép stderr+stdout và overnight-runner chuyển pha khi xác nhận hết quota."
         ],
         tech: [
-          ["ai-flow.ps1 (Động cơ v4)", "Lõi 0-Token", "Nhúng sẵn preset đặc tả v1, pipeline 1-turn nguyên tử, warm Git snapshot <40 ms và nén log kiểm thử."],
-          ["Antigravity & run_workflow", "Nền tảng & DAG", "Thực thi Wave song song cô lập nhánh, hội đồng Cold-Eye giữ trạng thái và tường lửa ngữ cảnh (<35k token)."],
-          ["Claude CLI (claude -p)", "Kiến trúc", "Tự động chuyển giữa Clean-CWD 0-tool (--tools=\"\", 90% KV Cache) và Read/Grep khi file dài bị cắt lát."],
-          ["Codex CLI (Native Rust)", "Thực thi", "Triển khai code workspace-write tắt sạch plugin/MCP thừa, chạy Wave worktree và kiểm toán diff song song."],
-          ["Antigravity CLI & Runner", "Tự động hóa", "Chạy agy --mode plan ép JSON Schema từ Claude Code và overnight-runner có chống kẹt snapshot."],
+          ["ai-flow.ps1 (Động cơ v4)", "Lõi 0-Token", "Nhúng sẵn preset đặc tả v1, pipeline 1-turn nguyên tử, warm-index Git snapshot dưới 1 giây và đồng bộ hoàn tác nguyên tử."],
+          ["Antigravity & Gemini Carbon", "Bậc 3 & Host", "Thực thi sửa code/test theo Wave và thực hiện đặc quyền phân tích lại có bằng chứng của Gemini Carbon."],
+          ["Claude CLI (claude -p)", "Bậc 1 Kiến trúc", "Kiến trúc sư & Giám khảo chỉ-đọc tự chuyển giữa Clean-CWD --tools=\"\" (static-prefix KV Cache) và Read/Grep khi cắt lát."],
+          ["Codex CLI (Native Rust)", "Bậc 2 Kiểm toán", "Kiểm toán thiết kế/diff chỉ-đọc tắt sạch plugin thừa (và làm Worker khi đi cặp Claude+Codex hoặc gọi đơn)."],
+          ["Antigravity CLI & Runner", "Tự động hóa", "Vận hành agy-review theo Claude > Gemini (--mode plan quét + --mode auto sửa) và overnight-runner chuyển pha theo quota."],
           ["Static-Prefix + ISSUES_LEDGER", "Giao thức", "Sổ cái nối cuối file + JSONL 1 dòng triệt tiêu bắt lặp lỗi giả và dao động A->B->A."]
         ]
       },

@@ -42,13 +42,13 @@
   <rect x="180" y="19" width="112" height="20" rx="10" class="badge"/>
   <text x="236" y="33" text-anchor="middle" class="badge-txt">Antigravity + /goal</text>
 
-  <g transform="translate(598, 18)">
+  <g transform="translate(508, 18)">
     <use href="#icon-claude" x="0" y="0"/>
-    <text x="28" y="15" class="legend-txt">Claude</text>
-    <use href="#icon-gemini" x="92" y="0"/>
-    <text x="120" y="15" class="legend-txt">Gemini</text>
-    <use href="#icon-codex" x="184" y="0"/>
-    <text x="212" y="15" class="legend-txt">Codex</text>
+    <text x="28" y="15" class="legend-txt">Claude (Rank 1)</text>
+    <use href="#icon-codex" x="136" y="0"/>
+    <text x="164" y="15" class="legend-txt">Codex (Rank 2)</text>
+    <use href="#icon-gemini" x="272" y="0"/>
+    <text x="300" y="15" class="legend-txt">Gemini (Worker)</text>
   </g>
 
   <g transform="translate(22, 54)">
@@ -69,7 +69,7 @@
     <rect x="460" y="0" width="204" height="58" rx="8" class="step"/>
     <use href="#icon-codex" x="470" y="10"/>
     <text x="498" y="25" class="step-title">3. Design Critique</text>
-    <text x="498" y="44" class="step-desc">Loops to DESIGN_APPROVED</text>
+    <text x="498" y="44" class="step-desc">Codex -&gt; DESIGN_APPROVED</text>
 
     <line x1="664" y1="29" x2="688" y2="29" class="conn"/>
 
@@ -83,30 +83,30 @@
     <rect x="0" y="0" width="204" height="58" rx="8" class="step"/>
     <use href="#icon-gemini" x="10" y="10"/>
     <text x="38" y="25" class="step-title">5. Build &amp; Test</text>
-    <text x="38" y="44" class="step-desc">Strict worker -&gt; VERIFY_LOG</text>
+    <text x="38" y="44" class="step-desc">Gemini worker -&gt; VERIFY_LOG</text>
 
     <line x1="204" y1="29" x2="228" y2="29" class="conn"/>
 
     <rect x="230" y="0" width="204" height="58" rx="8" class="step"/>
     <use href="#icon-codex" x="240" y="10"/>
-    <text x="268" y="25" class="step-title">6. Code Review</text>
-    <text x="268" y="44" class="step-desc">Plugin-stripped diff slice R1/R2</text>
+    <text x="268" y="25" class="step-title">6. Read-Only Audit</text>
+    <text x="268" y="44" class="step-desc">Codex reviews diff + spec</text>
 
     <line x1="434" y1="29" x2="458" y2="29" class="conn"/>
 
     <rect x="460" y="0" width="204" height="58" rx="8" class="step"/>
     <use href="#icon-claude" x="470" y="10"/>
-    <text x="498" y="25" class="step-title">7. Issue FIX_PLAN</text>
-    <text x="498" y="44" class="step-desc">Reads review .md -&gt; exact plan</text>
+    <text x="498" y="25" class="step-title">7. 0-Tool FIX_PLAN</text>
+    <text x="498" y="44" class="step-desc">Claude rules -&gt; exact plan</text>
 
     <line x1="664" y1="29" x2="688" y2="29" class="conn"/>
 
     <rect x="690" y="0" width="206" height="58" rx="8" class="step"/>
     <use href="#icon-gemini" x="700" y="10"/>
     <text x="728" y="25" class="step-title">8. Apply &amp; Verify</text>
-    <text x="728" y="44" class="step-desc">Strict fix &amp; re-verify locally</text>
+    <text x="728" y="44" class="step-desc">Gemini fixes + stall guard</text>
   </g>
 
   <rect x="22" y="196" width="896" height="20" rx="5" fill="#1E1B4B" stroke="#3730A3" stroke-width="0.8"/>
-  <text x="470" y="210" text-anchor="middle" class="loop-txt">Repeats across Milestones M1..Mk -&gt; Final Codex audit + Claude PROJECT_COMPLETE sign-off</text>
+  <text x="470" y="210" text-anchor="middle" class="loop-txt">Stage 1 Claude &gt; Codex &gt; Gemini -&gt; quota-confirmed Stage 2 Claude &gt; Codex -&gt; PROJECT_COMPLETE</text>
 </svg>
