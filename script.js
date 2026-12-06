@@ -5,18 +5,23 @@
     en: {
       navHome: "Home",
       navAbout: "About",
-      navProjects: "Projects",
+      navProjects: "0x02",
       navForFun: "0x03",
       heroTagline: "Computer Engineering undergraduate at UIT, VNU-HCM.",
       btnAbout: "About Me",
       backHome: "← Back to Home",
+      whisperProj: "0x02 // coursework & personal builds →",
+      projGateCode: "0x02 // SEALED ARCHIVE · PROJECTS",
+      projGateTitle: "Project Archive",
+      projGateDesc:
+        "Coursework and personal engineering builds across AI orchestration, .NET 8 TCP networking, FPGA RTL, and bare-metal STM32 — tucked away for visitors who want a closer look.",
+      projGateUnlock: "Unseal Projects",
       whisperFun: "0x03 // off-hours sandbox · for fun →",
       gateCode: "0x03 // SEALED SANDBOX · FOR FUN",
       gateTitle: "Curiosity Archive",
       gateDesc:
         "Off-hours RTL, FPGA NPU, and UVM verification experiments autonomously generated with frontier AI models purely out of curiosity — kept sealed and separate from personal coursework.",
       gateUnlock: "Unseal Archive",
-      gateBack: "← Back to Projects",
       gateLock: "Seal archive",
       infoLocLabel: "Location",
       infoUniLabel: "University",
@@ -104,24 +109,30 @@
         sva: "3 bound SystemVerilog Assertion modules checking AXI4-Lite handshakes, Bridge FSM invariants, and APB3 phases.",
         awwskew: "Active AXI4-Lite master driving independent AW-first, W-first, and simultaneous skew plus partial WSTRB errors.",
         icarusci: "Self-checking directed SystemVerilog regression + 3 macro-injected bug-hunt runs in GitHub Actions.",
+        sigil02: "Hidden archive (0x02) — coursework & personal engineering builds.",
         sigil03: "Hidden sandbox (0x03) — off-hours AI hardware experiments for the curious."
       }
     },
     vi: {
       navHome: "Trang chủ",
       navAbout: "Giới thiệu",
-      navProjects: "Dự án",
+      navProjects: "0x02",
       navForFun: "0x03",
       heroTagline: "Sinh viên Cử nhân Kỹ thuật Máy tính tại UIT, ĐHQG-HCM.",
       btnAbout: "Về bản thân",
       backHome: "← Về trang chủ",
+      whisperProj: "0x02 // kho đồ án & dự án ẩn →",
+      projGateCode: "0x02 // HỒ SƠ NIÊM PHONG · DỰ ÁN",
+      projGateTitle: "Kho Đồ Án & Dự Án Cá Nhân",
+      projGateDesc:
+        "Các đồ án môn học và dự án cá nhân tự tay xây dựng (AI Skills, mạng TCP .NET 8, mạch số FPGA DE2 và nhúng STM32) — được cất ẩn dành riêng cho người thực sự muốn xem chi tiết.",
+      projGateUnlock: "Mở khóa dự án",
       whisperFun: "0x03 // góc thử nghiệm ẩn · for fun →",
       gateCode: "0x03 // GÓC THỬ NGHIỆM NIÊM PHONG · FOR FUN",
       gateTitle: "Hồ Sơ Thử Nghiệm Ẩn",
       gateDesc:
         "Các thử nghiệm RTL, bộ tăng tốc FPGA và kiểm thử UVM tạo tự động bằng các mô hình AI tiên phong ngoài giờ chỉ vì tò mò — được khóa ẩn mặc định để tách biệt hoàn toàn với đồ án cá nhân.",
       gateUnlock: "Mở khóa góc ẩn",
-      gateBack: "← Về mục Dự án",
       gateLock: "Khóa lại",
       infoLocLabel: "Khu vực",
       infoUniLabel: "Trường học",
@@ -209,6 +220,7 @@
         sva: "3 module SystemVerilog Assertions gắn qua bind kiểm tra bắt tay AXI4-Lite, FSM cầu chuyển đổi và pha APB3.",
         awwskew: "AXI4-Lite master chủ động tạo lệch pha AW-trước, W-trước, đồng thời và tiêm lỗi WSTRB không hợp lệ.",
         icarusci: "Testbench tự kiểm tra trên Icarus Verilog kết hợp quy trình tiêm 3 lỗi RTL trọng yếu tự động trên GitHub Actions.",
+        sigil02: "Hồ sơ ẩn (0x02) — đồ án môn học & dự án cá nhân.",
         sigil03: "Góc thử nghiệm ẩn (0x03) — chỉ mở cho người thực sự tò mò."
       }
     }
@@ -723,8 +735,8 @@
   let activeGame = null;
   let activeView = "main";
   let targetView = "main";
-  let funUnlocked = false;
-  let targetFunUnlocked = false;
+  const vaultUnlocked = { projects: false, "for-fun": false };
+  const targetVaultUnlocked = { projects: false, "for-fun": false };
   let vtSeq = 0;
   let navSeq = 0;
   let navSweepTimer = 0;
@@ -1103,11 +1115,20 @@
     return "main";
   }
 
-  function syncFunGateDOM() {
-    const gate = $("for-fun-gate");
-    const vault = $("for-fun-vault");
-    if (gate) gate.classList.toggle("hidden", funUnlocked);
-    if (vault) vault.classList.toggle("hidden", !funUnlocked);
+  const VAULT_META = {
+    projects: { sec: "projects", gate: "projects-gate", vault: "projects-vault", unlockBtn: "btn-unlock-proj" },
+    "for-fun": { sec: "for-fun", gate: "for-fun-gate", vault: "for-fun-vault", unlockBtn: "btn-unlock-fun" }
+  };
+
+  function syncVaultDOM() {
+    for (const key of ["projects", "for-fun"]) {
+      const m = VAULT_META[key];
+      const open = vaultUnlocked[key];
+      const gate = $(m.gate);
+      const vault = $(m.vault);
+      if (gate) gate.classList.toggle("hidden", open);
+      if (vault) vault.classList.toggle("hidden", !open);
+    }
   }
 
   function applyViewVisibility(nextView) {
@@ -1116,14 +1137,18 @@
     const aboutSec = $("about");
     const projSec = $("projects");
     const funSec = $("for-fun");
+    const navSep = $("nav-secret-sep");
+    const navProj = $("nav-projects");
     const navFun = $("nav-for-fun");
     const isMain = nextView === "main";
     if (homeSec) homeSec.classList.toggle("view-hidden", !isMain);
     if (aboutSec) aboutSec.classList.toggle("view-hidden", !isMain);
     if (projSec) projSec.classList.toggle("view-hidden", nextView !== "projects");
     if (funSec) funSec.classList.toggle("view-hidden", nextView !== "for-fun");
+    if (navSep) navSep.classList.toggle("hidden", isMain);
+    if (navProj) navProj.classList.toggle("hidden", nextView !== "projects");
     if (navFun) navFun.classList.toggle("hidden", nextView !== "for-fun");
-    syncFunGateDOM();
+    syncVaultDOM();
   }
 
   function sweepNavBeam() {
@@ -1184,37 +1209,50 @@
     }
   }
 
-  function setFunUnlocked(unlocked) {
-    if (targetFunUnlocked === unlocked && funUnlocked === unlocked) return;
-    targetFunUnlocked = unlocked;
-    const funSec = $("for-fun");
+  function setVaultUnlocked(key, unlocked) {
+    const m = VAULT_META[key];
+    if (!m) return;
+    if (targetVaultUnlocked[key] === unlocked && vaultUnlocked[key] === unlocked) return;
+    targetVaultUnlocked[key] = unlocked;
+    const secEl = $(m.sec);
     runPageTransition(() => {
-      funUnlocked = targetFunUnlocked;
-      syncFunGateDOM();
+      vaultUnlocked[key] = targetVaultUnlocked[key];
+      syncVaultDOM();
       jumpScroll(0);
       if (measureNow) measureNow();
       if (revealInActiveView) revealInActiveView();
       if (notifyScrollField) notifyScrollField(0);
       if (pulseAmbient) pulseAmbient();
-      if (funUnlocked) {
-        if (funSec) {
-          if (!funSec.hasAttribute("tabindex")) funSec.setAttribute("tabindex", "-1");
-          funSec.focus({ preventScroll: true });
+      if (vaultUnlocked[key]) {
+        if (secEl) {
+          if (!secEl.hasAttribute("tabindex")) secEl.setAttribute("tabindex", "-1");
+          secEl.focus({ preventScroll: true });
         }
       } else {
-        const unlockBtn = $("btn-unlock-fun");
+        const unlockBtn = $(m.unlockBtn);
         if (unlockBtn) unlockBtn.focus({ preventScroll: true });
       }
-    }, funSec, true);
+    }, secEl, true);
   }
 
-  function smoothScrollTop() {
-    if (cancelActiveGlide) cancelActiveGlide();
+  function focusActiveViewTop() {
+    if (VAULT_META[activeView] && !vaultUnlocked[activeView]) {
+      const unlockBtn = $(VAULT_META[activeView].unlockBtn);
+      if (unlockBtn) {
+        unlockBtn.focus({ preventScroll: true });
+        return;
+      }
+    }
     const topSec = $(activeView === "main" ? "home" : activeView);
     if (topSec) {
       if (!topSec.hasAttribute("tabindex")) topSec.setAttribute("tabindex", "-1");
       topSec.focus({ preventScroll: true });
     }
+  }
+
+  function smoothScrollTop() {
+    if (cancelActiveGlide) cancelActiveGlide();
+    focusActiveViewTop();
     const startY = window.scrollY;
     if (rmq.matches || startY < 6) {
       jumpScroll(0);
@@ -1261,8 +1299,9 @@
     if (activeTipPill) hideTip();
 
     const handoffFocus = () => {
-      if (normalizedHash === "#for-fun" && !funUnlocked) {
-        const unlockBtn = $("btn-unlock-fun");
+      const vm = VAULT_META[desiredView];
+      if (vm && !vaultUnlocked[desiredView]) {
+        const unlockBtn = $(vm.unlockBtn);
         if (unlockBtn) {
           unlockBtn.focus({ preventScroll: true });
           return;
@@ -1426,10 +1465,14 @@
       if (accentBtn) return setAccent(accentBtn.getAttribute("data-accent-btn"));
       const modeBtn = t.closest("#theme-mode-btn");
       if (modeBtn) return applyMode(targetMode === "light" ? "dark" : "light", modeBtn);
-      const unlockBtn = t.closest("#btn-unlock-fun");
-      if (unlockBtn) return setFunUnlocked(true);
-      const lockBtn = t.closest("#btn-lock-fun");
-      if (lockBtn) return setFunUnlocked(false);
+      const unlockProjBtn = t.closest("#btn-unlock-proj");
+      if (unlockProjBtn) return setVaultUnlocked("projects", true);
+      const lockProjBtn = t.closest("#btn-lock-proj");
+      if (lockProjBtn) return setVaultUnlocked("projects", false);
+      const unlockFunBtn = t.closest("#btn-unlock-fun");
+      if (unlockFunBtn) return setVaultUnlocked("for-fun", true);
+      const lockFunBtn = t.closest("#btn-lock-fun");
+      if (lockFunBtn) return setVaultUnlocked("for-fun", false);
       const topBtn = t.closest('[data-action="scroll-top"]');
       if (topBtn && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
         e.preventDefault();

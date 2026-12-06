@@ -43,8 +43,11 @@
         <nav class="nav-links" aria-label="Primary">
           <a href="#home" class="nav-link active" aria-current="page" data-i18n="navHome">Home</a>
           <a href="#about" class="nav-link" data-i18n="navAbout">About</a>
-          <span class="nav-sep" aria-hidden="true"></span>
-          <a href="#projects" class="nav-link nav-link-view" data-i18n="navProjects">Projects</a>
+          <span id="nav-secret-sep" class="nav-sep hidden" aria-hidden="true"></span>
+          <a href="#projects" id="nav-projects" class="nav-link nav-link-view nav-link-secret hidden">
+            <span aria-hidden="true">&#9672;</span>
+            <span data-i18n="navProjects">0x02</span>
+          </a>
           <a href="#for-fun" id="nav-for-fun" class="nav-link nav-link-view nav-link-secret hidden">
             <span aria-hidden="true">&#9672;</span>
             <span data-i18n="navForFun">0x03</span>
@@ -157,21 +160,48 @@
             </div>
           </div>
         </div>
+
+        <div class="archive-whisper-row reveal">
+          <a href="#projects" class="archive-whisper">
+            <span class="whisper-glyph" aria-hidden="true">&#9672;</span>
+            <span data-i18n="whisperProj">0x02 // coursework &amp; personal builds &rarr;</span>
+          </a>
+        </div>
       </div>
     </section>
 
     <section id="projects" class="content-section view-section view-hidden">
       <div class="container container-wide section-stack">
-        <div class="view-topbar">
-          <a href="#home" class="view-back-btn" data-i18n="backHome">&larr; Back to Home</a>
-        </div>
-        <div class="heading-row reveal">
-          <span class="section-index">02</span>
-          <h2 class="section-title" data-i18n="projectsTitle">Projects</h2>
-          <div class="heading-line" aria-hidden="true"></div>
+        <div id="projects-gate" class="vault-gate surface-card">
+          <span class="vault-code mono" data-i18n="projGateCode">0x02 // SEALED ARCHIVE &middot; PROJECTS</span>
+          <div class="vault-sigil" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <h2 class="vault-title" data-i18n="projGateTitle">Project Archive</h2>
+          <p class="vault-desc" data-i18n="projGateDesc">
+            Coursework and personal engineering builds across AI orchestration, .NET 8 TCP networking, FPGA RTL, and bare-metal STM32 &mdash; tucked away for visitors who want a closer look.
+          </p>
+          <div class="vault-actions">
+            <button type="button" id="btn-unlock-proj" class="btn btn-primary">
+              <span data-i18n="projGateUnlock">Unseal Projects</span>
+              <span aria-hidden="true">&crarr;</span>
+            </button>
+            <a href="#home" class="view-back-btn" data-i18n="backHome">&larr; Back to Home</a>
+          </div>
         </div>
 
-        <div class="projects-grid">
+        <div id="projects-vault" class="section-stack hidden">
+          <div class="view-topbar view-topbar-split">
+            <a href="#home" class="view-back-btn" data-i18n="backHome">&larr; Back to Home</a>
+            <button type="button" id="btn-lock-proj" class="vault-lock-btn" data-i18n="gateLock">Seal archive</button>
+          </div>
+          <div class="heading-row reveal">
+            <span class="section-index">02</span>
+            <h2 class="section-title" data-i18n="projectsTitle">Projects</h2>
+            <div class="heading-line" aria-hidden="true"></div>
+          </div>
+
+          <div class="projects-grid">
           <button type="button" class="project-card project-featured reveal" data-cat="ai" data-project-id="ai-review-skills">
             <div class="project-thumb thumb-diagram">
               <img src="assets/skill-gemini-claude-codex.svg" alt="Tri-model review workflow diagram" width="940" height="232" loading="lazy" decoding="async" />
@@ -277,6 +307,7 @@
             <span data-i18n="whisperFun">0x03 // off-hours sandbox &middot; for fun &rarr;</span>
           </a>
         </div>
+        </div>
       </div>
     </section>
 
@@ -296,13 +327,13 @@
               <span data-i18n="gateUnlock">Unseal Archive</span>
               <span aria-hidden="true">&crarr;</span>
             </button>
-            <a href="#projects" class="view-back-btn" data-i18n="gateBack">&larr; Back to Projects</a>
+            <a href="#home" class="view-back-btn" data-i18n="backHome">&larr; Back to Home</a>
           </div>
         </div>
 
         <div id="for-fun-vault" class="section-stack hidden">
           <div class="view-topbar view-topbar-split">
-            <a href="#projects" class="view-back-btn" data-i18n="gateBack">&larr; Back to Projects</a>
+            <a href="#home" class="view-back-btn" data-i18n="backHome">&larr; Back to Home</a>
             <button type="button" id="btn-lock-fun" class="vault-lock-btn" data-i18n="gateLock">Seal archive</button>
           </div>
           <div class="heading-row reveal">
@@ -439,6 +470,7 @@
     <div class="container container-wide footer-inner">
       <span class="footer-copy">
         <span>&copy; 2026 Ho Thien Nhan &middot; <span class="mono">Ho Chi Minh City, VN</span></span>
+        <a href="#projects" class="meta-pill footer-sigil mono" data-tip="sigil02" aria-label="Hidden archive 0x02">0x02</a>
         <a href="#for-fun" class="meta-pill footer-sigil mono" data-tip="sigil03" aria-label="Hidden archive 0x03">0x03</a>
       </span>
       <a href="#top" class="back-top-link" data-action="scroll-top" data-i18n="backToTop">Back to top ↑</a>
