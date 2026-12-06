@@ -9,20 +9,13 @@
       navForFun: "0x03",
       heroTagline: "Computer Engineering undergraduate at UIT, VNU-HCM.",
       btnAbout: "About Me",
-      backHome: "← Back to Home",
-      whisperProj: "0x02 // coursework & personal builds →",
-      projGateCode: "0x02 // SEALED ARCHIVE · PROJECTS",
-      projGateTitle: "Project Archive",
-      projGateDesc:
-        "Coursework and personal engineering builds across AI orchestration, .NET 8 TCP networking, FPGA RTL, and bare-metal STM32 — tucked away for visitors who want a closer look.",
-      projGateUnlock: "Unseal Projects",
-      whisperFun: "0x03 // off-hours sandbox · for fun →",
-      gateCode: "0x03 // SEALED SANDBOX · FOR FUN",
-      gateTitle: "Curiosity Archive",
-      gateDesc:
-        "Off-hours RTL, FPGA NPU, and UVM verification experiments autonomously generated with frontier AI models purely out of curiosity — kept sealed and separate from personal coursework.",
-      gateUnlock: "Unseal Archive",
-      gateLock: "Seal archive",
+      backHome: "← Home",
+      projGateTitle: "Projects",
+      projGateDesc: "Personal builds & coursework.",
+      gateTitle: "For Fun",
+      gateDesc: "Off-hours AI hardware experiments.",
+      gateUnlock: "Open",
+      gateLock: "Lock",
       infoLocLabel: "Location",
       infoUniLabel: "University",
       featured: "Featured",
@@ -36,8 +29,7 @@
       gameLq: "Arena of Valor (AoV)",
       projectsTitle: "Projects",
       forFunTitle: "For Fun",
-      forFunLead:
-        "Experimental RTL, FPGA accelerator, and SystemVerilog UVM verification builds autonomously generated with frontier AI models for fun and hardware exploration, kept separate from coursework and personal projects.",
+      forFunLead: "Experimental RTL, FPGA NPU, and UVM builds generated with frontier AI models.",
       kltnBadge: "KV260 NPU · KLTN",
       aiByGemini4: "Built by Gemini 4 Carbon High",
       aiByOpus5: "Built by Claude Opus 5 Medium",
@@ -109,8 +101,8 @@
         sva: "3 bound SystemVerilog Assertion modules checking AXI4-Lite handshakes, Bridge FSM invariants, and APB3 phases.",
         awwskew: "Active AXI4-Lite master driving independent AW-first, W-first, and simultaneous skew plus partial WSTRB errors.",
         icarusci: "Self-checking directed SystemVerilog regression + 3 macro-injected bug-hunt runs in GitHub Actions.",
-        sigil02: "Hidden archive (0x02) — coursework & personal engineering builds.",
-        sigil03: "Hidden sandbox (0x03) — off-hours AI hardware experiments for the curious."
+        sigil02: "0x02 · Projects",
+        sigil03: "0x03 · For Fun"
       }
     },
     vi: {
@@ -120,20 +112,13 @@
       navForFun: "0x03",
       heroTagline: "Sinh viên Cử nhân Kỹ thuật Máy tính tại UIT, ĐHQG-HCM.",
       btnAbout: "Về bản thân",
-      backHome: "← Về trang chủ",
-      whisperProj: "0x02 // kho đồ án & dự án ẩn →",
-      projGateCode: "0x02 // HỒ SƠ NIÊM PHONG · DỰ ÁN",
-      projGateTitle: "Kho Đồ Án & Dự Án Cá Nhân",
-      projGateDesc:
-        "Các đồ án môn học và dự án cá nhân tự tay xây dựng (AI Skills, mạng TCP .NET 8, mạch số FPGA DE2 và nhúng STM32) — được cất ẩn dành riêng cho người thực sự muốn xem chi tiết.",
-      projGateUnlock: "Mở khóa dự án",
-      whisperFun: "0x03 // góc thử nghiệm ẩn · for fun →",
-      gateCode: "0x03 // GÓC THỬ NGHIỆM NIÊM PHONG · FOR FUN",
-      gateTitle: "Hồ Sơ Thử Nghiệm Ẩn",
-      gateDesc:
-        "Các thử nghiệm RTL, bộ tăng tốc FPGA và kiểm thử UVM tạo tự động bằng các mô hình AI tiên phong ngoài giờ chỉ vì tò mò — được khóa ẩn mặc định để tách biệt hoàn toàn với đồ án cá nhân.",
-      gateUnlock: "Mở khóa góc ẩn",
-      gateLock: "Khóa lại",
+      backHome: "← Trang chủ",
+      projGateTitle: "Dự án",
+      projGateDesc: "Đồ án & dự án cá nhân.",
+      gateTitle: "For Fun",
+      gateDesc: "Thử nghiệm AI ngoài giờ.",
+      gateUnlock: "Mở",
+      gateLock: "Khóa",
       infoLocLabel: "Khu vực",
       infoUniLabel: "Trường học",
       featured: "Nổi bật",
@@ -147,8 +132,7 @@
       gameLq: "Liên Quân Mobile",
       projectsTitle: "Dự án",
       forFunTitle: "For Fun",
-      forFunLead:
-        "Các dự án thử nghiệm RTL, bộ tăng tốc FPGA và kiểm thử phần cứng SystemVerilog UVM tạo tự động bằng các mô hình AI tiên phong với mục đích giải trí & khám phá phần cứng, tách biệt hoàn toàn với đồ án cá nhân.",
+      forFunLead: "Các thử nghiệm RTL, FPGA NPU và UVM tạo tự động bằng các mô hình AI.",
       kltnBadge: "KV260 NPU · KLTN",
       aiByGemini4: "Thực hiện: Gemini 4 Carbon High",
       aiByOpus5: "Thực hiện: Claude Opus 5 Medium",
@@ -220,8 +204,8 @@
         sva: "3 module SystemVerilog Assertions gắn qua bind kiểm tra bắt tay AXI4-Lite, FSM cầu chuyển đổi và pha APB3.",
         awwskew: "AXI4-Lite master chủ động tạo lệch pha AW-trước, W-trước, đồng thời và tiêm lỗi WSTRB không hợp lệ.",
         icarusci: "Testbench tự kiểm tra trên Icarus Verilog kết hợp quy trình tiêm 3 lỗi RTL trọng yếu tự động trên GitHub Actions.",
-        sigil02: "Hồ sơ ẩn (0x02) — đồ án môn học & dự án cá nhân.",
-        sigil03: "Góc thử nghiệm ẩn (0x03) — chỉ mở cho người thực sự tò mò."
+        sigil02: "0x02 · Dự án",
+        sigil03: "0x03 · For Fun"
       }
     }
   };
