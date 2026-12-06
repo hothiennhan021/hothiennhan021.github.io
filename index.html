@@ -45,7 +45,10 @@
           <a href="#about" class="nav-link" data-i18n="navAbout">About</a>
           <span class="nav-sep" aria-hidden="true"></span>
           <a href="#projects" class="nav-link nav-link-view" data-i18n="navProjects">Projects</a>
-          <a href="#for-fun" class="nav-link nav-link-view" data-i18n="navForFun">For Fun</a>
+          <a href="#for-fun" id="nav-for-fun" class="nav-link nav-link-view nav-link-secret hidden">
+            <span aria-hidden="true">&#9672;</span>
+            <span data-i18n="navForFun">0x03</span>
+          </a>
         </nav>
 
         <div class="theme-controls">
@@ -267,25 +270,52 @@
             </div>
           </button>
         </div>
+
+        <div class="archive-whisper-row reveal">
+          <a href="#for-fun" class="archive-whisper">
+            <span class="whisper-glyph" aria-hidden="true">&#9672;</span>
+            <span data-i18n="whisperFun">0x03 // off-hours sandbox &middot; for fun &rarr;</span>
+          </a>
+        </div>
       </div>
     </section>
 
     <section id="for-fun" class="content-section view-section view-hidden">
       <div class="container container-wide section-stack">
-        <div class="view-topbar">
-          <a href="#home" class="view-back-btn" data-i18n="backHome">&larr; Back to Home</a>
-        </div>
-        <div class="heading-row reveal">
-          <span class="section-index">03</span>
-          <h2 class="section-title" data-i18n="forFunTitle">For Fun</h2>
-          <div class="heading-line" aria-hidden="true"></div>
+        <div id="for-fun-gate" class="vault-gate surface-card">
+          <span class="vault-code mono" data-i18n="gateCode">0x03 // SEALED SANDBOX &middot; FOR FUN</span>
+          <div class="vault-sigil" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <h2 class="vault-title" data-i18n="gateTitle">Curiosity Archive</h2>
+          <p class="vault-desc" data-i18n="gateDesc">
+            Off-hours RTL, FPGA NPU, and UVM verification experiments autonomously generated with frontier AI models purely out of curiosity &mdash; kept sealed and separate from personal coursework.
+          </p>
+          <div class="vault-actions">
+            <button type="button" id="btn-unlock-fun" class="btn btn-primary">
+              <span data-i18n="gateUnlock">Unseal Archive</span>
+              <span aria-hidden="true">&crarr;</span>
+            </button>
+            <a href="#projects" class="view-back-btn" data-i18n="gateBack">&larr; Back to Projects</a>
+          </div>
         </div>
 
-        <p class="section-lead reveal" data-i18n="forFunLead">
-          Experimental RTL, FPGA accelerator, and SystemVerilog UVM verification builds autonomously generated with frontier AI models for fun and hardware exploration, kept separate from coursework and personal projects.
-        </p>
+        <div id="for-fun-vault" class="section-stack hidden">
+          <div class="view-topbar view-topbar-split">
+            <a href="#projects" class="view-back-btn" data-i18n="gateBack">&larr; Back to Projects</a>
+            <button type="button" id="btn-lock-fun" class="vault-lock-btn" data-i18n="gateLock">Seal archive</button>
+          </div>
+          <div class="heading-row reveal">
+            <span class="section-index">03</span>
+            <h2 class="section-title" data-i18n="forFunTitle">For Fun</h2>
+            <div class="heading-line" aria-hidden="true"></div>
+          </div>
 
-        <div class="projects-grid">
+          <p class="section-lead reveal" data-i18n="forFunLead">
+            Experimental RTL, FPGA accelerator, and SystemVerilog UVM verification builds autonomously generated with frontier AI models for fun and hardware exploration, kept separate from coursework and personal projects.
+          </p>
+
+          <div class="projects-grid">
           <button type="button" class="project-card project-featured reveal" data-cat="fpga" data-project-id="cnn2d-kv260-npu">
             <div class="project-thumb thumb-diagram thumb-diagram-tight">
               <img src="assets/kv260-npu-hero.svg" alt="10-Pillar CNN2D Hardware Accelerator Architecture on AMD/Xilinx Kria KV260" width="940" height="360" loading="lazy" decoding="async" />
@@ -399,6 +429,7 @@
               <span class="project-cta" data-i18n="inspectCta">View details &amp; tech →</span>
             </div>
           </button>
+          </div>
         </div>
       </div>
     </section>
@@ -406,7 +437,10 @@
 
   <footer class="site-footer">
     <div class="container container-wide footer-inner">
-      <span>&copy; 2026 Ho Thien Nhan &middot; <span class="mono">Ho Chi Minh City, VN</span></span>
+      <span class="footer-copy">
+        <span>&copy; 2026 Ho Thien Nhan &middot; <span class="mono">Ho Chi Minh City, VN</span></span>
+        <a href="#for-fun" class="meta-pill footer-sigil mono" data-tip="sigil03" aria-label="Hidden archive 0x03">0x03</a>
+      </span>
       <a href="#top" class="back-top-link" data-action="scroll-top" data-i18n="backToTop">Back to top ↑</a>
     </div>
   </footer>

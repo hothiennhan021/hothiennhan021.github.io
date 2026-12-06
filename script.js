@@ -6,10 +6,18 @@
       navHome: "Home",
       navAbout: "About",
       navProjects: "Projects",
-      navForFun: "For Fun",
+      navForFun: "0x03",
       heroTagline: "Computer Engineering undergraduate at UIT, VNU-HCM.",
       btnAbout: "About Me",
       backHome: "← Back to Home",
+      whisperFun: "0x03 // off-hours sandbox · for fun →",
+      gateCode: "0x03 // SEALED SANDBOX · FOR FUN",
+      gateTitle: "Curiosity Archive",
+      gateDesc:
+        "Off-hours RTL, FPGA NPU, and UVM verification experiments autonomously generated with frontier AI models purely out of curiosity — kept sealed and separate from personal coursework.",
+      gateUnlock: "Unseal Archive",
+      gateBack: "← Back to Projects",
+      gateLock: "Seal archive",
       infoLocLabel: "Location",
       infoUniLabel: "University",
       featured: "Featured",
@@ -95,17 +103,26 @@
         xsimuvm: "Vivado 2022.2 XSim UVM 1.2 environment running 10 directed/random tests × multi-seed (50/50 pass).",
         sva: "3 bound SystemVerilog Assertion modules checking AXI4-Lite handshakes, Bridge FSM invariants, and APB3 phases.",
         awwskew: "Active AXI4-Lite master driving independent AW-first, W-first, and simultaneous skew plus partial WSTRB errors.",
-        icarusci: "Self-checking directed SystemVerilog regression + 3 macro-injected bug-hunt runs in GitHub Actions."
+        icarusci: "Self-checking directed SystemVerilog regression + 3 macro-injected bug-hunt runs in GitHub Actions.",
+        sigil03: "Hidden sandbox (0x03) — off-hours AI hardware experiments for the curious."
       }
     },
     vi: {
       navHome: "Trang chủ",
       navAbout: "Giới thiệu",
       navProjects: "Dự án",
-      navForFun: "For Fun",
+      navForFun: "0x03",
       heroTagline: "Sinh viên Cử nhân Kỹ thuật Máy tính tại UIT, ĐHQG-HCM.",
       btnAbout: "Về bản thân",
       backHome: "← Về trang chủ",
+      whisperFun: "0x03 // góc thử nghiệm ẩn · for fun →",
+      gateCode: "0x03 // GÓC THỬ NGHIỆM NIÊM PHONG · FOR FUN",
+      gateTitle: "Hồ Sơ Thử Nghiệm Ẩn",
+      gateDesc:
+        "Các thử nghiệm RTL, bộ tăng tốc FPGA và kiểm thử UVM tạo tự động bằng các mô hình AI tiên phong ngoài giờ chỉ vì tò mò — được khóa ẩn mặc định để tách biệt hoàn toàn với đồ án cá nhân.",
+      gateUnlock: "Mở khóa góc ẩn",
+      gateBack: "← Về mục Dự án",
+      gateLock: "Khóa lại",
       infoLocLabel: "Khu vực",
       infoUniLabel: "Trường học",
       featured: "Nổi bật",
@@ -191,7 +208,8 @@
         xsimuvm: "Môi trường UVM 1.2 trên Vivado 2022.2 XSim vượt 50/50 lượt chạy đa hạt giống (10 kịch bản kiểm thử).",
         sva: "3 module SystemVerilog Assertions gắn qua bind kiểm tra bắt tay AXI4-Lite, FSM cầu chuyển đổi và pha APB3.",
         awwskew: "AXI4-Lite master chủ động tạo lệch pha AW-trước, W-trước, đồng thời và tiêm lỗi WSTRB không hợp lệ.",
-        icarusci: "Testbench tự kiểm tra trên Icarus Verilog kết hợp quy trình tiêm 3 lỗi RTL trọng yếu tự động trên GitHub Actions."
+        icarusci: "Testbench tự kiểm tra trên Icarus Verilog kết hợp quy trình tiêm 3 lỗi RTL trọng yếu tự động trên GitHub Actions.",
+        sigil03: "Góc thử nghiệm ẩn (0x03) — chỉ mở cho người thực sự tò mò."
       }
     }
   };
@@ -704,6 +722,12 @@
   let accent = COOL_ACCENTS.includes(rawAccent) ? rawAccent : "sky";
   let activeGame = null;
   let activeView = "main";
+  let targetView = "main";
+  let funUnlocked = false;
+  let targetFunUnlocked = false;
+  let vtSeq = 0;
+  let navSeq = 0;
+  let navSweepTimer = 0;
   let activeSkill = "codex-review";
   let activeProject = null;
   let lbOpen = false;
@@ -1027,10 +1051,13 @@
       const x = r.left + r.width * 0.5;
       const y = r.top + r.height * 0.5;
       const maxR = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+      const root = document.documentElement;
+      const seq = ++vtSeq;
+      root.setAttribute("data-transition", "theme");
       const vt = document.startViewTransition(commit);
       vt.ready
         .then(() => {
-          document.documentElement.animate(
+          root.animate(
             {
               clipPath: [`circle(0px at ${x.toFixed(1)}px ${y.toFixed(1)}px)`, `circle(${maxR.toFixed(1)}px at ${x.toFixed(1)}px ${y.toFixed(1)}px)`]
             },
@@ -1042,6 +1069,9 @@
           );
         })
         .catch(() => {});
+      vt.finished.finally(() => {
+        if (seq === vtSeq) root.removeAttribute("data-transition");
+      });
     } else {
       commit();
     }
@@ -1073,28 +1103,40 @@
     return "main";
   }
 
+  function syncFunGateDOM() {
+    const gate = $("for-fun-gate");
+    const vault = $("for-fun-vault");
+    if (gate) gate.classList.toggle("hidden", funUnlocked);
+    if (vault) vault.classList.toggle("hidden", !funUnlocked);
+  }
+
   function applyViewVisibility(nextView) {
     activeView = nextView;
     const homeSec = $("home");
     const aboutSec = $("about");
     const projSec = $("projects");
     const funSec = $("for-fun");
+    const navFun = $("nav-for-fun");
     const isMain = nextView === "main";
     if (homeSec) homeSec.classList.toggle("view-hidden", !isMain);
     if (aboutSec) aboutSec.classList.toggle("view-hidden", !isMain);
     if (projSec) projSec.classList.toggle("view-hidden", nextView !== "projects");
     if (funSec) funSec.classList.toggle("view-hidden", nextView !== "for-fun");
+    if (navFun) navFun.classList.toggle("hidden", nextView !== "for-fun");
+    syncFunGateDOM();
   }
 
-  function animateViewEnter(focusTarget) {
-    const mainEl = shellEls[1];
-    if (mainEl && !rmq.matches) {
-      mainEl.classList.remove("view-entering");
-      void mainEl.offsetWidth;
-      mainEl.classList.add("view-entering");
-      if (viewEnterTimer) clearTimeout(viewEnterTimer);
-      viewEnterTimer = window.setTimeout(() => mainEl.classList.remove("view-entering"), 360);
-    }
+  function sweepNavBeam() {
+    const navEl = shellEls[0];
+    if (!navEl || rmq.matches) return;
+    navEl.classList.remove("is-sweeping");
+    void navEl.offsetWidth;
+    navEl.classList.add("is-sweeping");
+    if (navSweepTimer) clearTimeout(navSweepTimer);
+    navSweepTimer = window.setTimeout(() => navEl.classList.remove("is-sweeping"), 580);
+  }
+
+  function animateSectionHeading(focusTarget) {
     if (focusTarget && !rmq.matches && focusTarget.tagName === "SECTION") {
       document.querySelectorAll(".section-arriving").forEach((el) => el.classList.remove("section-arriving"));
       void focusTarget.offsetWidth;
@@ -1102,6 +1144,68 @@
       if (arriveTimer) clearTimeout(arriveTimer);
       arriveTimer = window.setTimeout(() => focusTarget.classList.remove("section-arriving"), 540);
     }
+  }
+
+  function runPageTransition(mutateFn, focusTarget, animate = true) {
+    const curNavSeq = ++navSeq;
+    const guardedMutate = () => {
+      if (curNavSeq !== navSeq) return;
+      mutateFn();
+    };
+    if (!animate || rmq.matches) {
+      guardedMutate();
+      return;
+    }
+    sweepNavBeam();
+    if (document.startViewTransition) {
+      const root = document.documentElement;
+      const seq = ++vtSeq;
+      root.setAttribute("data-transition", "page");
+      const vt = document.startViewTransition(() => {
+        if (curNavSeq !== navSeq) return;
+        mutateFn();
+        animateSectionHeading(focusTarget);
+      });
+      vt.ready.catch(() => {});
+      vt.finished.finally(() => {
+        if (seq === vtSeq) root.removeAttribute("data-transition");
+      });
+    } else {
+      guardedMutate();
+      const mainEl = shellEls[1];
+      if (mainEl) {
+        mainEl.classList.remove("view-entering");
+        void mainEl.offsetWidth;
+        mainEl.classList.add("view-entering");
+        if (viewEnterTimer) clearTimeout(viewEnterTimer);
+        viewEnterTimer = window.setTimeout(() => mainEl.classList.remove("view-entering"), 420);
+      }
+      animateSectionHeading(focusTarget);
+    }
+  }
+
+  function setFunUnlocked(unlocked) {
+    if (targetFunUnlocked === unlocked && funUnlocked === unlocked) return;
+    targetFunUnlocked = unlocked;
+    const funSec = $("for-fun");
+    runPageTransition(() => {
+      funUnlocked = targetFunUnlocked;
+      syncFunGateDOM();
+      jumpScroll(0);
+      if (measureNow) measureNow();
+      if (revealInActiveView) revealInActiveView();
+      if (notifyScrollField) notifyScrollField(0);
+      if (pulseAmbient) pulseAmbient();
+      if (funUnlocked) {
+        if (funSec) {
+          if (!funSec.hasAttribute("tabindex")) funSec.setAttribute("tabindex", "-1");
+          funSec.focus({ preventScroll: true });
+        }
+      } else {
+        const unlockBtn = $("btn-unlock-fun");
+        if (unlockBtn) unlockBtn.focus({ preventScroll: true });
+      }
+    }, funSec, true);
   }
 
   function smoothScrollTop() {
@@ -1147,7 +1251,7 @@
     navScrollRaf = requestAnimationFrame(step);
   }
 
-  function smoothNavigateTo(hash, pushHistory = true) {
+  function smoothNavigateTo(hash, pushHistory = true, animate = true) {
     if (!hash || hash.charAt(0) !== "#") return false;
     const normalizedHash = hash === "#ai-projects" ? "#for-fun" : hash;
     const target = document.getElementById(normalizedHash.slice(1));
@@ -1157,31 +1261,40 @@
     if (activeTipPill) hideTip();
 
     const handoffFocus = () => {
+      if (normalizedHash === "#for-fun" && !funUnlocked) {
+        const unlockBtn = $("btn-unlock-fun");
+        if (unlockBtn) {
+          unlockBtn.focus({ preventScroll: true });
+          return;
+        }
+      }
       if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
       target.focus({ preventScroll: true });
     };
 
     const desiredView = viewForHash(normalizedHash);
-    if (desiredView !== activeView) {
-      applyViewVisibility(desiredView);
-      if (measureNow) measureNow();
-      const navH = shellEls[0] ? shellEls[0].offsetHeight : 64;
-      let destY = 0;
-      if (normalizedHash === "#about") {
-        const rawAbout = target.getBoundingClientRect().top + window.scrollY - navH + 4;
-        const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-        destY = Math.min(maxY, Math.max(0, rawAbout));
-      }
-      jumpScroll(destY);
-      if (measureNow) measureNow();
-      if (revealInActiveView) revealInActiveView();
-      if (notifyScrollField) notifyScrollField(destY);
-      if (pulseAmbient) pulseAmbient();
+    if (desiredView !== activeView || desiredView !== targetView) {
+      targetView = desiredView;
       if (pushHistory && location.hash !== normalizedHash) {
         history.pushState(null, "", normalizedHash === "#home" ? location.pathname + location.search : normalizedHash);
       }
-      handoffFocus();
-      animateViewEnter(target);
+      runPageTransition(() => {
+        applyViewVisibility(desiredView);
+        if (measureNow) measureNow();
+        const navH = shellEls[0] ? shellEls[0].offsetHeight : 64;
+        let destY = 0;
+        if (normalizedHash === "#about") {
+          const rawAbout = target.getBoundingClientRect().top + window.scrollY - navH + 4;
+          const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+          destY = Math.min(maxY, Math.max(0, rawAbout));
+        }
+        jumpScroll(destY);
+        if (measureNow) measureNow();
+        if (revealInActiveView) revealInActiveView();
+        if (notifyScrollField) notifyScrollField(destY);
+        if (pulseAmbient) pulseAmbient();
+        handoffFocus();
+      }, target, animate);
       return true;
     }
 
@@ -1232,12 +1345,12 @@
 
     const nextUrl = normalizedHash === "#home" ? location.pathname + location.search : normalizedHash;
 
-    if (rmq.matches || Math.abs(delta) < 6) {
+    if (!animate || rmq.matches || Math.abs(delta) < 6) {
       cancelGlide();
       jumpScroll(destY);
       if (pushHistory) history.replaceState(null, "", nextUrl);
       handoffFocus();
-      triggerArrival();
+      if (animate) triggerArrival();
       return true;
     }
 
@@ -1313,6 +1426,10 @@
       if (accentBtn) return setAccent(accentBtn.getAttribute("data-accent-btn"));
       const modeBtn = t.closest("#theme-mode-btn");
       if (modeBtn) return applyMode(targetMode === "light" ? "dark" : "light", modeBtn);
+      const unlockBtn = t.closest("#btn-unlock-fun");
+      if (unlockBtn) return setFunUnlocked(true);
+      const lockBtn = t.closest("#btn-lock-fun");
+      if (lockBtn) return setFunUnlocked(false);
       const topBtn = t.closest('[data-action="scroll-top"]');
       if (topBtn && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
         e.preventDefault();
@@ -1577,7 +1694,7 @@
       const vh = window.innerHeight || 800;
       for (let i = 0; i < reveals.length; i++) {
         const el = reveals[i];
-        if (el.closest(".view-hidden")) {
+        if (el.closest(".view-hidden, .hidden")) {
           clearSettle(el);
           el.classList.remove("is-visible", "is-settled");
           continue;
@@ -1594,7 +1711,7 @@
         for (let i = 0; i < entries.length; i++) {
           if (!entries[i].isIntersecting) continue;
           const el = entries[i].target;
-          if (el.closest(".view-hidden")) continue;
+          if (el.closest(".view-hidden, .hidden")) continue;
           markRevealVisible(el);
         }
       }, { threshold: 0.1, rootMargin: "0px 0px -20px 0px" });
@@ -2071,29 +2188,31 @@
     initPointerMotion();
 
     let popHandled = false;
-    const syncFromLocation = () => {
+    const syncFromLocation = (animate = true) => {
+      const hadOverlay = Boolean(lbOpen || activeProject);
       if (lbOpen) closeLb();
       if (activeProject) closeModal();
+      const shouldAnimate = animate && !hadOverlay;
       const rawHash = location.hash;
       const h = rawHash === "#ai-projects" ? "#for-fun" : rawHash;
       if (rawHash === "#ai-projects") {
         history.replaceState(null, "", "#for-fun");
       }
       if (h === "#projects" || h === "#for-fun" || h === "#about") {
-        smoothNavigateTo(h, false);
-      } else if (activeView !== "main" || h === "#home") {
-        smoothNavigateTo("#home", false);
+        smoothNavigateTo(h, false, shouldAnimate);
+      } else if (targetView !== "main" || activeView !== "main" || h === "#home") {
+        smoothNavigateTo("#home", false, shouldAnimate);
       }
     };
-    syncFromLocation();
+    syncFromLocation(false);
     window.addEventListener("popstate", () => {
       popHandled = true;
       window.setTimeout(() => { popHandled = false; }, 0);
-      syncFromLocation();
+      syncFromLocation(true);
     });
     window.addEventListener("hashchange", () => {
       if (popHandled) return;
-      syncFromLocation();
+      syncFromLocation(true);
     });
   });
 })();
