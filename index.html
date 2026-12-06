@@ -41,10 +41,11 @@
 
       <div class="nav-right">
         <nav class="nav-links" aria-label="Primary">
-          <a href="#home" class="nav-link active" data-i18n="navHome">Home</a>
+          <a href="#home" class="nav-link active" aria-current="page" data-i18n="navHome">Home</a>
           <a href="#about" class="nav-link" data-i18n="navAbout">About</a>
-          <a href="#projects" class="nav-link" data-i18n="navProjects">Projects</a>
-          <a href="#ai-projects" class="nav-link" data-i18n="navAiProjects">AI Projects</a>
+          <span class="nav-sep" aria-hidden="true"></span>
+          <a href="#projects" class="nav-link nav-link-view" data-i18n="navProjects">Projects</a>
+          <a href="#for-fun" class="nav-link nav-link-view" data-i18n="navForFun">For Fun</a>
         </nav>
 
         <div class="theme-controls">
@@ -86,12 +87,9 @@
           </p>
 
           <div class="hero-actions">
-            <a href="#projects" class="btn btn-primary">
-              <span data-i18n="btnProjects">View Projects</span>
-              <span class="btn-arrow" aria-hidden="true">&darr;</span>
-            </a>
-            <a href="#about" class="btn btn-ghost">
+            <a href="#about" class="btn btn-primary">
               <span data-i18n="btnAbout">About Me</span>
+              <span class="btn-arrow" aria-hidden="true">&darr;</span>
             </a>
           </div>
         </div>
@@ -159,8 +157,11 @@
       </div>
     </section>
 
-    <section id="projects" class="content-section">
+    <section id="projects" class="content-section view-section view-hidden">
       <div class="container container-wide section-stack">
+        <div class="view-topbar">
+          <a href="#home" class="view-back-btn" data-i18n="backHome">&larr; Back to Home</a>
+        </div>
         <div class="heading-row reveal">
           <span class="section-index">02</span>
           <h2 class="section-title" data-i18n="projectsTitle">Projects</h2>
@@ -269,16 +270,19 @@
       </div>
     </section>
 
-    <section id="ai-projects" class="content-section">
+    <section id="for-fun" class="content-section view-section view-hidden">
       <div class="container container-wide section-stack">
+        <div class="view-topbar">
+          <a href="#home" class="view-back-btn" data-i18n="backHome">&larr; Back to Home</a>
+        </div>
         <div class="heading-row reveal">
           <span class="section-index">03</span>
-          <h2 class="section-title" data-i18n="aiProjectsTitle">AI-Built Projects</h2>
+          <h2 class="section-title" data-i18n="forFunTitle">For Fun</h2>
           <div class="heading-line" aria-hidden="true"></div>
         </div>
 
-        <p class="section-lead reveal" data-i18n="aiProjectsLead">
-          End-to-end RTL, FPGA accelerator, and SystemVerilog UVM verification projects autonomously built by frontier AI models, kept in a dedicated section separate from coursework and personal builds.
+        <p class="section-lead reveal" data-i18n="forFunLead">
+          Experimental RTL, FPGA accelerator, and SystemVerilog UVM verification builds autonomously generated with frontier AI models for fun and hardware exploration, kept separate from coursework and personal projects.
         </p>
 
         <div class="projects-grid">
@@ -403,7 +407,7 @@
   <footer class="site-footer">
     <div class="container container-wide footer-inner">
       <span>&copy; 2026 Ho Thien Nhan &middot; <span class="mono">Ho Chi Minh City, VN</span></span>
-      <a href="#home" class="back-top-link" data-i18n="backToTop">Back to top ↑</a>
+      <a href="#top" class="back-top-link" data-action="scroll-top" data-i18n="backToTop">Back to top ↑</a>
     </div>
   </footer>
 

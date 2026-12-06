@@ -461,6 +461,32 @@ header, main, footer {
   transform: scaleX(1);
 }
 
+.nav-sep {
+  width: 1px;
+  height: 1rem;
+  background-color: var(--border-strong);
+  opacity: 0.7;
+}
+
+.nav-link-view {
+  padding: 0.24rem 0.62rem;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background-color: var(--chip-bg);
+  font-size: 0.86rem;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, transform 0.2s var(--ease);
+}
+
+.nav-link-view::after {
+  display: none;
+}
+
+.nav-link-view.active {
+  color: var(--accent);
+  border-color: rgba(var(--accent-rgb), 0.5);
+  background-color: rgba(var(--accent-rgb), 0.11);
+}
+
 .lang-switch {
   display: inline-flex;
   padding: 3px;
@@ -766,6 +792,37 @@ header, main, footer {
   overflow: clip;
 }
 
+.view-section {
+  min-height: calc(100vh - 9.5rem);
+  padding-top: 3rem;
+}
+
+.view-hidden {
+  display: none !important;
+}
+
+.view-topbar {
+  display: flex;
+  align-items: center;
+  margin-bottom: -0.9rem;
+}
+
+.view-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.32rem 0.72rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background-color: var(--chip-bg);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, transform 0.2s var(--ease);
+}
+
 .section-stack {
   display: flex;
   flex-direction: column;
@@ -1032,9 +1089,9 @@ header, main, footer {
   font-weight: 600;
   letter-spacing: 0.02em;
   white-space: nowrap;
-  color: #c7d2fe;
-  background-color: rgba(99, 102, 241, 0.14);
-  border: 1px solid rgba(129, 140, 248, 0.42);
+  color: var(--sky);
+  background-color: rgba(var(--sky-rgb), 0.1);
+  border: 1px solid rgba(var(--sky-rgb), 0.34);
 }
 
 .ai-model-badge::before {
@@ -1043,29 +1100,17 @@ header, main, footer {
   height: 0.42rem;
   border-radius: 999px;
   flex-shrink: 0;
-  background: linear-gradient(135deg, #38bdf8, #818cf8, #f472b6);
+  background: linear-gradient(135deg, var(--sky), var(--cobalt));
 }
 
 .ai-model-badge[data-ai="claude"] {
-  color: #fdba74;
-  background-color: rgba(217, 119, 87, 0.14);
-  border-color: rgba(217, 119, 87, 0.44);
+  color: var(--violet);
+  background-color: rgba(var(--violet-rgb), 0.1);
+  border-color: rgba(var(--violet-rgb), 0.34);
 }
 
 .ai-model-badge[data-ai="claude"]::before {
-  background: #d97757;
-}
-
-[data-mode="light"] .ai-model-badge {
-  color: #3730a3;
-  background-color: rgba(79, 70, 229, 0.09);
-  border-color: rgba(79, 70, 229, 0.34);
-}
-
-[data-mode="light"] .ai-model-badge[data-ai="claude"] {
-  color: #9a3412;
-  background-color: rgba(217, 119, 87, 0.11);
-  border-color: rgba(194, 65, 12, 0.34);
+  background: linear-gradient(135deg, var(--violet), var(--cobalt));
 }
 
 .project-title {
@@ -1169,10 +1214,18 @@ header, main, footer {
   0% { transform: scaleX(0.25); opacity: 0.4; }
   100% { transform: scaleX(1); opacity: 1; }
 }
+@keyframes viewEnter {
+  0% { opacity: 0.4; transform: translate3d(0, 8px, 0); }
+  100% { opacity: 1; transform: none; }
+}
 
 .section-arriving .heading-line {
   transform-origin: left;
   animation: lineSweep 0.52s var(--ease);
+}
+
+main.view-entering {
+  animation: viewEnter 0.34s var(--ease);
 }
 
 main.lang-switching [data-i18n] {
@@ -1563,6 +1616,13 @@ main.lang-switching [data-i18n] {
     transform: scaleX(1);
   }
 
+  .nav-link-view:not(.active):hover,
+  .view-back-btn:hover {
+    color: var(--text);
+    border-color: rgba(var(--accent-rgb), 0.48);
+    background-color: var(--surface-2);
+  }
+
   .surface-card:hover {
     border-color: var(--border-strong);
     background-color: var(--surface-2);
@@ -1677,8 +1737,13 @@ main.lang-switching [data-i18n] {
   .meta-pill[data-tip]:hover,
   .tag-interactive:hover,
   .diagram-frame:hover,
-  .back-top-link:hover {
+  .back-top-link:hover,
+  .nav-link-view:not(.active):hover {
     transform: translate3d(0, -1px, 0);
+  }
+
+  .view-back-btn:hover {
+    transform: translate3d(-2px, 0, 0);
   }
 
   .scroll-cue:hover {
@@ -1756,7 +1821,12 @@ main.lang-switching [data-i18n] {
   }
 
   .nav-links {
-    gap: 0.95rem;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+  }
+
+  .nav-sep {
+    display: none;
   }
 
   .theme-controls {

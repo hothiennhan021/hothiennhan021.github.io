@@ -6,10 +6,10 @@
       navHome: "Home",
       navAbout: "About",
       navProjects: "Projects",
-      navAiProjects: "AI Projects",
+      navForFun: "For Fun",
       heroTagline: "Computer Engineering undergraduate at UIT, VNU-HCM.",
-      btnProjects: "View Projects",
       btnAbout: "About Me",
+      backHome: "← Back to Home",
       infoLocLabel: "Location",
       infoUniLabel: "University",
       featured: "Featured",
@@ -22,9 +22,9 @@
       gamesDesc: "Enjoying popular competitive and strategy games in my free time.",
       gameLq: "Arena of Valor (AoV)",
       projectsTitle: "Projects",
-      aiProjectsTitle: "AI-Built Projects",
-      aiProjectsLead:
-        "End-to-end RTL, FPGA accelerator, and SystemVerilog UVM verification projects autonomously built by frontier AI models, kept in a dedicated section separate from coursework and personal builds.",
+      forFunTitle: "For Fun",
+      forFunLead:
+        "Experimental RTL, FPGA accelerator, and SystemVerilog UVM verification builds autonomously generated with frontier AI models for fun and hardware exploration, kept separate from coursework and personal projects.",
       kltnBadge: "KV260 NPU · KLTN",
       aiByGemini4: "Built by Gemini 4 Carbon High",
       aiByOpus5: "Built by Claude Opus 5 Medium",
@@ -102,10 +102,10 @@
       navHome: "Trang chủ",
       navAbout: "Giới thiệu",
       navProjects: "Dự án",
-      navAiProjects: "Dự án AI",
+      navForFun: "For Fun",
       heroTagline: "Sinh viên Cử nhân Kỹ thuật Máy tính tại UIT, ĐHQG-HCM.",
-      btnProjects: "Xem Dự án",
       btnAbout: "Về bản thân",
+      backHome: "← Về trang chủ",
       infoLocLabel: "Khu vực",
       infoUniLabel: "Trường học",
       featured: "Nổi bật",
@@ -118,9 +118,9 @@
       gamesDesc: "Thích các tựa game chiến thuật và giải trí phổ biến sau giờ học.",
       gameLq: "Liên Quân Mobile",
       projectsTitle: "Dự án",
-      aiProjectsTitle: "Dự án do AI thực hiện",
-      aiProjectsLead:
-        "Các dự án thiết kế RTL, bộ tăng tốc AI trên FPGA và kiểm thử phần cứng SystemVerilog UVM do các mô hình AI tiên phong tự động thực hiện trọn gói, được tách thành mục riêng minh bạch hoàn toàn với đồ án cá nhân.",
+      forFunTitle: "For Fun",
+      forFunLead:
+        "Các dự án thử nghiệm RTL, bộ tăng tốc FPGA và kiểm thử phần cứng SystemVerilog UVM tạo tự động bằng các mô hình AI tiên phong với mục đích giải trí & khám phá phần cứng, tách biệt hoàn toàn với đồ án cá nhân.",
       kltnBadge: "KV260 NPU · KLTN",
       aiByGemini4: "Thực hiện: Gemini 4 Carbon High",
       aiByOpus5: "Thực hiện: Claude Opus 5 Medium",
@@ -703,16 +703,18 @@
   const rawAccent = document.documentElement.getAttribute("data-accent") || "sky";
   let accent = COOL_ACCENTS.includes(rawAccent) ? rawAccent : "sky";
   let activeGame = null;
+  let activeView = "main";
   let activeSkill = "codex-review";
   let activeProject = null;
   let lbOpen = false;
   let i18nNodes = [];
   let shellEls = [];
-  let modalEl, modalPanel, modalBody, lbEl, lbImg, tipEl, scheduleMeasure, wakeAmbient, pulseAmbient, notifyScrollField;
+  let modalEl, modalPanel, modalBody, lbEl, lbImg, tipEl, measureNow, scheduleMeasure, revealInActiveView, wakeAmbient, pulseAmbient, notifyScrollField;
   let activeTipPill = null;
   let tipHideT = 0;
   let navScrollRaf = 0;
   let arriveTimer = 0;
+  let viewEnterTimer = 0;
   let langTimer = 0;
 
   const dlg = { modal: { t: 0, fn: null, tr: null }, lb: { t: 0, fn: null, tr: null } };
@@ -883,7 +885,7 @@
 
     const tr = st.tr;
     st.tr = null;
-    if (tr && tr.isConnected && tr.focus && !tr.closest("[inert], .hidden, .is-closing")) {
+    if (tr && tr.isConnected && tr.focus && !tr.closest("[inert], .hidden, .view-hidden, .is-closing")) {
       tr.focus({ preventScroll: true });
     }
 
@@ -1065,12 +1067,133 @@
 
   let cancelActiveGlide = null;
 
-  function smoothNavigateTo(hash) {
+  function viewForHash(hash) {
+    if (hash === "#projects") return "projects";
+    if (hash === "#for-fun" || hash === "#ai-projects") return "for-fun";
+    return "main";
+  }
+
+  function applyViewVisibility(nextView) {
+    activeView = nextView;
+    const homeSec = $("home");
+    const aboutSec = $("about");
+    const projSec = $("projects");
+    const funSec = $("for-fun");
+    const isMain = nextView === "main";
+    if (homeSec) homeSec.classList.toggle("view-hidden", !isMain);
+    if (aboutSec) aboutSec.classList.toggle("view-hidden", !isMain);
+    if (projSec) projSec.classList.toggle("view-hidden", nextView !== "projects");
+    if (funSec) funSec.classList.toggle("view-hidden", nextView !== "for-fun");
+  }
+
+  function animateViewEnter(focusTarget) {
+    const mainEl = shellEls[1];
+    if (mainEl && !rmq.matches) {
+      mainEl.classList.remove("view-entering");
+      void mainEl.offsetWidth;
+      mainEl.classList.add("view-entering");
+      if (viewEnterTimer) clearTimeout(viewEnterTimer);
+      viewEnterTimer = window.setTimeout(() => mainEl.classList.remove("view-entering"), 360);
+    }
+    if (focusTarget && !rmq.matches && focusTarget.tagName === "SECTION") {
+      document.querySelectorAll(".section-arriving").forEach((el) => el.classList.remove("section-arriving"));
+      void focusTarget.offsetWidth;
+      focusTarget.classList.add("section-arriving");
+      if (arriveTimer) clearTimeout(arriveTimer);
+      arriveTimer = window.setTimeout(() => focusTarget.classList.remove("section-arriving"), 540);
+    }
+  }
+
+  function smoothScrollTop() {
+    if (cancelActiveGlide) cancelActiveGlide();
+    const topSec = $(activeView === "main" ? "home" : activeView);
+    if (topSec) {
+      if (!topSec.hasAttribute("tabindex")) topSec.setAttribute("tabindex", "-1");
+      topSec.focus({ preventScroll: true });
+    }
+    const startY = window.scrollY;
+    if (rmq.matches || startY < 6) {
+      jumpScroll(0);
+      return;
+    }
+    const onScrollKey = (e) => {
+      if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(e.key)) {
+        if (cancelActiveGlide) cancelActiveGlide();
+      }
+    };
+    const cancelGlide = () => {
+      if (navScrollRaf) {
+        cancelAnimationFrame(navScrollRaf);
+        navScrollRaf = 0;
+      }
+      window.removeEventListener("wheel", cancelGlide);
+      window.removeEventListener("touchstart", cancelGlide);
+      window.removeEventListener("keydown", onScrollKey);
+      if (cancelActiveGlide === cancelGlide) cancelActiveGlide = null;
+    };
+    cancelActiveGlide = cancelGlide;
+    window.addEventListener("wheel", cancelGlide, { passive: true, once: true });
+    window.addEventListener("touchstart", cancelGlide, { passive: true, once: true });
+    window.addEventListener("keydown", onScrollKey);
+    const dur = Math.min(580, Math.max(340, startY * 0.3));
+    const t0 = performance.now();
+    const step = (now) => {
+      const p = Math.min(1, (now - t0) / dur);
+      const ease = 1 - Math.pow(1 - p, 5);
+      jumpScroll(startY * (1 - ease));
+      if (p < 1) navScrollRaf = requestAnimationFrame(step);
+      else cancelGlide();
+    };
+    navScrollRaf = requestAnimationFrame(step);
+  }
+
+  function smoothNavigateTo(hash, pushHistory = true) {
     if (!hash || hash.charAt(0) !== "#") return false;
-    const target = document.getElementById(hash.slice(1));
+    const normalizedHash = hash === "#ai-projects" ? "#for-fun" : hash;
+    const target = document.getElementById(normalizedHash.slice(1));
     if (!target) return false;
 
     if (cancelActiveGlide) cancelActiveGlide();
+    if (activeTipPill) hideTip();
+
+    const handoffFocus = () => {
+      if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+      target.focus({ preventScroll: true });
+    };
+
+    const desiredView = viewForHash(normalizedHash);
+    if (desiredView !== activeView) {
+      applyViewVisibility(desiredView);
+      if (measureNow) measureNow();
+      const navH = shellEls[0] ? shellEls[0].offsetHeight : 64;
+      let destY = 0;
+      if (normalizedHash === "#about") {
+        const rawAbout = target.getBoundingClientRect().top + window.scrollY - navH + 4;
+        const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        destY = Math.min(maxY, Math.max(0, rawAbout));
+      }
+      jumpScroll(destY);
+      if (measureNow) measureNow();
+      if (revealInActiveView) revealInActiveView();
+      if (notifyScrollField) notifyScrollField(destY);
+      if (pulseAmbient) pulseAmbient();
+      if (pushHistory && location.hash !== normalizedHash) {
+        history.pushState(null, "", normalizedHash === "#home" ? location.pathname + location.search : normalizedHash);
+      }
+      handoffFocus();
+      animateViewEnter(target);
+      return true;
+    }
+
+    // Already inside a standalone click-only view (#projects or #for-fun): scroll to top cleanly
+    if (desiredView !== "main") {
+      if (pushHistory && location.hash !== normalizedHash) {
+        history.replaceState(null, "", normalizedHash);
+      }
+      smoothScrollTop();
+      handoffFocus();
+      return true;
+    }
 
     const onScrollKey = (e) => {
       if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(e.key)) {
@@ -1091,7 +1214,7 @@
 
     const navH = shellEls[0] ? shellEls[0].offsetHeight : 64;
     const startY = window.scrollY;
-    const rawDest = hash === "#home" ? 0 : target.getBoundingClientRect().top + startY - navH + 4;
+    const rawDest = normalizedHash === "#home" ? 0 : target.getBoundingClientRect().top + startY - navH + 4;
     const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
     const destY = Math.min(maxY, Math.max(0, rawDest));
     const delta = destY - startY;
@@ -1107,15 +1230,12 @@
       arriveTimer = window.setTimeout(() => target.classList.remove("section-arriving"), 540);
     };
 
-    const handoffFocus = () => {
-      if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
-      target.focus({ preventScroll: true });
-    };
+    const nextUrl = normalizedHash === "#home" ? location.pathname + location.search : normalizedHash;
 
     if (rmq.matches || Math.abs(delta) < 6) {
       cancelGlide();
       jumpScroll(destY);
-      history.replaceState(null, "", hash);
+      if (pushHistory) history.replaceState(null, "", nextUrl);
       handoffFocus();
       triggerArrival();
       return true;
@@ -1124,7 +1244,7 @@
     window.addEventListener("wheel", cancelGlide, { passive: true, once: true });
     window.addEventListener("touchstart", cancelGlide, { passive: true, once: true });
     window.addEventListener("keydown", onScrollKey);
-    history.replaceState(null, "", hash);
+    if (pushHistory) history.replaceState(null, "", nextUrl);
     handoffFocus();
 
     const dur = Math.min(620, Math.max(360, Math.abs(delta) * 0.32));
@@ -1166,7 +1286,7 @@
     const dialog = lbOpen ? lbEl : modalEl;
     const list = Array.from(
       dialog.querySelectorAll('button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])')
-    ).filter((n) => !n.closest(".hidden, [inert]"));
+    ).filter((n) => !n.closest(".hidden, .view-hidden, [inert]"));
     if (!list.length) return;
 
     const first = list[0];
@@ -1193,9 +1313,15 @@
       if (accentBtn) return setAccent(accentBtn.getAttribute("data-accent-btn"));
       const modeBtn = t.closest("#theme-mode-btn");
       if (modeBtn) return applyMode(targetMode === "light" ? "dark" : "light", modeBtn);
+      const topBtn = t.closest('[data-action="scroll-top"]');
+      if (topBtn && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+        e.preventDefault();
+        smoothScrollTop();
+        return;
+      }
       const anchor = t.closest('a[href^="#"]');
       if (anchor && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
-        if (smoothNavigateTo(anchor.getAttribute("href"))) {
+        if (smoothNavigateTo(anchor.getAttribute("href"), true)) {
           e.preventDefault();
           return;
         }
@@ -1285,7 +1411,9 @@
       bar.style.transform = `scaleX(${r.toFixed(4)})`;
 
       let curId = "home";
-      if (maxScroll <= 0 || y <= 4) {
+      if (activeView !== "main") {
+        curId = activeView;
+      } else if (maxScroll <= 0 || y <= 4) {
         curId = "home";
       } else if (offsets.length && y >= maxScroll - 2) {
         curId = offsets[offsets.length - 1].id;
@@ -1299,7 +1427,10 @@
       if (curId !== activeId) {
         activeId = curId;
         for (let i = 0; i < navLinks.length; i++) {
-          navLinks[i].classList.toggle("active", navLinks[i].getAttribute("href") === "#" + curId);
+          const on = navLinks[i].getAttribute("href") === "#" + curId;
+          navLinks[i].classList.toggle("active", on);
+          if (on) navLinks[i].setAttribute("aria-current", "page");
+          else navLinks[i].removeAttribute("aria-current");
         }
       }
 
@@ -1363,24 +1494,26 @@
 
     const measure = () => {
       measureQ = false;
+      clearSectionTransforms();
       lastDocH = document.documentElement.scrollHeight;
       lastWinH = window.innerHeight;
       const y = window.scrollY;
       maxScroll = Math.max(0, lastDocH - lastWinH);
-      offsets = sections.map((s) => {
+      const visibleSections = sections.filter((s) => !s.classList.contains("view-hidden"));
+      offsets = visibleSections.map((s) => {
         const r = s.getBoundingClientRect();
         return {
           id: s.id,
           top: r.top + y,
           height: r.height || s.offsetHeight || 400,
           box: s.querySelector(":scope > .container"),
-          atRest: false
+          atRest: true
         };
       });
-      if (rmq.matches) clearSectionTransforms();
       render();
     };
 
+    measureNow = measure;
     scheduleMeasure = () => {
       if (!measureQ) { measureQ = true; requestAnimationFrame(measure); }
     };
@@ -1423,21 +1556,46 @@
       });
     };
 
+    const markRevealVisible = (el) => {
+      if (el.classList.contains("is-visible")) return;
+      clearSettle(el);
+      el.classList.add("is-visible");
+      if (rmq.matches) {
+        el.classList.add("is-settled");
+        return;
+      }
+      const fn = (ev) => {
+        if (ev && (ev.target !== el || ev.propertyName !== "opacity")) return;
+        clearSettle(el);
+        if (el.classList.contains("is-visible")) el.classList.add("is-settled");
+      };
+      el.addEventListener("transitionend", fn);
+      settleState.set(el, { t: window.setTimeout(() => fn(), 920), fn });
+    };
+
+    revealInActiveView = () => {
+      const vh = window.innerHeight || 800;
+      for (let i = 0; i < reveals.length; i++) {
+        const el = reveals[i];
+        if (el.closest(".view-hidden")) {
+          clearSettle(el);
+          el.classList.remove("is-visible", "is-settled");
+          continue;
+        }
+        const br = el.getBoundingClientRect();
+        if (br.bottom > 0 && br.top < vh - 12) {
+          markRevealVisible(el);
+        }
+      }
+    };
+
     if ("IntersectionObserver" in window && !rmq.matches) {
       const enterIo = new IntersectionObserver((entries) => {
         for (let i = 0; i < entries.length; i++) {
           if (!entries[i].isIntersecting) continue;
           const el = entries[i].target;
-          if (el.classList.contains("is-visible")) continue;
-          clearSettle(el);
-          el.classList.add("is-visible");
-          const fn = (ev) => {
-            if (ev && (ev.target !== el || ev.propertyName !== "opacity")) return;
-            clearSettle(el);
-            if (el.classList.contains("is-visible")) el.classList.add("is-settled");
-          };
-          el.addEventListener("transitionend", fn);
-          settleState.set(el, { t: window.setTimeout(() => fn(), 920), fn });
+          if (el.closest(".view-hidden")) continue;
+          markRevealVisible(el);
         }
       }, { threshold: 0.1, rootMargin: "0px 0px -20px 0px" });
 
@@ -1911,5 +2069,31 @@
     initUI();
     initScroll();
     initPointerMotion();
+
+    let popHandled = false;
+    const syncFromLocation = () => {
+      if (lbOpen) closeLb();
+      if (activeProject) closeModal();
+      const rawHash = location.hash;
+      const h = rawHash === "#ai-projects" ? "#for-fun" : rawHash;
+      if (rawHash === "#ai-projects") {
+        history.replaceState(null, "", "#for-fun");
+      }
+      if (h === "#projects" || h === "#for-fun" || h === "#about") {
+        smoothNavigateTo(h, false);
+      } else if (activeView !== "main" || h === "#home") {
+        smoothNavigateTo("#home", false);
+      }
+    };
+    syncFromLocation();
+    window.addEventListener("popstate", () => {
+      popHandled = true;
+      window.setTimeout(() => { popHandled = false; }, 0);
+      syncFromLocation();
+    });
+    window.addEventListener("hashchange", () => {
+      if (popHandled) return;
+      syncFromLocation();
+    });
   });
 })();
