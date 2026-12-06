@@ -371,16 +371,19 @@
   const esc = (s) =>
     String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
+  const COOL_ACCENTS = ["sky", "cobalt", "emerald", "violet"];
   let lang = "en";
   let mode = document.documentElement.getAttribute("data-mode") === "light" ? "light" : "dark";
-  let accent = document.documentElement.getAttribute("data-accent") || "sky";
+  let targetMode = mode;
+  const rawAccent = document.documentElement.getAttribute("data-accent") || "sky";
+  let accent = COOL_ACCENTS.includes(rawAccent) ? rawAccent : "sky";
   let activeGame = null;
   let activeSkill = "codex-review";
   let activeProject = null;
   let lbOpen = false;
   let i18nNodes = [];
   let shellEls = [];
-  let modalEl, modalPanel, modalBody, lbEl, lbImg, tipEl, scheduleMeasure, wakeAmbient, pulseAmbient;
+  let modalEl, modalPanel, modalBody, lbEl, lbImg, tipEl, scheduleMeasure, wakeAmbient, pulseAmbient, notifyScrollField;
   let activeTipPill = null;
   let tipHideT = 0;
   let navScrollRaf = 0;
@@ -670,10 +673,11 @@
 
   function applyMode(nextMode, originBtn) {
     if (nextMode !== "light" && nextMode !== "dark") return;
-    if (nextMode === mode) return;
-    mode = nextMode;
+    if (nextMode === targetMode) return;
+    targetMode = nextMode;
 
     const commit = () => {
+      mode = targetMode;
       if (mode === "light") document.documentElement.setAttribute("data-mode", "light");
       else document.documentElement.removeAttribute("data-mode");
       syncThemeControls();
@@ -707,7 +711,7 @@
   }
 
   function setAccent(nextAccent) {
-    if (!["sky", "emerald", "violet", "amber"].includes(nextAccent) || nextAccent === accent) return;
+    if (!COOL_ACCENTS.includes(nextAccent) || nextAccent === accent) return;
     accent = nextAccent;
     if (accent === "sky") document.documentElement.removeAttribute("data-accent");
     else document.documentElement.setAttribute("data-accent", accent);
@@ -853,7 +857,7 @@
       const accentBtn = t.closest("[data-accent-btn]");
       if (accentBtn) return setAccent(accentBtn.getAttribute("data-accent-btn"));
       const modeBtn = t.closest("#theme-mode-btn");
-      if (modeBtn) return applyMode(mode === "light" ? "dark" : "light", modeBtn);
+      if (modeBtn) return applyMode(targetMode === "light" ? "dark" : "light", modeBtn);
       const anchor = t.closest('a[href^="#"]');
       if (anchor && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
         if (smoothNavigateTo(anchor.getAttribute("href"))) {
@@ -928,6 +932,17 @@
     let scrollQ = false;
     let measureQ = false;
 
+    const clearSectionTransforms = () => {
+      for (let i = 0; i < offsets.length; i++) {
+        const sc = offsets[i].box;
+        if (sc) {
+          sc.style.opacity = "";
+          sc.style.transform = "";
+          offsets[i].atRest = true;
+        }
+      }
+    };
+
     const render = () => {
       scrollQ = false;
       const y = window.scrollY;
@@ -952,6 +967,63 @@
           navLinks[i].classList.toggle("active", navLinks[i].getAttribute("href") === "#" + curId);
         }
       }
+
+      // Reversible GPU scroll-linked section depth & glide transitions
+      if (!rmq.matches && offsets.length > 1) {
+        const winH = lastWinH || 800;
+        const enterFull = winH * 0.58;
+        const enterStart = Math.max(enterFull + 120, winH * 0.96);
+        const enterSpan = enterStart - enterFull;
+        const bottomSpan = Math.max(80, winH * 0.34);
+        const bottomBoost = maxScroll > 0 ? Math.min(1, Math.max(0, (y - (maxScroll - bottomSpan)) / bottomSpan)) : 1;
+
+        for (let i = 0; i < offsets.length; i++) {
+          const item = offsets[i];
+          const box = item.box;
+          if (!box) continue;
+
+          const vTop = item.top - y;
+          const vBottom = vTop + item.height;
+
+          let pIn = 1;
+          if (i > 0 && vTop > enterFull) {
+            const rawIn = Math.min(1, Math.max(0, (enterStart - vTop) / enterSpan));
+            const easedIn = rawIn * rawIn * (3 - 2 * rawIn);
+            pIn = vTop < winH ? Math.max(easedIn, bottomBoost) : easedIn;
+          }
+
+          let pOut = 1;
+          if (y > 4 && vTop < 40 && i < offsets.length - 1) {
+            const effExitStart = Math.min(winH * 0.5, item.height + 40);
+            if (vBottom < effExitStart) {
+              const effExitEnd = Math.min(84, effExitStart - 120);
+              const effExitSpan = effExitStart - effExitEnd;
+              const rawOut = Math.min(1, Math.max(0, (vBottom - effExitEnd) / effExitSpan));
+              pOut = rawOut * rawOut * (3 - 2 * rawOut);
+            }
+          }
+
+          if (pIn < 0.999) {
+            const dy = (1 - pIn) * 32;
+            const sc = 0.98 + 0.02 * pIn;
+            const op = 0.22 + 0.78 * pIn;
+            box.style.opacity = op.toFixed(3);
+            box.style.transform = `translate3d(0, ${dy.toFixed(1)}px, 0) scale(${sc.toFixed(4)})`;
+            item.atRest = false;
+          } else if (pOut < 0.999) {
+            const dy = -(1 - pOut) * 24;
+            const sc = 0.983 + 0.017 * pOut;
+            const op = 0.24 + 0.76 * pOut;
+            box.style.opacity = op.toFixed(3);
+            box.style.transform = `translate3d(0, ${dy.toFixed(1)}px, 0) scale(${sc.toFixed(4)})`;
+            item.atRest = false;
+          } else if (!item.atRest) {
+            box.style.opacity = "";
+            box.style.transform = "";
+            item.atRest = true;
+          }
+        }
+      }
     };
 
     const measure = () => {
@@ -960,7 +1032,17 @@
       lastWinH = window.innerHeight;
       const y = window.scrollY;
       maxScroll = Math.max(0, lastDocH - lastWinH);
-      offsets = sections.map((s) => ({ id: s.id, top: s.getBoundingClientRect().top + y }));
+      offsets = sections.map((s) => {
+        const r = s.getBoundingClientRect();
+        return {
+          id: s.id,
+          top: r.top + y,
+          height: r.height || s.offsetHeight || 400,
+          box: s.querySelector(":scope > .container"),
+          atRest: false
+        };
+      });
+      if (rmq.matches) clearSectionTransforms();
       render();
     };
 
@@ -970,6 +1052,7 @@
 
     window.addEventListener("scroll", () => {
       if (activeTipPill) hideTip();
+      if (notifyScrollField) notifyScrollField(window.scrollY);
       if (!scrollQ) { scrollQ = true; requestAnimationFrame(render); }
     }, { passive: true });
     window.addEventListener("resize", () => {
@@ -990,40 +1073,101 @@
     scheduleMeasure();
 
     const reveals = Array.from(document.querySelectorAll(".reveal"));
-    const settleAll = () => reveals.forEach((el) => el.classList.add("is-visible", "is-settled"));
+    const settleState = new Map();
+    const clearSettle = (el) => {
+      const st = settleState.get(el);
+      if (!st) return;
+      clearTimeout(st.t);
+      el.removeEventListener("transitionend", st.fn);
+      settleState.delete(el);
+    };
+    const settleAll = () => {
+      reveals.forEach((el) => {
+        clearSettle(el);
+        el.classList.add("is-visible", "is-settled");
+      });
+    };
 
     if ("IntersectionObserver" in window && !rmq.matches) {
-      const io = new IntersectionObserver((entries) => {
+      const enterIo = new IntersectionObserver((entries) => {
         for (let i = 0; i < entries.length; i++) {
           if (!entries[i].isIntersecting) continue;
           const el = entries[i].target;
+          if (el.classList.contains("is-visible")) continue;
+          clearSettle(el);
           el.classList.add("is-visible");
-          io.unobserve(el);
-          let t = 0;
-          const settle = (ev) => {
+          const fn = (ev) => {
             if (ev && (ev.target !== el || ev.propertyName !== "opacity")) return;
-            el.removeEventListener("transitionend", settle);
-            if (t) clearTimeout(t);
-            el.classList.add("is-settled");
+            clearSettle(el);
+            if (el.classList.contains("is-visible")) el.classList.add("is-settled");
           };
-          el.addEventListener("transitionend", settle);
-          t = window.setTimeout(() => settle(), 950);
+          el.addEventListener("transitionend", fn);
+          settleState.set(el, { t: window.setTimeout(() => fn(), 920), fn });
         }
-      }, { threshold: 0.12, rootMargin: "0px 0px -24px 0px" });
-      reveals.forEach((el) => io.observe(el));
+      }, { threshold: 0.1, rootMargin: "0px 0px -20px 0px" });
+
+      const exitIo = new IntersectionObserver((entries) => {
+        for (let i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) continue;
+          const el = entries[i].target;
+          clearSettle(el);
+          el.classList.remove("is-visible", "is-settled");
+        }
+      }, { threshold: 0, rootMargin: "48px 0px 48px 0px" });
+
+      reveals.forEach((el) => {
+        enterIo.observe(el);
+        exitIo.observe(el);
+      });
       rmq.addEventListener("change", (e) => {
-        if (e.matches) { io.disconnect(); settleAll(); }
+        if (e.matches) {
+          enterIo.disconnect();
+          exitIo.disconnect();
+          clearSectionTransforms();
+          settleAll();
+        }
       });
     } else {
       settleAll();
     }
   }
 
-  // Smooth dual-spring Gaussian aurora behind stationary backlit blueprint grid + card spotlights
+  // Interactive cool-spectrum hexagonal constellation field + dual-spring aurora + card spotlights
   function initPointerMotion() {
     const glow = $("ambient-glow");
     const trail = $("ambient-trail");
+    const canvas = $("bg-canvas");
+    const ctx = canvas && canvas.getContext ? canvas.getContext("2d", { alpha: true }) : null;
 
+    const PALETTES = {
+      dark: {
+        base: [142, 168, 198, 0.095],
+        sky:     { c1: [92, 200, 220],  c2: [110, 168, 254], nodeA: 0.54, lineA: 0.115 },
+        cobalt:  { c1: [110, 168, 254], c2: [92, 200, 220],  nodeA: 0.55, lineA: 0.115 },
+        emerald: { c1: [82, 209, 160],  c2: [92, 200, 220],  nodeA: 0.52, lineA: 0.11 },
+        violet:  { c1: [171, 160, 243], c2: [110, 168, 254], nodeA: 0.54, lineA: 0.115 }
+      },
+      light: {
+        base: [71, 98, 130, 0.09],
+        sky:     { c1: [14, 136, 198],  c2: [59, 130, 246],  nodeA: 0.43, lineA: 0.1 },
+        cobalt:  { c1: [37, 99, 235],   c2: [14, 165, 233],  nodeA: 0.43, lineA: 0.1 },
+        emerald: { c1: [5, 150, 105],   c2: [14, 136, 198],  nodeA: 0.42, lineA: 0.095 },
+        violet:  { c1: [109, 40, 217],  c2: [37, 99, 235],   nodeA: 0.42, lineA: 0.095 }
+      }
+    };
+
+    const COL_STEP = 48;
+    const ROW_STEP = 42;
+    const WRAP_H = ROW_STEP * 2;
+    const LENS_R = 235;
+    const LINK_R = 162;
+    const CURSOR_RAY_R = 118;
+
+    let vw = 0;
+    let vh = 0;
+    let dpr = 1;
+    let cols = 0;
+    let rows = 0;
     let tx = 0;
     let ty = 0;
     let cx = 0;
@@ -1031,14 +1175,160 @@
     let ox = 0;
     let oy = 0;
     let cs = 1;
+    let scrollTarget = window.scrollY || 0;
+    let scrollCur = scrollTarget;
+    let pulseEnergy = 0;
     let lastT = 0;
     let hasPointer = false;
     let originSynced = false;
     let glowActive = false;
+    let fieldDirty = true;
     let rafQueued = false;
     let spotCard = null;
     let sx = 0;
     let sy = 0;
+
+    const activeBuf = [];
+
+    const resizeCanvas = () => {
+      if (!canvas || !ctx) return;
+      vw = window.innerWidth || 1;
+      vh = window.innerHeight || 1;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(vw * dpr);
+      canvas.height = Math.round(vh * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cols = Math.ceil(vw / COL_STEP) + 2;
+      rows = Math.ceil(vh / ROW_STEP) + 4;
+      fieldDirty = true;
+    };
+
+    const drawField = (velBoost) => {
+      if (!ctx || vw <= 0 || vh <= 0) return;
+      ctx.clearRect(0, 0, vw + 1, vh + 1);
+
+      const mPal = PALETTES[mode] || PALETTES.dark;
+      const aPal = mPal[accent] || mPal.sky;
+      const [br, bg, bb, ba] = mPal.base;
+      const [c1r, c1g, c1b] = aPal.c1;
+      const [c2r, c2g, c2b] = aPal.c2;
+
+      const interactive = !rmq.matches && (hasPointer || pulseEnergy > 0.01);
+      const focusX = hasPointer ? cx : vw * 0.52;
+      const focusY = hasPointer ? cy : vh * 0.24;
+      const lensR = LENS_R + pulseEnergy * 55;
+      const lensR2 = lensR * lensR;
+      const linkR2 = LINK_R * LINK_R;
+
+      const yShift = rmq.matches ? 0 : -(((scrollCur * 0.18) % WRAP_H + WRAP_H) % WRAP_H);
+      const invHalfW = 2 / Math.max(1, vw);
+      const invHalfH = 2 / Math.max(1, vh);
+
+      activeBuf.length = 0;
+      ctx.fillStyle = `rgba(${br}, ${bg}, ${bb}, ${ba})`;
+      ctx.beginPath();
+
+      for (let r = -1; r < rows; r++) {
+        const baseY = r * ROW_STEP + yShift;
+        if (baseY < -28 || baseY > vh + 28) continue;
+        const stagger = (r & 1) ? COL_STEP * 0.5 : 0;
+        const ny = (baseY - vh * 0.46) * invHalfH;
+        const ny2 = ny * ny;
+
+        for (let col = -1; col < cols; col++) {
+          const baseX = col * COL_STEP + stagger;
+          if (baseX < -28 || baseX > vw + 28) continue;
+
+          const nx = (baseX - vw * 0.5) * invHalfW;
+          if (nx * nx * 0.72 + ny2 * 0.68 > 1.28) continue;
+
+          if (interactive) {
+            const dx = baseX - focusX;
+            const dy = baseY - focusY;
+            const d2 = dx * dx + dy * dy;
+            if (d2 < lensR2) {
+              const d = Math.sqrt(d2);
+              const u = 1 - d / lensR;
+              const s = u * u * (3 - 2 * u);
+              const push = (d / (d + 28)) * s * (10.5 + velBoost * 3.5);
+              const px = d > 0.001 ? baseX + (dx / d) * push : baseX;
+              const py = d > 0.001 ? baseY + (dy / d) * push : baseY;
+              activeBuf.push(px, py, s, d2);
+              continue;
+            }
+          }
+
+          ctx.rect(baseX - 0.85, baseY - 0.85, 1.7, 1.7);
+        }
+      }
+      ctx.fill();
+
+      if (!activeBuf.length) return;
+
+      // 1. Subtle constellation neighbor filaments near the cursor
+      const maxPairD2 = 66 * 66;
+      const lineBaseA = aPal.lineA * (1 + velBoost * 0.25 + pulseEnergy * 0.35);
+      ctx.lineWidth = 0.9;
+      for (let i = 0; i < activeBuf.length; i += 4) {
+        if (activeBuf[i + 3] > linkR2) continue;
+        const x1 = activeBuf[i];
+        const y1 = activeBuf[i + 1];
+        const s1 = activeBuf[i + 2];
+
+        for (let j = i + 4; j < activeBuf.length; j += 4) {
+          if (activeBuf[j + 3] > linkR2) continue;
+          const dx = x1 - activeBuf[j];
+          const dy = y1 - activeBuf[j + 1];
+          const pd2 = dx * dx + dy * dy;
+          if (pd2 < maxPairD2) {
+            const strength = Math.min(s1, activeBuf[j + 2]) * (1 - pd2 / maxPairD2);
+            const alpha = lineBaseA * strength;
+            if (alpha > 0.012) {
+              ctx.strokeStyle = `rgba(${c1r}, ${c1g}, ${c1b}, ${alpha.toFixed(3)})`;
+              ctx.beginPath();
+              ctx.moveTo(x1, y1);
+              ctx.lineTo(activeBuf[j], activeBuf[j + 1]);
+              ctx.stroke();
+            }
+          }
+        }
+      }
+
+      // 2. Gossamer cursor-to-node rays when pointer is active
+      if (hasPointer) {
+        const rayR2 = CURSOR_RAY_R * CURSOR_RAY_R;
+        for (let i = 0; i < activeBuf.length; i += 4) {
+          const d2 = activeBuf[i + 3];
+          if (d2 < rayR2) {
+            const k = 1 - Math.sqrt(d2) / CURSOR_RAY_R;
+            const alpha = (0.11 + velBoost * 0.05) * k * k;
+            if (alpha > 0.01) {
+              ctx.strokeStyle = `rgba(${c2r}, ${c2g}, ${c2b}, ${alpha.toFixed(3)})`;
+              ctx.beginPath();
+              ctx.moveTo(focusX, focusY);
+              ctx.lineTo(activeBuf[i], activeBuf[i + 1]);
+              ctx.stroke();
+            }
+          }
+        }
+      }
+
+      // 3. Illuminated cool-gradient pearls inside the lens
+      for (let i = 0; i < activeBuf.length; i += 4) {
+        const px = activeBuf[i];
+        const py = activeBuf[i + 1];
+        const s = activeBuf[i + 2];
+        const rad = 1.05 + s * 1.45;
+        const mr = Math.round(c2r + (c1r - c2r) * s);
+        const mg = Math.round(c2g + (c1g - c2g) * s);
+        const mb = Math.round(c2b + (c1b - c2b) * s);
+        const alpha = ba + (aPal.nodeA - ba) * s;
+        ctx.fillStyle = `rgba(${mr}, ${mg}, ${mb}, ${alpha.toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(px, py, rad, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    };
 
     const queueTick = () => {
       if (!rafQueued) {
@@ -1048,20 +1338,30 @@
     };
 
     const resetMotion = () => {
-      if (!rmq.matches && finePointer.matches) return;
       spotCard = null;
       glowActive = false;
       lastT = 0;
       cs = 1;
-      hasPointer = false;
-      originSynced = false;
-      if (glow) glow.style.transform = "";
-      if (trail) trail.style.transform = "";
+      pulseEnergy = 0;
+      scrollCur = window.scrollY || 0;
+      scrollTarget = scrollCur;
+      if (rmq.matches || !finePointer.matches) {
+        hasPointer = false;
+        originSynced = false;
+        if (glow) glow.style.transform = "";
+        if (trail) trail.style.transform = "";
+      }
+      fieldDirty = true;
+      drawField(0);
     };
     rmq.addEventListener("change", resetMotion);
     finePointer.addEventListener("change", resetMotion);
 
+    resizeCanvas();
+    drawField(0);
+
     window.addEventListener("resize", () => {
+      resizeCanvas();
       if (!hasPointer) {
         if (originSynced) {
           originSynced = false;
@@ -1070,59 +1370,78 @@
           cs = 1;
           if (glow) glow.style.transform = "";
         }
+        drawField(0);
         return;
       }
-      const w = window.innerWidth || 1;
-      const h = window.innerHeight || 1;
+      const w = vw || 1;
+      const h = vh || 1;
       sx = Math.min(w, Math.max(0, sx));
       sy = Math.min(h, Math.max(0, sy));
       tx = Math.min(w, Math.max(0, tx));
       ty = Math.min(h, Math.max(0, ty));
-      if (
-        originSynced &&
-        (cx < 0 || cy < 0 || cx > w || cy > h || ox < 0 || oy < 0 || ox > w || oy > h) &&
-        !isOverlayOpen() &&
-        finePointer.matches &&
-        !rmq.matches
-      ) {
+      if (!isOverlayOpen() && finePointer.matches && !rmq.matches) {
         glowActive = true;
         queueTick();
+      } else {
+        drawField(0);
       }
     }, { passive: true });
 
+    notifyScrollField = (nextY) => {
+      scrollTarget = nextY;
+      if (rmq.matches || isOverlayOpen()) return;
+      fieldDirty = true;
+      queueTick();
+    };
+
     wakeAmbient = () => {
-      if (!hasPointer || !glow || isOverlayOpen() || rmq.matches || !finePointer.matches) return;
-      tx = sx;
-      ty = sy;
-      glowActive = true;
+      fieldDirty = true;
+      if (rmq.matches || isOverlayOpen()) {
+        drawField(0);
+        return;
+      }
+      if (hasPointer && finePointer.matches && glow) {
+        tx = sx;
+        ty = sy;
+        glowActive = true;
+      }
       queueTick();
     };
 
     pulseAmbient = () => {
-      if (!glow || isOverlayOpen() || rmq.matches || !finePointer.matches) return;
+      fieldDirty = false;
+      drawField(0);
+      if (rmq.matches || isOverlayOpen() || !finePointer.matches || !glow) return;
       if (hasPointer) {
         tx = sx;
         ty = sy;
       }
       cs = 1.1;
+      pulseEnergy = 1;
       glowActive = true;
       queueTick();
     };
 
     const tickPointer = (now) => {
       rafQueued = false;
-      if (rmq.matches || !finePointer.matches || lbOpen || dlg.lb.t) {
+      if (rmq.matches || lbOpen || dlg.lb.t) {
         spotCard = null;
         glowActive = false;
+        pulseEnergy = 0;
         lastT = 0;
+        if (fieldDirty) {
+          fieldDirty = false;
+          drawField(0);
+        }
         return;
       }
 
       // 1. Read phase (strictly before style mutations)
       const c = spotCard;
       spotCard = null;
-      const rect = c && c.isConnected ? c.getBoundingClientRect() : null;
-      const canGlow = glowActive && Boolean(glow) && !isOverlayOpen();
+      const rect = c && c.isConnected && finePointer.matches ? c.getBoundingClientRect() : null;
+      const overlayBlocked = isOverlayOpen();
+      const canGlow = glowActive && Boolean(glow) && finePointer.matches && !overlayBlocked;
       if (!originSynced && canGlow) {
         originSynced = true;
         const gr = glow.getBoundingClientRect();
@@ -1145,19 +1464,31 @@
         c.style.setProperty("--py", `${(sy - rect.top).toFixed(1)}px`);
       }
 
+      const dt = lastT ? Math.min(50, Math.max(1, now - lastT)) : 16.67;
+      lastT = now;
+      const f = dt / 16.67;
+      const aScroll = 1 - Math.pow(0.76, f);
+      scrollCur += (scrollTarget - scrollCur) * aScroll;
+      const scrollMoving = Math.abs(scrollTarget - scrollCur) > 0.25;
+      if (!scrollMoving) scrollCur = scrollTarget;
+
+      let velBoost = 0;
+      let stillAnimatingGlow = false;
+
       if (canGlow) {
-        const dt = lastT ? Math.min(50, Math.max(1, now - lastT)) : 16.67;
-        lastT = now;
-        const f = dt / 16.67;
         const aGlow = 1 - Math.pow(0.8, f);
         const aTrail = 1 - Math.pow(0.925, f);
 
         const dist = hasPointer ? Math.hypot(tx - cx, ty - cy) : 0;
+        velBoost = Math.min(1, dist / 140);
         const ts = 1 + Math.min(0.14, dist * 0.00055);
 
         cx += (tx - cx) * aGlow;
         cy += (ty - cy) * aGlow;
         cs += (ts - cs) * aGlow;
+        pulseEnergy *= Math.pow(0.86, f);
+        if (pulseEnergy < 0.008) pulseEnergy = 0;
+
         if (hasPointer) {
           ox += (tx - ox) * aTrail;
           oy += (ty - oy) * aTrail;
@@ -1166,15 +1497,17 @@
         if (
           Math.hypot(tx - cx, ty - cy) > 0.35 ||
           (hasPointer && Math.hypot(tx - ox, ty - oy) > 0.6) ||
-          Math.abs(cs - 1) > 0.002
+          Math.abs(cs - 1) > 0.002 ||
+          pulseEnergy > 0
         ) {
           glow.style.transform = `translate3d(${(cx - 280).toFixed(1)}px, ${(cy - 280).toFixed(1)}px, 0) scale(${cs.toFixed(3)})`;
           if (trail && hasPointer) {
             trail.style.transform = `translate3d(${(ox - 380).toFixed(1)}px, ${(oy - 380).toFixed(1)}px, 0)`;
           }
-          queueTick();
+          stillAnimatingGlow = true;
         } else {
           cs = 1;
+          pulseEnergy = 0;
           if (!hasPointer) {
             glow.style.transform = "";
             originSynced = false;
@@ -1189,18 +1522,28 @@
             }
           }
           glowActive = false;
-          lastT = 0;
         }
       } else {
         glowActive = false;
+        pulseEnergy = 0;
+      }
+
+      if (!overlayBlocked && (stillAnimatingGlow || scrollMoving || fieldDirty)) {
+        fieldDirty = false;
+        drawField(velBoost);
+      }
+
+      if (stillAnimatingGlow || scrollMoving) {
+        queueTick();
+      } else {
         lastT = 0;
       }
     };
 
     window.addEventListener("pointermove", (e) => {
       if (e.pointerType === "touch" || !finePointer.matches || rmq.matches) return;
-      const w = window.innerWidth || 1;
-      const h = window.innerHeight || 1;
+      const w = vw || window.innerWidth || 1;
+      const h = vh || window.innerHeight || 1;
       sx = Math.min(w, Math.max(0, e.clientX));
       sy = Math.min(h, Math.max(0, e.clientY));
       hasPointer = true;
@@ -1213,6 +1556,7 @@
         tx = sx;
         ty = sy;
         glowActive = true;
+        fieldDirty = true;
       }
 
       if (spotCard || glowActive) queueTick();

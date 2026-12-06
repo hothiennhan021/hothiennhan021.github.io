@@ -17,7 +17,7 @@
           const mt = document.getElementById("meta-theme-color");
           if (mt) mt.setAttribute("content", "#F6F8FB");
         }
-        if (a && ["emerald", "violet", "amber"].includes(a)) r.setAttribute("data-accent", a);
+        if (a && ["cobalt", "emerald", "violet"].includes(a)) r.setAttribute("data-accent", a);
       } catch (_) {}
     })();
   </script>
@@ -30,7 +30,7 @@
 <body>
   <div class="ambient-trail" id="ambient-trail" aria-hidden="true"></div>
   <div class="ambient-glow" id="ambient-glow" aria-hidden="true"></div>
-  <div class="grid-backdrop" aria-hidden="true"></div>
+  <canvas class="bg-canvas" id="bg-canvas" aria-hidden="true"></canvas>
 
   <header class="nav-bar">
     <div class="container nav-inner">
@@ -49,9 +49,9 @@
         <div class="theme-controls">
           <div class="accent-picker" role="group" aria-label="Accent color">
             <button type="button" class="accent-dot active" data-accent-btn="sky" aria-label="Glacier Sky accent" aria-pressed="true"></button>
-            <button type="button" class="accent-dot" data-accent-btn="emerald" aria-label="Emerald Mint accent" aria-pressed="false"></button>
+            <button type="button" class="accent-dot" data-accent-btn="cobalt" aria-label="Arctic Sapphire accent" aria-pressed="false"></button>
+            <button type="button" class="accent-dot" data-accent-btn="emerald" aria-label="Seafoam Jade accent" aria-pressed="false"></button>
             <button type="button" class="accent-dot" data-accent-btn="violet" aria-label="Soft Periwinkle accent" aria-pressed="false"></button>
-            <button type="button" class="accent-dot" data-accent-btn="amber" aria-label="Champagne Gold accent" aria-pressed="false"></button>
           </div>
 
           <button type="button" id="theme-mode-btn" class="mode-btn" aria-label="Switch light or dark mode" aria-pressed="false">

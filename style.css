@@ -15,7 +15,7 @@
   --border-strong: #314056;
   --text: #e6edf5;
   --text-body: #aebac9;
-  --text-muted: #93a4b8;
+  --text-muted: #9baec2;
   --selection-ink: #ffffff;
   --nav-bg: rgba(12, 16, 23, 0.8);
   --nav-border: rgba(34, 44, 60, 0.78);
@@ -35,10 +35,10 @@
   --sky-rgb: 92, 200, 220;
   --sky-ink: #061d24;
 
-  --amber: #dfb26b;
-  --amber-hover: #eac488;
-  --amber-rgb: 223, 178, 107;
-  --amber-ink: #231604;
+  --cobalt: #6ea8fe;
+  --cobalt-hover: #8bb9fe;
+  --cobalt-rgb: 110, 168, 254;
+  --cobalt-ink: #071936;
 
   --violet: #aba0f3;
   --violet-hover: #c0b7f7;
@@ -55,17 +55,13 @@
   --accent-rgb: var(--sky-rgb);
   --accent-ink: var(--sky-ink);
   --glow-1-rgb: var(--sky-rgb);
-  --glow-2-rgb: var(--violet-rgb);
-  --glow-peak: 0.125;
-  --glow-mid: 0.105;
-  --glow-outer: 0.06;
-  --trail-peak: 0.082;
-  --trail-mid: 0.068;
-  --trail-outer: 0.036;
-  --grid-major: rgba(4, 7, 12, 0.72);
-  --grid-minor: rgba(4, 7, 12, 0.34);
-  --grid-bevel: rgba(148, 163, 184, 0.022);
-  --grid-dot: rgba(var(--accent-rgb), 0.042);
+  --glow-2-rgb: var(--cobalt-rgb);
+  --glow-peak: 0.12;
+  --glow-mid: 0.098;
+  --glow-outer: 0.055;
+  --trail-peak: 0.08;
+  --trail-mid: 0.064;
+  --trail-outer: 0.034;
 
   --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -85,7 +81,7 @@
   --border-strong: #b9c7d8;
   --text: #0f172a;
   --text-body: #334155;
-  --text-muted: #4e5e73;
+  --text-muted: #475569;
   --selection-ink: #0f172a;
   --nav-bg: rgba(246, 248, 251, 0.84);
   --nav-border: rgba(203, 213, 225, 0.85);
@@ -105,10 +101,10 @@
   --sky-rgb: 7, 89, 133;
   --sky-ink: #ffffff;
 
-  --amber: #92400e;
-  --amber-hover: #78350f;
-  --amber-rgb: 146, 64, 14;
-  --amber-ink: #ffffff;
+  --cobalt: #1e40af;
+  --cobalt-hover: #1e3a8a;
+  --cobalt-rgb: 30, 64, 175;
+  --cobalt-ink: #ffffff;
 
   --violet: #5b21b6;
   --violet-hover: #4c1d95;
@@ -121,17 +117,22 @@
   --emerald-ink: #ffffff;
 
   --glow-1-rgb: 14, 165, 233;
-  --glow-2-rgb: 139, 92, 246;
-  --glow-peak: 0.11;
-  --glow-mid: 0.082;
-  --glow-outer: 0.042;
-  --trail-peak: 0.075;
-  --trail-mid: 0.055;
-  --trail-outer: 0.028;
-  --grid-major: rgba(15, 23, 42, 0.058);
-  --grid-minor: rgba(15, 23, 42, 0.026);
-  --grid-bevel: rgba(255, 255, 255, 0.65);
-  --grid-dot: rgba(var(--accent-rgb), 0.072);
+  --glow-2-rgb: 59, 130, 246;
+  --glow-peak: 0.108;
+  --glow-mid: 0.08;
+  --glow-outer: 0.04;
+  --trail-peak: 0.074;
+  --trail-mid: 0.054;
+  --trail-outer: 0.026;
+}
+
+[data-accent="cobalt"] {
+  --accent: var(--cobalt);
+  --accent-hover: var(--cobalt-hover);
+  --accent-rgb: var(--cobalt-rgb);
+  --accent-ink: var(--cobalt-ink);
+  --glow-1-rgb: var(--cobalt-rgb);
+  --glow-2-rgb: var(--sky-rgb);
 }
 
 [data-accent="emerald"] {
@@ -149,24 +150,15 @@
   --accent-rgb: var(--violet-rgb);
   --accent-ink: var(--violet-ink);
   --glow-1-rgb: var(--violet-rgb);
-  --glow-2-rgb: var(--sky-rgb);
+  --glow-2-rgb: var(--cobalt-rgb);
 }
 
-[data-accent="amber"] {
-  --accent: var(--amber);
-  --accent-hover: var(--amber-hover);
-  --accent-rgb: var(--amber-rgb);
-  --accent-ink: var(--amber-ink);
-  --glow-1-rgb: var(--amber-rgb);
-  --glow-2-rgb: var(--violet-rgb);
-}
-
+[data-mode="light"][data-accent="cobalt"]  { --glow-1-rgb: 59, 130, 246; --glow-2-rgb: 14, 165, 233; }
 [data-mode="light"][data-accent="emerald"] { --glow-1-rgb: 16, 185, 129; --glow-2-rgb: 14, 165, 233; }
-[data-mode="light"][data-accent="violet"]  { --glow-1-rgb: 139, 92, 246; --glow-2-rgb: 14, 165, 233; }
-[data-mode="light"][data-accent="amber"]   { --glow-1-rgb: 245, 158, 11; --glow-2-rgb: 139, 92, 246; }
+[data-mode="light"][data-accent="violet"]  { --glow-1-rgb: 139, 92, 246; --glow-2-rgb: 59, 130, 246; }
 
 [data-cat="fpga"]     { --cat: var(--sky);     --cat-rgb: var(--sky-rgb); }
-[data-cat="embedded"] { --cat: var(--amber);   --cat-rgb: var(--amber-rgb); }
+[data-cat="embedded"] { --cat: var(--cobalt);  --cat-rgb: var(--cobalt-rgb); }
 [data-cat="ai"]       { --cat: var(--violet);  --cat-rgb: var(--violet-rgb); }
 [data-cat="net"]      { --cat: var(--emerald); --cat-rgb: var(--emerald-rgb); }
 
@@ -260,24 +252,13 @@ section[tabindex="-1"]:focus-visible {
   transform: translate3d(calc(52vw - 280px), calc(24vh - 280px), 0);
 }
 
-.grid-backdrop {
+.bg-canvas {
   position: fixed;
   inset: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
   z-index: 0;
-  contain: layout paint style;
-  background-image:
-    radial-gradient(circle at 0 0, var(--grid-dot) 1.15px, transparent 1.5px),
-    linear-gradient(var(--grid-major) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
-    linear-gradient(var(--grid-minor) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px),
-    linear-gradient(var(--grid-bevel) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-bevel) 1px, transparent 1px);
-  background-size: 48px 48px, 48px 48px, 48px 48px, 24px 24px, 24px 24px, 48px 48px, 48px 48px;
-  background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 1px 1px, 1px 1px;
-  mask-image: radial-gradient(ellipse 92% 86% at 50% 42%, #000 32%, transparent 94%);
-  -webkit-mask-image: radial-gradient(ellipse 92% 86% at 50% 42%, #000 32%, transparent 94%);
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
@@ -390,14 +371,14 @@ header, main, footer {
 }
 
 .accent-dot[data-accent-btn="sky"]     { background-color: #5cc8dc; }
+.accent-dot[data-accent-btn="cobalt"]  { background-color: #6ea8fe; }
 .accent-dot[data-accent-btn="emerald"] { background-color: #52d1a0; }
 .accent-dot[data-accent-btn="violet"]  { background-color: #aba0f3; }
-.accent-dot[data-accent-btn="amber"]   { background-color: #dfb26b; }
 
 [data-mode="light"] .accent-dot[data-accent-btn="sky"]     { background-color: #0284c7; }
+[data-mode="light"] .accent-dot[data-accent-btn="cobalt"]  { background-color: #2563eb; }
 [data-mode="light"] .accent-dot[data-accent-btn="emerald"] { background-color: #059669; }
 [data-mode="light"] .accent-dot[data-accent-btn="violet"]  { background-color: #6d28d9; }
-[data-mode="light"] .accent-dot[data-accent-btn="amber"]   { background-color: #d97706; }
 
 .accent-dot.active {
   border-color: var(--text);
@@ -666,11 +647,11 @@ header, main, footer {
   font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 500;
-  color: var(--cat, var(--amber));
+  color: var(--cat, var(--cobalt));
   padding: 0.22rem 0.55rem;
   border-radius: 6px;
-  background-color: rgba(var(--cat-rgb, var(--amber-rgb)), 0.08);
-  border: 1px solid rgba(var(--cat-rgb, var(--amber-rgb)), 0.26);
+  background-color: rgba(var(--cat-rgb, var(--cobalt-rgb)), 0.08);
+  border: 1px solid rgba(var(--cat-rgb, var(--cobalt-rgb)), 0.26);
   transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
@@ -689,6 +670,7 @@ header, main, footer {
   display: flex;
   align-items: center;
   scroll-margin-top: 4rem;
+  overflow: clip;
 }
 
 .home-inner {
@@ -773,6 +755,7 @@ header, main, footer {
 .content-section {
   padding: 5.5rem 0;
   scroll-margin-top: 4rem;
+  overflow: clip;
 }
 
 .section-stack {
@@ -885,7 +868,7 @@ header, main, footer {
   border-top: 1px solid var(--border);
   font-family: var(--font-mono);
   font-size: 0.82rem;
-  color: var(--amber);
+  color: var(--accent);
   animation: softFade 0.22s var(--ease);
 }
 
@@ -1110,17 +1093,9 @@ header, main, footer {
 @keyframes modalLift { from { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.985); } to { opacity: 1; transform: none; } }
 @keyframes modalDrop { from { opacity: 1; transform: none; } to { opacity: 0; transform: translate3d(0, 8px, 0) scale(0.985); } }
 @keyframes softFade { from { opacity: 0; transform: translate3d(0, 3px, 0); } to { opacity: 1; transform: none; } }
-@keyframes sectionFocus {
-  0% { opacity: 0.92; transform: translate3d(0, 6px, 0); }
-  100% { opacity: 1; transform: none; }
-}
 @keyframes lineSweep {
   0% { transform: scaleX(0.25); opacity: 0.4; }
   100% { transform: scaleX(1); opacity: 1; }
-}
-
-.section-arriving > .container {
-  animation: sectionFocus 0.42s var(--ease);
 }
 
 .section-arriving .heading-line {
@@ -1553,8 +1528,8 @@ main.lang-switching [data-i18n] {
   }
 
   .project-card:hover .spec-chip {
-    border-color: rgba(var(--cat-rgb, var(--amber-rgb)), 0.4);
-    background-color: rgba(var(--cat-rgb, var(--amber-rgb)), 0.11);
+    border-color: rgba(var(--cat-rgb, var(--cobalt-rgb)), 0.4);
+    background-color: rgba(var(--cat-rgb, var(--cobalt-rgb)), 0.11);
   }
 
   .project-card:hover .project-cta {
