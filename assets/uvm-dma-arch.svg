@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 460" width="880" height="460" role="img" aria-label="AXI4 DMA Controller Architecture and Bug-Hunt Verification">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1.5 1.5 L 8.5 5 L 1.5 8.5" fill="none" stroke="#6EA8FE" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .m { font-family: "JetBrains Mono", Consolas, monospace; }
+    .h { font-size: 15px; font-weight: 700; fill: #F8FAFC; }
+    .s { font-size: 11px; fill: #94A3B8; }
+    .c { fill: #131C2B; stroke: #293850; stroke-width: 1.2; }
+    .ch { fill: #19182C; stroke: #ABA0F3; stroke-width: 1.3; }
+    .ce { fill: #0F2620; stroke: #52D1A0; stroke-width: 1.3; }
+    .ct { font-size: 12px; font-weight: 700; fill: #F1F5F9; }
+    .cd { font-size: 10.4px; fill: #CBD5E1; }
+    .ln { stroke: #6EA8FE; stroke-width: 1.5; fill: none; marker-end: url(#ar); }
+  </style>
+  <rect width="880" height="460" rx="14" fill="#0B111C"/>
+  <text x="26" y="34" class="h">axi4-dma-controller-uvm · Architecture, Cycle-Exact Scoreboard &amp; 14-Bug Campaign</text>
+  <text x="26" y="52" class="s">Open-Source Verification Stack: Verilator 5.053 + Z3 + Accellera UVM 2020.3.1 + slang -Werror + Yosys + SymbiYosys</text>
+
+  <rect x="24" y="70" width="832" height="148" rx="12" fill="#0F1726" stroke="#243247" stroke-dasharray="5 4"/>
+  <text x="38" y="90" class="m" font-size="11" font-weight="600" fill="#5CC8DC">DUT · rtl/dma_top.sv (Parameterized NUM_CH = 2, 3, 4, 8 · 100.0% RTL Line Coverage)</text>
+
+  <rect x="38" y="104" width="166" height="98" rx="9" class="c"/>
+  <text x="50" y="125" class="ct">dma_apb_regs</text>
+  <text x="50" y="144" class="cd">• APB3 Slave + PSLVERR</text>
+  <text x="50" y="161" class="cd">• CTRL / INT_EN / W1C</text>
+  <text x="50" y="178" class="cd">• HW-set wins W1C race</text>
+
+  <line x1="204" y1="153" x2="232" y2="153" class="ln"/>
+
+  <rect x="236" y="104" width="184" height="98" rx="9" class="c"/>
+  <text x="248" y="125" class="ct">dma_channel × 4</text>
+  <text x="248" y="144" class="cd">• Shadow SRC / DST / LEN</text>
+  <text x="248" y="161" class="cd">• INCR &amp; FIXED FIFO Modes</text>
+  <text x="248" y="178" class="cd">• Safe Burst-Boundary Abort</text>
+
+  <line x1="420" y1="153" x2="448" y2="153" class="ln"/>
+
+  <rect x="452" y="104" width="168" height="98" rx="9" class="c"/>
+  <text x="464" y="125" class="ct">dma_rr_arbiter</text>
+  <text x="464" y="144" class="cd">• True Round-Robin Grant</text>
+  <text x="464" y="161" class="cd">• Burst-Granular Lock</text>
+  <text x="464" y="178" class="cd">• CTRL.EN Global Pause</text>
+
+  <line x1="620" y1="153" x2="648" y2="153" class="ln"/>
+
+  <rect x="652" y="104" width="190" height="98" rx="9" class="c"/>
+  <text x="664" y="125" class="ct">dma_axi_engine</text>
+  <text x="664" y="144" class="cd">• AR → 16-Word Buf → AW/W/B</text>
+  <text x="664" y="161" class="cd">• Dual SRC/DST 4KB Split</text>
+  <text x="664" y="178" class="cd">• Read Err Suppresses Write</text>
+
+  <rect x="24" y="236" width="406" height="200" rx="12" class="ch"/>
+  <text x="40" y="260" class="ct">UVM 1800.2 Testbench + Formal Harness</text>
+  <text x="40" y="282" class="cd">• apb_agent + UVM RAL (add_submap, explicit predictor, bit-bash)</text>
+  <text x="40" y="302" class="cd">• 5-Thread Reactive AXI4 Slave (early/late READY, error windows)</text>
+  <text x="40" y="322" class="cd">• Clock-Edge Scoreboard: checks every APB read, grant, beat &amp; irq</text>
+  <text x="40" y="342" class="cd">• 8 Covergroups / 35 Crosses / 226 Bins → 100.0% Hit (75/75 Runs)</text>
+  <text x="40" y="362" class="cd">• SymbiYosys BMC (Depth 40) + Unbounded PDR: 26 AXI4/APB SVAs</text>
+  <text x="40" y="388" class="m" font-size="11" font-weight="600" fill="#ABA0F3">Mid-Transfer Reset + Parameterized NUM_CH={2,4,8} CI</text>
+  <text x="40" y="412" class="m" font-size="10.6" fill="#52D1A0">Zero Commercial Simulator Licenses Required</text>
+
+  <rect x="450" y="236" width="406" height="200" rx="12" class="ce"/>
+  <text x="466" y="260" class="ct">Automated Bug-Injection Proof (14 / 14 Caught)</text>
+  <text x="466" y="282" class="cd">• BUG-01 / BUG-14: DST &amp; SRC 4 KB boundary off-by-one (Sim + BMC)</text>
+  <text x="466" y="302" class="cd">• BUG-02 / BUG-08: Fixed-priority starve &amp; CTRL.EN bypass (SB_RR)</text>
+  <text x="466" y="322" class="cd">• BUG-03 / BUG-09: Mid-burst ABORT &amp; busy START corrupting state</text>
+  <text x="466" y="342" class="cd">• BUG-04 / BUG-13: W1C over-clear &amp; same-cycle HW-set IRQ loss</text>
+  <text x="466" y="362" class="cd">• BUG-05 / BUG-06: Unsuppressed err write &amp; FIXED AWBURST (BMC)</text>
+  <text x="466" y="382" class="cd">• BUG-07 / BUG-11 / BUG-12: Early WLAST, WREADY drop, early DONE</text>
+  <text x="466" y="412" class="m" font-size="11" font-weight="600" fill="#52D1A0">Sim catches 14/14  ·  Formal catches all 5/5 protocol bugs</text>
+</svg>

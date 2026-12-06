@@ -586,6 +586,14 @@ header, main, footer {
   background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.45), var(--border) 32%, transparent);
 }
 
+.section-lead {
+  margin: -0.9rem 0 0;
+  max-width: 52rem;
+  font-size: 0.97rem;
+  line-height: 1.68;
+  color: var(--text-body);
+}
+
 .icon-sm {
   width: 1rem;
   height: 1rem;
@@ -953,6 +961,10 @@ header, main, footer {
   padding: 1.5rem;
 }
 
+.thumb-diagram-tight img {
+  padding: 0.85rem;
+}
+
 .thumb-badge {
   position: absolute;
   top: 0.9rem;
@@ -994,6 +1006,66 @@ header, main, footer {
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: var(--cat, var(--accent));
+}
+
+.project-top-meta,
+.modal-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem 0.65rem;
+}
+
+.modal-meta-row {
+  justify-content: flex-start;
+}
+
+.ai-model-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  padding: 0.19rem 0.56rem;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  color: #c7d2fe;
+  background-color: rgba(99, 102, 241, 0.14);
+  border: 1px solid rgba(129, 140, 248, 0.42);
+}
+
+.ai-model-badge::before {
+  content: "";
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 999px;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #38bdf8, #818cf8, #f472b6);
+}
+
+.ai-model-badge[data-ai="claude"] {
+  color: #fdba74;
+  background-color: rgba(217, 119, 87, 0.14);
+  border-color: rgba(217, 119, 87, 0.44);
+}
+
+.ai-model-badge[data-ai="claude"]::before {
+  background: #d97757;
+}
+
+[data-mode="light"] .ai-model-badge {
+  color: #3730a3;
+  background-color: rgba(79, 70, 229, 0.09);
+  border-color: rgba(79, 70, 229, 0.34);
+}
+
+[data-mode="light"] .ai-model-badge[data-ai="claude"] {
+  color: #9a3412;
+  background-color: rgba(217, 119, 87, 0.11);
+  border-color: rgba(194, 65, 12, 0.34);
 }
 
 .project-title {
@@ -1358,6 +1430,12 @@ main.lang-switching [data-i18n] {
   aspect-ratio: 4 / 3;
   object-fit: cover;
   transition: transform 0.4s var(--ease);
+}
+
+.photo-tile img[src$=".svg"] {
+  object-fit: contain;
+  background-color: var(--canvas);
+  padding: 0.35rem;
 }
 
 .photo-label {

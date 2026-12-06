@@ -44,6 +44,7 @@
           <a href="#home" class="nav-link active" data-i18n="navHome">Home</a>
           <a href="#about" class="nav-link" data-i18n="navAbout">About</a>
           <a href="#projects" class="nav-link" data-i18n="navProjects">Projects</a>
+          <a href="#ai-projects" class="nav-link" data-i18n="navAiProjects">AI Projects</a>
         </nav>
 
         <div class="theme-controls">
@@ -267,6 +268,136 @@
         </div>
       </div>
     </section>
+
+    <section id="ai-projects" class="content-section">
+      <div class="container container-wide section-stack">
+        <div class="heading-row reveal">
+          <span class="section-index">03</span>
+          <h2 class="section-title" data-i18n="aiProjectsTitle">AI-Built Projects</h2>
+          <div class="heading-line" aria-hidden="true"></div>
+        </div>
+
+        <p class="section-lead reveal" data-i18n="aiProjectsLead">
+          End-to-end RTL, FPGA accelerator, and SystemVerilog UVM verification projects autonomously built by frontier AI models, kept in a dedicated section separate from coursework and personal builds.
+        </p>
+
+        <div class="projects-grid">
+          <button type="button" class="project-card project-featured reveal" data-cat="fpga" data-project-id="cnn2d-kv260-npu">
+            <div class="project-thumb thumb-diagram thumb-diagram-tight">
+              <img src="assets/kv260-npu-hero.svg" alt="10-Pillar CNN2D Hardware Accelerator Architecture on AMD/Xilinx Kria KV260" width="940" height="360" loading="lazy" decoding="async" />
+              <span class="thumb-badge" data-i18n="kltnBadge">KV260 NPU · KLTN</span>
+            </div>
+            <div class="project-body">
+              <div class="project-top-meta">
+                <span class="project-cat" data-i18n="catKv260">FPGA NPU · Kria KV260</span>
+                <span class="ai-model-badge" data-ai="gemini" data-i18n="aiByGemini4">Built by Gemini 4 Carbon High</span>
+              </div>
+              <h3 class="project-title">cnn2d-kv260-npu</h3>
+              <p class="project-desc" data-i18n="kv260Desc">
+                10-Pillar 2D CNN hardware accelerator IP (1,024 MACs/clk, 409.6 GOPS @ 200 MHz, 1.50 MB URAM288, QARepVGG + Star-ECA + ATHEENA early-exit) on AMD/Xilinx Kria KV260 for CIFAR-10 and real-time elderly fall detection.
+              </p>
+              <div class="spec-chips">
+                <span class="spec-chip">1,024 MAC/clk</span>
+                <span class="spec-chip">409.6 GOPS @ 200MHz</span>
+                <span class="spec-chip">99.77% Fall Acc</span>
+                <span class="spec-chip">1,272.3 FPS</span>
+              </div>
+              <div class="meta-pills">
+                <span class="meta-pill" data-tip="kv260">Kria KV260</span>
+                <span class="meta-pill" data-tip="dsp48e2">512× DSP48E2 SIMD</span>
+                <span class="meta-pill" data-tip="qarepvgg">QARepVGG + ATHEENA</span>
+                <span class="meta-pill" data-tip="urfd">URFD Fall Demo</span>
+              </div>
+              <span class="project-cta" data-i18n="inspectCta">View details &amp; tech →</span>
+            </div>
+          </button>
+
+          <button type="button" class="project-card reveal" data-cat="fpga" data-project-id="ascon-aead128-genesys2">
+            <div class="project-thumb">
+              <img src="assets/ascon-aead-thumb.svg" alt="NIST SP 800-232 Ascon-AEAD128 APB IP Core summary card" width="640" height="400" loading="lazy" decoding="async" />
+            </div>
+            <div class="project-body">
+              <div class="project-top-meta">
+                <span class="project-cat" data-i18n="catAscon">Crypto IP · NIST SP 800-232</span>
+                <span class="ai-model-badge" data-ai="claude" data-i18n="aiByOpus5">Built by Claude Opus 5 Medium</span>
+              </div>
+              <h3 class="project-title">ascon-aead128-genesys2</h3>
+              <p class="project-desc" data-i18n="asconDesc">
+                Pure Verilog-2001 NIST SP 800-232 Ascon-AEAD128 hardware IP core with a hardened AMBA APB3 slave, unroll DSE (RPC = 1, 2, 4), 1,089/1,089 KAT verification, and post-route STA/SAIF on Xilinx 7-series FPGAs.
+              </p>
+              <div class="spec-chips">
+                <span class="spec-chip">1089/1089 KAT</span>
+                <span class="spec-chip">4.37 Gbps (RPC=2)</span>
+                <span class="spec-chip">304 MHz K7</span>
+              </div>
+              <div class="meta-pills">
+                <span class="meta-pill" data-tip="ascon">Ascon-AEAD128</span>
+                <span class="meta-pill" data-tip="apb3">AMBA APB3</span>
+                <span class="meta-pill" data-tip="xilinx7">7-Series FPGA</span>
+                <span class="meta-pill" data-tip="gatesim">Gate Sim + SAIF</span>
+              </div>
+              <span class="project-cta" data-i18n="inspectCta">View details &amp; tech →</span>
+            </div>
+          </button>
+
+          <button type="button" class="project-card reveal" data-cat="ai" data-project-id="axi4-dma-controller-uvm">
+            <div class="project-thumb">
+              <img src="assets/uvm-dma-thumb.svg" alt="4-Channel AXI4 DMA Controller UVM 1800.2 &amp; SymbiYosys Formal Verification" width="640" height="400" loading="lazy" decoding="async" />
+            </div>
+            <div class="project-body">
+              <div class="project-top-meta">
+                <span class="project-cat" data-i18n="catUvmDma">Design Verification · UVM 1800.2</span>
+                <span class="ai-model-badge" data-ai="claude" data-i18n="aiByOpus55">Built by Claude Opus 5.5 Medium</span>
+              </div>
+              <h3 class="project-title">axi4-dma-controller-uvm</h3>
+              <p class="project-desc" data-i18n="uvmDmaDesc">
+                Parameterized 4-channel AXI4 burst DMA controller and open-source UVM 1800.2 + SymbiYosys formal verification suite achieving 100% functional/line coverage and catching 14/14 injected RTL bugs in CI.
+              </p>
+              <div class="spec-chips">
+                <span class="spec-chip">75/75 Pass</span>
+                <span class="spec-chip">100% Cov</span>
+                <span class="spec-chip">14/14 Bugs</span>
+              </div>
+              <div class="meta-pills">
+                <span class="meta-pill" data-tip="uvm1800">UVM 1800.2 + RAL</span>
+                <span class="meta-pill" data-tip="verilator">Verilator 5</span>
+                <span class="meta-pill" data-tip="symbiyosys">SymbiYosys BMC</span>
+                <span class="meta-pill" data-tip="axi4">AXI4 + APB3</span>
+              </div>
+              <span class="project-cta" data-i18n="inspectCta">View details &amp; tech →</span>
+            </div>
+          </button>
+
+          <button type="button" class="project-card reveal" data-cat="embedded" data-project-id="axi4lite-apb-bridge-uvm">
+            <div class="project-thumb">
+              <img src="assets/uvm-bridge-thumb.svg" alt="AXI4-Lite to APB3 Protocol Bridge UVM 1.2 &amp; SVA Verification" width="640" height="400" loading="lazy" decoding="async" />
+            </div>
+            <div class="project-body">
+              <div class="project-top-meta">
+                <span class="project-cat" data-i18n="catUvmBridge">Design Verification · UVM 1.2</span>
+                <span class="ai-model-badge" data-ai="claude" data-i18n="aiByOpus55">Built by Claude Opus 5.5 Medium</span>
+              </div>
+              <h3 class="project-title">axi4lite-apb-bridge-uvm</h3>
+              <p class="project-desc" data-i18n="uvmBridgeDesc">
+                AXI4-Lite to APB3 bridge RTL and UVM 1.2 environment on Vivado XSim with decoupled AW/W skew, reactive wait-state/PSLVERR APB slave, 3 bound SVA checkers, and automated bug-injection CI.
+              </p>
+              <div class="spec-chips">
+                <span class="spec-chip">50/50 XSim</span>
+                <span class="spec-chip">100% Stmt</span>
+                <span class="spec-chip">3/3 Bugs</span>
+              </div>
+              <div class="meta-pills">
+                <span class="meta-pill" data-tip="xsimuvm">Vivado XSim UVM</span>
+                <span class="meta-pill" data-tip="sva">3× Bound SVA</span>
+                <span class="meta-pill" data-tip="awwskew">AW/W Skew</span>
+                <span class="meta-pill" data-tip="icarusci">Icarus CI</span>
+              </div>
+              <span class="project-cta" data-i18n="inspectCta">View details &amp; tech →</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -280,7 +411,10 @@
     <div class="modal-panel">
       <div class="modal-header">
         <div class="modal-header-text">
-          <span id="modal-category" class="project-cat"></span>
+          <div class="modal-meta-row">
+            <span id="modal-category" class="project-cat"></span>
+            <span id="modal-ai-badge" class="ai-model-badge hidden"></span>
+          </div>
           <h2 id="modal-title" class="modal-title"></h2>
         </div>
         <button type="button" id="modal-close-btn" class="modal-close-btn" aria-label="Close">&times;</button>

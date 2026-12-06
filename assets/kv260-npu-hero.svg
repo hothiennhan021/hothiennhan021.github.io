@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 360" width="940" height="360" role="img" aria-label="cnn2d-kv260-npu architecture">
+  <defs>
+    <linearGradient id="gemG" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="52%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#F472B6"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#5CC8DC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", Consolas, monospace; }
+    .h1 { font-size: 16px; font-weight: 700; fill: #F8FAFC; }
+    .sub { font-size: 11.5px; fill: #94A3B8; }
+    .card { fill: #131C2B; stroke: #27364F; stroke-width: 1.2; }
+    .card-hi { fill: #102436; stroke: #38BDF8; stroke-width: 1.3; }
+    .card-em { fill: #0F2922; stroke: #34D399; stroke-width: 1.3; }
+    .ct { font-size: 12.2px; font-weight: 700; fill: #F1F5F9; }
+    .cd { font-size: 10.6px; fill: #94A3B8; }
+    .cm { font-size: 10.4px; font-weight: 600; fill: #5CC8DC; }
+    .ce { font-size: 10.4px; font-weight: 600; fill: #52D1A0; }
+    .ln { stroke: #5CC8DC; stroke-width: 1.6; fill: none; marker-end: url(#arr); }
+  </style>
+  <rect width="940" height="360" rx="14" fill="#0B111C"/>
+  <rect x="18" y="16" width="904" height="44" rx="10" fill="#111827" stroke="#263348"/>
+  <g transform="translate(30, 26)">
+    <rect width="24" height="24" rx="6" fill="#38BDF8" fill-opacity="0.16"/>
+    <path d="M12 3.8C12.7 8.2 15.8 11.3 20.2 12C15.8 12.7 12.7 15.8 12 20.2C11.3 15.8 8.2 12.7 3.8 12C8.2 11.3 11.3 8.2 12 3.8Z" fill="url(#gemG)"/>
+  </g>
+  <text x="64" y="36" class="h1">cnn2d-kv260-npu · 10-Pillar FPGA CNN2D Accelerator</text>
+  <text x="64" y="51" class="sub">AMD/Xilinx Kria KV260 (XCK26 -2LV) · 200.0 MHz · CIFAR-10 &amp; Real-Time Elderly Fall Detection</text>
+  <rect x="688" y="24" width="220" height="28" rx="14" fill="#1E1B4B" stroke="#6366F1"/>
+  <text x="798" y="42" text-anchor="middle" class="mono" font-size="11" font-weight="600" fill="#C7D2FE">Gemini 4 Carbon High</text>
+
+  <rect x="22" y="76" width="202" height="196" rx="10" class="card"/>
+  <text x="36" y="98" class="ct">ARM PS8 · Cortex-A53</text>
+  <text x="36" y="116" class="cd">• Camera / RTSP / MP4 Input</text>
+  <text x="36" y="135" class="cd">• Integer [L_t, dL_t, MHI_t]</text>
+  <text x="36" y="152" class="cm">  &lt; 0.15 ms Spatiotemporal</text>
+  <text x="36" y="174" class="cd">• AXI4-Lite 64KB + WSTRB</text>
+  <text x="36" y="193" class="cd">• AXI4 HP0 128b (49b CMA)</text>
+  <text x="36" y="212" class="cd">• IOPLL Safe Clock Guard</text>
+  <text x="36" y="233" class="cd">• TemporalFallAlertFSM</text>
+  <text x="36" y="253" class="ce">  0 False Alarms on Lying ADL</text>
+
+  <line x1="224" y1="142" x2="256" y2="142" class="ln"/>
+  <line x1="224" y1="206" x2="256" y2="206" class="ln"/>
+
+  <rect x="260" y="76" width="212" height="92" rx="10" class="card-hi"/>
+  <text x="274" y="98" class="ct">16-Inst 128b Sequencer</text>
+  <text x="274" y="117" class="cd">• 27-State NPU FSM + 9-St DMA</text>
+  <text x="274" y="135" class="cd">• Bitmap Zero-Skip zmask[1024]</text>
+  <text x="274" y="153" class="cm">• ATHEENA Early-Exit @ PC=9</text>
+
+  <rect x="260" y="180" width="212" height="92" rx="10" class="card"/>
+  <text x="274" y="202" class="ct">100% On-Chip Memory</text>
+  <text x="274" y="221" class="cd">• 48× URAM288 (1.50 MB WMEM)</text>
+  <text x="274" y="239" class="cd">• 32× RAMB36E2 Ping-Pong</text>
+  <text x="274" y="257" class="ce">• 0 DDR4 Weight Reads (3-cyc)</text>
+
+  <line x1="472" y1="122" x2="504" y2="122" class="ln"/>
+  <line x1="472" y1="226" x2="504" y2="226" class="ln"/>
+
+  <rect x="508" y="76" width="206" height="196" rx="10" class="card-hi"/>
+  <text x="522" y="98" class="ct">512× DSP48E2 Dual-INT8</text>
+  <text x="522" y="117" class="cm">1,024 MACs/clk · 409.6 GOPS</text>
+  <text x="522" y="137" class="cd">• (w1&lt;&lt;&lt;18 + w0) × act_u8</text>
+  <text x="522" y="155" class="cd">• Sign-Borrow Fix +P[17] (S5)</text>
+  <text x="522" y="173" class="cd">• 4× Replicated coeff27 (FO=2)</text>
+  <text x="522" y="195" class="ct">128× DSP Dyadic Requant</text>
+  <text x="522" y="214" class="cd">• 17b/15b Split + CARRY8 50b</text>
+  <text x="522" y="232" class="cd">• 6× DSP Dual-Stat Star-ECA</text>
+  <text x="522" y="252" class="ce">• 0 DPOP · 0 DRC · 0 Latches</text>
+
+  <line x1="714" y1="174" x2="742" y2="174" class="ln"/>
+
+  <rect x="746" y="76" width="172" height="196" rx="10" class="card-em"/>
+  <text x="760" y="98" class="ct">Verified Results</text>
+  <text x="760" y="120" class="ce">WNS: +0.078 ns</text>
+  <text x="760" y="137" class="cd">WHS: +0.010 ns @ 200MHz</text>
+  <text x="760" y="159" class="ce">CIFAR-10: 92.20%</text>
+  <text x="760" y="176" class="cd">+0.14% vs FP32 · 1,236 FPS</text>
+  <text x="760" y="198" class="ce">URFD Fall: 99.77%</text>
+  <text x="760" y="215" class="cd">100% Event · 1,272.3 FPS</text>
+  <text x="760" y="237" class="ce">2.446 W PL Power</text>
+  <text x="760" y="254" class="cd">167.5 GOPS/W · XSIM 100%</text>
+
+  <rect x="22" y="288" width="896" height="54" rx="10" fill="#111827" stroke="#263348"/>
+  <text x="470" y="311" text-anchor="middle" class="mono" font-size="11.2" font-weight="600" fill="#E2E8F0">Hot-Swappable KV26FW02 Microcode (&lt; 3 ms)  ·  67.7× Faster than Zynq MobileNetV2 (2026)  ·  &gt;245× Faster than KV260 Vitis AI DPU (2026)</text>
+  <text x="470" y="330" text-anchor="middle" font-size="11" fill="#94A3B8">Turnkey 1-Command Kria KV260 Deployment (bash run_kv260.sh --demo-fall --camera 0) + 95-Page KLTN Thesis</text>
+</svg>

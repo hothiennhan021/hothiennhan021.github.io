@@ -6,6 +6,7 @@
       navHome: "Home",
       navAbout: "About",
       navProjects: "Projects",
+      navAiProjects: "AI Projects",
       heroTagline: "Computer Engineering undergraduate at UIT, VNU-HCM.",
       btnProjects: "View Projects",
       btnAbout: "About Me",
@@ -21,10 +22,21 @@
       gamesDesc: "Enjoying popular competitive and strategy games in my free time.",
       gameLq: "Arena of Valor (AoV)",
       projectsTitle: "Projects",
+      aiProjectsTitle: "AI-Built Projects",
+      aiProjectsLead:
+        "End-to-end RTL, FPGA accelerator, and SystemVerilog UVM verification projects autonomously built by frontier AI models, kept in a dedicated section separate from coursework and personal builds.",
+      kltnBadge: "KV260 NPU · KLTN",
+      aiByGemini4: "Built by Gemini 4 Carbon High",
+      aiByOpus5: "Built by Claude Opus 5 Medium",
+      aiByOpus55: "Built by Claude Opus 5.5 Medium",
       catAi: "AI Workflows",
       catNet: "Networked · .NET 8",
       catFpga: "FPGA · DE2",
       catStm: "Embedded · STM32",
+      catKv260: "FPGA NPU · Kria KV260",
+      catAscon: "Crypto IP · NIST SP 800-232",
+      catUvmDma: "Design Verification · UVM 1800.2",
+      catUvmBridge: "Design Verification · UVM 1.2",
       inspectCta: "View details & tech →",
       projDesc: "Multi-model AI code review & orchestration skills for Google Antigravity and Claude Code.",
       kyvuongDesc:
@@ -33,6 +45,14 @@
         "Verilog HDL Snake game with real-time 640×480 VGA display, 4 difficulty levels, and 7-segment telemetry on Altera DE2.",
       stmDesc:
         'Bare-metal dodging game on STM32F429I-Discovery using onboard L3GD20 gyroscope, 2.4" TFT LCD (LTDC/SDRAM), and UART1 telemetry.',
+      kv260Desc:
+        "10-Pillar 2D CNN hardware accelerator IP (1,024 MACs/clk, 409.6 GOPS @ 200 MHz, 1.50 MB URAM288, QARepVGG + Star-ECA + ATHEENA early-exit) on AMD/Xilinx Kria KV260 for CIFAR-10 and real-time elderly fall detection.",
+      asconDesc:
+        "Pure Verilog-2001 NIST SP 800-232 Ascon-AEAD128 hardware IP core with a hardened AMBA APB3 slave, unroll DSE (RPC = 1, 2, 4), 1,089/1,089 KAT verification, and post-route STA/SAIF on Xilinx 7-series FPGAs.",
+      uvmDmaDesc:
+        "Parameterized 4-channel AXI4 burst DMA controller and open-source UVM 1800.2 + SymbiYosys formal verification suite achieving 100% functional/line coverage and catching 14/14 injected RTL bugs in CI.",
+      uvmBridgeDesc:
+        "AXI4-Lite to APB3 bridge RTL and UVM 1.2 environment on Vivado XSim with decoupled AW/W skew, reactive wait-state/PSLVERR APB slave, 3 bound SVA checkers, and automated bug-injection CI.",
       modalHighlights: "Highlights",
       modalTech: "Technologies Used",
       modalGithubNote: "Source code & documentation",
@@ -59,13 +79,30 @@
         dotnet8: "6-project C# / .NET 8 solution separating domain logic, TCP transport, server, SQL data, and UI.",
         wpf: "WPF game board & engine analysis views paired with a WinForms auth, lobby, and friend client.",
         tcpsock: "Line-framed UTF-8 asynchronous TCP protocol with server-side move validation & SemaphoreSlim locks.",
-        mssql: "Dual persistence: SQL Server online + zero-install local JSON offline store with BCrypt & Elo (K=32)."
+        mssql: "Dual persistence: SQL Server online + zero-install local JSON offline store with BCrypt & Elo (K=32).",
+        kv260: "AMD/Xilinx Zynq UltraScale+ XCK26 (-2LV, 0.72V) SoM running routed PL @ 200 MHz (WNS +0.078 ns, 2.446 W).",
+        dsp48e2: "512 DSP48E2 Dual-INT8 SIMD MACs (+P[17] sign-borrow fix) + 128 DSP 6-stage dyadic requant + 6 DSP Star-ECA.",
+        qarepvgg: "Structural 3×3 QARepVGG branch fusion + hardware ATHEENA confidence early-exit at Layer 3 (PC=9).",
+        urfd: "99.77% frame accuracy, 100% video event accuracy (0.389s latency, 0 lying false alarms) @ 1,272.3 FPS.",
+        ascon: "NIST SP 800-232 Ascon-AEAD128 (rate-128, p12/p8) with RPC=1, 2, 4 unroll DSE (4.37 Gbps @ RPC=2).",
+        apb3: "Hardened 32-bit AMBA APB3 slave locking mode at INIT, masking unread tags, and holding final block on tag_fail.",
+        xilinx7: "Characterized across Artix-7 (-1: 182.25 MHz), Kintex-7 (-2: 304.04 MHz), and Virtex-7 (-2: 273.45 MHz).",
+        gatesim: "Vivado xsim post-route gate-level functional simulation + SAIF switching power (91 mW on Artix-7).",
+        uvm1800: "Accellera UVM 1800.2 (2020.3.1) with hierarchical RAL, explicit predictor, and clock-edge exact scoreboard.",
+        verilator: "Open-source Verilator 5 + Z3 solver + slang -Werror running 75 multi-seed UVM regressions in GitHub CI.",
+        symbiyosys: "SymbiYosys formal BMC (depth 40) & PDR proving 26 AXI4/APB assertions and catching 5/5 protocol bugs.",
+        axi4: "AXI4 burst master with automatic SRC/DST 4 KB boundary splitting, INCR/FIXED modes, and round-robin arbiter.",
+        xsimuvm: "Vivado 2022.2 XSim UVM 1.2 environment running 10 directed/random tests × multi-seed (50/50 pass).",
+        sva: "3 bound SystemVerilog Assertion modules checking AXI4-Lite handshakes, Bridge FSM invariants, and APB3 phases.",
+        awwskew: "Active AXI4-Lite master driving independent AW-first, W-first, and simultaneous skew plus partial WSTRB errors.",
+        icarusci: "Self-checking directed SystemVerilog regression + 3 macro-injected bug-hunt runs in GitHub Actions."
       }
     },
     vi: {
       navHome: "Trang chủ",
       navAbout: "Giới thiệu",
       navProjects: "Dự án",
+      navAiProjects: "Dự án AI",
       heroTagline: "Sinh viên Cử nhân Kỹ thuật Máy tính tại UIT, ĐHQG-HCM.",
       btnProjects: "Xem Dự án",
       btnAbout: "Về bản thân",
@@ -81,10 +118,21 @@
       gamesDesc: "Thích các tựa game chiến thuật và giải trí phổ biến sau giờ học.",
       gameLq: "Liên Quân Mobile",
       projectsTitle: "Dự án",
+      aiProjectsTitle: "Dự án do AI thực hiện",
+      aiProjectsLead:
+        "Các dự án thiết kế RTL, bộ tăng tốc AI trên FPGA và kiểm thử phần cứng SystemVerilog UVM do các mô hình AI tiên phong tự động thực hiện trọn gói, được tách thành mục riêng minh bạch hoàn toàn với đồ án cá nhân.",
+      kltnBadge: "KV260 NPU · KLTN",
+      aiByGemini4: "Thực hiện: Gemini 4 Carbon High",
+      aiByOpus5: "Thực hiện: Claude Opus 5 Medium",
+      aiByOpus55: "Thực hiện: Claude Opus 5.5 Medium",
       catAi: "Quy trình AI",
       catNet: "Lập trình mạng · .NET 8",
       catFpga: "FPGA · DE2",
       catStm: "Hệ thống nhúng · STM32",
+      catKv260: "Bộ tăng tốc FPGA · Kria KV260",
+      catAscon: "Lõi IP Mật mã · NIST SP 800-232",
+      catUvmDma: "Kiểm thử Vi mạch · UVM 1800.2",
+      catUvmBridge: "Kiểm thử Vi mạch · UVM 1.2",
       inspectCta: "Xem chi tiết & công nghệ →",
       projDesc: "Bộ Agent Skills điều phối & review code đa mô hình AI cho Google Antigravity và Claude Code.",
       kyvuongDesc:
@@ -93,6 +141,14 @@
         "Game rắn săn mồi bằng Verilog HDL hiển thị VGA 640×480 thời gian thực, 4 mức độ khó và LED 7 đoạn trên kit Altera DE2.",
       stmDesc:
         'Game né cầu lửa chạy bare-metal trên kit STM32F429I-Discovery, dùng cảm biến L3GD20, màn hình TFT 2.4" (LTDC/SDRAM) và log UART1.',
+      kv260Desc:
+        "Lõi IP tăng tốc phần cứng CNN 2D 10 trụ cột (1.024 MAC/chu kỳ, 409,6 GOPS @ 200 MHz, 1,50 MB URAM288, QARepVGG + Star-ECA + thoát sớm ATHEENA) trên AMD/Xilinx Kria KV260 cho CIFAR-10 và phát hiện té ngã người cao tuổi thời gian thực.",
+      asconDesc:
+        "Lõi IP phần cứng mật mã nhẹ Ascon-AEAD128 chuẩn NIST SP 800-232 bằng Verilog-2001 tích hợp giao tiếp APB3 bảo mật, khảo sát DSE (RPC = 1, 2, 4), vượt 1.089/1.089 vector KAT và đo kiểm STA/SAIF hậu định tuyến trên FPGA Xilinx 7-series.",
+      uvmDmaDesc:
+        "Bộ điều khiển AXI4 DMA 4 kênh tham số hóa kèm môi trường kiểm thử mở UVM 1800.2 + kiểm chứng hình thức SymbiYosys đạt 100% độ phủ chức năng/dòng lệnh và bắt gọn 14/14 lỗi RTL tiêm tự động trên CI.",
+      uvmBridgeDesc:
+        "Cầu giao thức AXI4-Lite sang APB3 và môi trường UVM 1.2 trên Vivado XSim hỗ trợ lệch pha AW/W, APB slave phản hồi trễ/PSLVERR ngẫu nhiên, 3 module SVA gắn trực tiếp (bind) và CI tiêm lỗi tự động.",
       modalHighlights: "Điểm nổi bật",
       modalTech: "Công nghệ sử dụng",
       modalGithubNote: "Mã nguồn & tài liệu chi tiết",
@@ -119,7 +175,23 @@
         dotnet8: "Solution C# / .NET 8 gồm 6 project tách biệt engine cờ vua, mạng TCP, server, dữ liệu SQL và giao diện.",
         wpf: "Bàn cờ & cửa sổ phân tích WPF kết hợp sảnh chờ, xác thực OTP và bạn bè trên WinForms.",
         tcpsock: "Giao thức TCP bất đồng bộ đóng khung theo dòng UTF-8, kiểm tra nước đi hợp lệ tại Server.",
-        mssql: "Lưu trữ kép: SQL Server trực tuyến + kho JSON Offline cục bộ không cần cài đặt, băm BCrypt & Elo (K=32)."
+        mssql: "Lưu trữ kép: SQL Server trực tuyến + kho JSON Offline cục bộ không cần cài đặt, băm BCrypt & Elo (K=32).",
+        kv260: "SoM AMD/Xilinx Zynq UltraScale+ XCK26 (-2LV, 0.72V) khép kín định tuyến ở 200 MHz (WNS +0,078 ns, 2,446 W).",
+        dsp48e2: "512 DSP48E2 nhân chập kép Dual-INT8 (+P[17] bù mượn dấu) + 128 DSP tái lượng tử 6 tầng + 6 DSP Star-ECA.",
+        qarepvgg: "Hợp nhất cấu trúc nhánh QARepVGG 3×3 kết hợp thoát sớm động ATHEENA ngay tại Tầng 3 (PC=9).",
+        urfd: "Độ chính xác khung 99,77%, sự kiện video 100% (trễ 0,389s, 0 báo giả khi nằm nghỉ) @ 1.272,3 FPS.",
+        ascon: "Chuẩn NIST SP 800-232 Ascon-AEAD128 (rate-128, p12/p8) khảo sát mở vòng RPC=1, 2, 4 (4,37 Gbps ở RPC=2).",
+        apb3: "Giao tiếp AMBA APB3 khóa chế độ tại INIT, che thanh ghi khóa/tag và giữ khối cuối khi xác thực tag_fail.",
+        xilinx7: "Đo kiểm hậu định tuyến trên Artix-7 (-1: 182,25 MHz), Kintex-7 (-2: 304,04 MHz) và Virtex-7 (-2: 273,45 MHz).",
+        gatesim: "Mô phỏng mức cổng hậu định tuyến Vivado xsim kết hợp ước lượng công suất chuyển mạch SAIF (91 mW).",
+        uvm1800: "Accellera UVM 1800.2 (2020.3.1) với mô hình thanh ghi RAL phân cấp, explicit predictor và scoreboard theo cạnh xung.",
+        verilator: "Chuỗi công cụ mã nguồn mở Verilator 5 + Z3 + slang -Werror chạy 75 lượt hồi quy đa hạt giống trên CI.",
+        symbiyosys: "Kiểm chứng hình thức SymbiYosys BMC (độ sâu 40) & PDR chứng minh 26 thuộc tính SVA AXI4/APB.",
+        axi4: "AXI4 burst master tự động cắt biên 4 KB cho cả nguồn/đích, hỗ trợ INCR/FIXED và phân xử xoay vòng.",
+        xsimuvm: "Môi trường UVM 1.2 trên Vivado 2022.2 XSim vượt 50/50 lượt chạy đa hạt giống (10 kịch bản kiểm thử).",
+        sva: "3 module SystemVerilog Assertions gắn qua bind kiểm tra bắt tay AXI4-Lite, FSM cầu chuyển đổi và pha APB3.",
+        awwskew: "AXI4-Lite master chủ động tạo lệch pha AW-trước, W-trước, đồng thời và tiêm lỗi WSTRB không hợp lệ.",
+        icarusci: "Testbench tự kiểm tra trên Icarus Verilog kết hợp quy trình tiêm 3 lỗi RTL trọng yếu tự động trên GitHub Actions."
       }
     }
   };
@@ -364,6 +436,259 @@
         ["stm32-shield.jpg", "STM32 Gyro Dodge — Shield Active", 1266, 1554],
         ["stm32-gameplay.jpg", "STM32 Gyro Dodge — Gameplay", 1220, 1622]
       ]
+    },
+    "cnn2d-kv260-npu": {
+      cat: "fpga",
+      title: "cnn2d-kv260-npu",
+      aiProvider: "gemini",
+      aiKey: "aiByGemini4",
+      github: "https://github.com/hothiennhan021/cnn2d-kv260-npu",
+      en: {
+        category: "FPGA NPU · Kria KV260",
+        summary:
+          "Autonomously built by Gemini 4 Carbon High — a custom 10-pillar SystemVerilog/Verilog-2001 2D CNN hardware accelerator IP (cnn2d_kv260_top v2.0) on AMD/Xilinx Kria KV260 (Zynq UltraScale+ XCK26 -2LV), delivering 1,024 INT8 MACs/cycle (409.6 GOPS @ 200.0 MHz, WNS +0.078 ns, 2.446 W PL) with hot-swappable KV26FW02 microcode for CIFAR-10 and real-time elderly fall detection.",
+        visualHeading: "Architecture, SIMD Datapath & Fall Detection Results",
+        highlights: [
+          "512 DSP48E2 Dual-INT8 SIMD MACs ((w1<<<18 + w0) × act_u8 with +P[17] sign-borrow restore), 128-DSP 6-stage dyadic requantizer (0 DPOP warnings), and 48 URAM288 + 32 RAMB36E2 (1.50 MB on-chip weights, 0 DDR4 weight reads).",
+          "Co-designed INT8 QARepVGG + Dual-Statistic Star-ECA + ATHEENA early-exit: reaches 92.20% on CIFAR-10 (+0.14% over FP32, ~1,236 FPS early-exit) with 100% XSIM vs. Python golden bit-exactness.",
+          "Real-time Elderly Fall Detection via 3-channel integer spatiotemporal encoding [L_t, ΔL_t, MHI_t] (<0.15 ms on Cortex-A53) + TemporalFallAlertFSM: 99.77% frame accuracy, 100% URFD video event accuracy (0.389 s latency, 0/714 lying-ADL false alarms, 1,272.3 FPS — >245× faster than KV260 Vitis AI DPU 2026)."
+        ],
+        photoLabels: [
+          "10-Pillar NPU Overview",
+          "URFD Fall Demo & Confusion Matrix",
+          "Zynq UltraScale+ SoC Block",
+          "DSP48E2 Dual-INT8 SIMD",
+          "SOTA FPGA Throughput vs. Accuracy"
+        ],
+        tech: [
+          ["SystemVerilog / Verilog-2001", "10-Pillar RTL", "27-state 128-bit microcode NPU sequencer, 9-state AXI4 HP0 128b DMA, and bitmap zero-skipping engine."],
+          ["512× DSP48E2 + 128× Requant", "409.6 GOPS", "Dual-INT8 SIMD packing on 646/1,248 DSPs (51.76%) with 4× replicated coeff27 (fanout=2) @ 200.0 MHz."],
+          ["48× URAM288 + 32× BRAM36", "On-Chip Memory", "1.50 MB deterministic 3-cycle weight storage + 1,024-bit ping-pong activation buffers eliminating external weight DRAM traffic."],
+          ["QARepVGG + Star-ECA + ATHEENA", "Algorithm-HW", "Fuses 3-branch blocks into single 3×3 INT8 convs with 6-DSP dual-stat channel attention and Layer-3 confidence exit."],
+          ["[L_t, ΔL_t, MHI_t] + Alert FSM", "Fall Pipeline", "Sub-0.15 ms integer Motion History Image encoding + causal confirmation/hold hysteresis rejecting slow lying-down ADLs."],
+          ["Turnkey KV260 + 95p KLTN", "Signoff & Demo", "One-command USB/CSI/RTSP/MP4 live HUD runner (run_kv260.sh) paired with a 95-page graduation thesis and 18-slide defense deck."]
+        ]
+      },
+      vi: {
+        category: "Bộ tăng tốc FPGA · Kria KV260",
+        summary:
+          "Dự án do Gemini 4 Carbon High thực hiện — lõi IP phần cứng tăng tốc CNN 2D 10 trụ cột (cnn2d_kv260_top v2.0) viết bằng SystemVerilog/Verilog-2001 trên AMD/Xilinx Kria KV260 (Zynq UltraScale+ XCK26 -2LV), đạt 1.024 phép MAC INT8/chu kỳ (409,6 GOPS @ 200,0 MHz, WNS +0,078 ns, công suất PL 2,446 W), nạp nóng vi lệnh KV26FW02 dưới 3 ms cho CIFAR-10 và phát hiện té ngã người cao tuổi thời gian thực.",
+        visualHeading: "Kiến trúc SoC, Đường dữ liệu SIMD & Kết quả Phát hiện Té ngã",
+        highlights: [
+          "512 khối DSP48E2 chạy nhân chập kép Dual-INT8 ((w1<<<18 + w0) × act_u8 kèm bù mượn dấu +P[17]), 128 DSP tái lượng tử tỷ lệ nhị phân 6 tầng (0 cảnh báo DPOP) và 48 URAM288 + 32 RAMB36E2 lưu trọn 1,50 MB trọng số trên chip (0 lượt đọc trọng số DDR4).",
+          "Đồng thiết kế QARepVGG + Star-ECA thống kê kép + thoát sớm ATHEENA: đạt 92,20% trên CIFAR-10 (vượt chuẩn dấu phẩy động FP32 +0,14%, ~1.236 FPS ở chế độ thoát sớm), khớp tuyệt đối 100% từng bit trên XSIM.",
+          "Phát hiện té ngã người cao tuổi thời gian thực qua mã hóa lịch sử chuyển động số nguyên 3 kênh [L_t, ΔL_t, MHI_t] (<0,15 ms trên ARM Cortex-A53) + TemporalFallAlertFSM: chính xác 99,77% mức khung hình, 100% sự kiện video URFD (trễ 0,389 s, 0/714 báo giả khi nằm nghỉ, 1.272,3 FPS — nhanh hơn >245× so với KV260 Vitis AI DPU 2026)."
+        ],
+        photoLabels: [
+          "Tổng quan NPU 10 trụ cột",
+          "Kết quả Demo Té ngã URFD",
+          "Sơ đồ khối SoC Kria KV260",
+          "Đường dữ liệu DSP48E2 SIMD",
+          "Đối sánh SOTA FPGA Quốc tế"
+        ],
+        tech: [
+          ["SystemVerilog / Verilog-2001", "RTL 10 Trụ cột", "Bộ tuần tự vi lệnh 128-bit 27 trạng thái, DMA AXI4 HP0 128-bit 9 trạng thái và mạch bỏ qua điểm không theo mặt nạ bit."],
+          ["512× DSP48E2 + 128× Requant", "409,6 GOPS", "Đóng gói SIMD INT8 kép trên 646/1.248 DSP (51,76%), nhân bản 4× thanh ghi coeff27 (fanout=2) khép kín ở 200,0 MHz."],
+          ["48× URAM288 + 32× BRAM36", "Bộ nhớ Nội vi", "1,50 MB bộ nhớ trọng số trễ cố định 3 chu kỳ + đệm Ping-Pong 1.024-bit triệt tiêu hoàn toàn nghẽn băng thông DDR4."],
+          ["QARepVGG + Star-ECA + ATHEENA", "Đồng thiết kế", "Hợp nhất 3 nhánh thành tích chập 3×3 INT8 duy nhất, chú ý kênh 6 DSP và thoát sớm động ngay tại Tầng 3 (PC=9)."],
+          ["[L_t, ΔL_t, MHI_t] + Alert FSM", "Ống kính Té ngã", "Mã hóa động học số nguyên <0,15 ms kết hợp máy trạng thái xác nhận nhân quả loại bỏ hoàn toàn báo động giả khi nằm ngủ."],
+          ["Turnkey KV260 + KLTN 95 Trang", "Triển khai", "Script chạy 1 lệnh (run_kv260.sh) cho Camera USB/CSI/RTSP/MP4 kèm báo cáo Khóa luận tốt nghiệp 95 trang & 18 slide bảo vệ."]
+        ]
+      },
+      type: "photos",
+      photos: [
+        ["kv260-npu-hero.svg", "cnn2d-kv260-npu — 10-Pillar FPGA CNN2D Accelerator Overview", 940, 360],
+        ["kv260-fall-hud.webp", "Real-Time Elderly Fall Detection Confusion Matrix & Temporal Alert Timeline on URFD", 1580, 1050],
+        ["kv260-soc-arch.webp", "AMD/Xilinx Kria KV260 Zynq UltraScale+ PS8-PL Heterogeneous SoC Architecture", 1580, 820],
+        ["kv260-pe-simd.webp", "DSP48E2 Dual-INT8 SIMD Processing Element & +P[17] Sign-Borrow Restoration", 1580, 720],
+        ["kv260-sota-chart.webp", "Throughput vs. Accuracy Comparison Against 2024–2026 FPGA SOTA Accelerators", 1580, 680]
+      ]
+    },
+    "ascon-aead128-genesys2": {
+      cat: "fpga",
+      title: "ascon-aead128-genesys2",
+      aiProvider: "claude",
+      aiKey: "aiByOpus5",
+      github: "https://github.com/hothiennhan021/ascon-aead128-genesys2",
+      en: {
+        category: "Crypto IP · NIST SP 800-232",
+        summary:
+          "Autonomously built by Claude Opus 5 Medium — a pure Verilog-2001 hardware IP core implementing NIST SP 800-232 Ascon-AEAD128 (rate-128, p12/p8) with a security-hardened 32-bit AMBA APB3 slave wrapper, unroll design-space exploration (RPC = 1, 2, 4), and post-route gate-level + SAIF signoff across Xilinx 7-series FPGAs.",
+        visualHeading: "IP Architecture, Datapath & Pareto PPA Curves",
+        highlights: [
+          "1,089/1,089 official NIST LWC KAT vectors pass across both standalone FSM and APB3 bus sessions, backed by 60 multi-block random tests (up to 255 B), negative tag/AD tamper tests, and 0 APB protocol checker violations.",
+          "Unroll DSE on Artix-7 (-1) identifies RPC=2 as Pareto-optimal at 2,313 LUTs, 170.74 MHz, 4,370.94 Mbps, and 1.890 Mbps/LUT (+68.6% throughput vs. RPC=1), while RPC=1 reaches 304.04 MHz on Kintex-7 (-2) and 91 mW total SAIF power (0 BRAM, 0 DSP).",
+          "Security-hardened APB3 wrapper: latches decrypt mode at INIT to block mid-session oracle switching, masks unread tags unless tag_valid & ~tag_fail, and withholds the final decrypted plaintext block on authentication failure."
+        ],
+        photoLabels: [
+          "IP Core Metrics Summary",
+          "Top-Level APB & Core Block",
+          "Ascon Permutation Datapath",
+          "Area vs. Throughput Pareto",
+          "7-Series Multi-Device Fmax"
+        ],
+        tech: [
+          ["Verilog-2001 (NIST SP 800-232)", "Crypto Core", "Synthesizable little-endian Ascon-AEAD128 core (ascon_sbox, ascon_linear, ascon_perm, ascon_aead_fsm) using 0 BRAM/DSP."],
+          ["Security-Hardened APB3 Slave", "Bus Wrapper", "32-bit register interface enforcing write locks, KEY zero-readout, mode latching, and final-block tag_fail gating."],
+          ["Unroll DSE (RPC = 1, 2, 4)", "Microarchitecture", "Parameterized rounds-per-cycle sweep proving RPC=2 maximizes Mbps/LUT before 4-round combinational chaining degrades Fmax."],
+          ["Python Golden + 1,089 KATs", "Verification", "Bit-exact SP 800-232 reference model, hexcheck verifier, corrupt-tag negative tests, and pure-Verilog APB SVA checker."],
+          ["Vivado 2022.2 STA & SAIF", "Physical Signoff", "Automated Tcl out-of-context + post-route Fmax sweep across Artix-7, Kintex-7, and Virtex-7 plus xsim gate-level SAIF power."],
+          ["Genesys 2 Demo & GitHub CI", "Automation", "Includes a Kintex-7 Genesys 2 UART hardware wrapper and GitHub Actions CI running model, hexcheck, and RPC={1,2,4} regressions."]
+        ]
+      },
+      vi: {
+        category: "Lõi IP Mật mã · NIST SP 800-232",
+        summary:
+          "Dự án do Claude Opus 5 Medium thực hiện — lõi IP phần cứng mật mã nhẹ Ascon-AEAD128 theo chuẩn NIST SP 800-232 (rate-128, p12/p8) viết hoàn toàn bằng Verilog-2001, tích hợp giao tiếp AMBA APB3 gia cố bảo mật, khảo sát không gian thiết kế mở vòng (RPC = 1, 2, 4) và đo kiểm mức cổng hậu định tuyến + SAIF trên các họ FPGA Xilinx 7-series.",
+        visualHeading: "Kiến trúc IP, Đường dữ liệu & Đường cong Pareto PPA",
+        highlights: [
+          "Vượt trọn vẹn 1.089/1.089 vector chuẩn NIST LWC KAT ở cả mức FSM độc lập lẫn phiên giao dịch bus APB3, kết hợp 60 kịch bản ngẫu nhiên đa khối (tới 255 B), kiểm thử âm tính lật bit tag/AD và 0 vi phạm giao thức APB.",
+          "Khảo sát DSE trên Artix-7 (-1) xác định cấu hình tối ưu Pareto tại RPC=2 (2.313 LUT, 170,74 MHz, thông lượng 4.370,94 Mbps, hiệu suất 1,890 Mbps/LUT); cấu hình RPC=1 đạt Fmax 304,04 MHz trên Kintex-7 (-2) và công suất SAIF chỉ 91 mW (0 BRAM, 0 DSP).",
+          "Gia cố an toàn phần cứng trên wrapper APB3: chốt cứng chế độ giải mã ngay tại pha INIT chống đổi hướng giữa phiên, xóa/che thanh ghi khóa & tag khi lỗi và giữ lại khối bản rõ cuối cùng nếu cờ tag_fail bật."
+        ],
+        photoLabels: [
+          "Tóm tắt Thông số IP Core",
+          "Sơ đồ Khối APB & Lõi Ascon",
+          "Đường dữ liệu Hoán vị Ascon",
+          "Đường cong Pareto Diện tích – Thông lượng",
+          "Đối sánh Fmax Đa dòng FPGA 7-Series"
+        ],
+        tech: [
+          ["Verilog-2001 (NIST SP 800-232)", "Lõi Mật mã", "RTL chuẩn little-endian Ascon-AEAD128 (ascon_sbox, ascon_linear, ascon_perm, ascon_aead_fsm) không dùng BRAM hay DSP."],
+          ["AMBA APB3 Gia cố Bảo mật", "Giao tiếp Bus", "Tệp thanh ghi 32-bit khóa ghi khi core bận, đọc KEY trả về 0, chốt mode tại INIT và chặn lộ bản rõ khối cuối khi sai tag."],
+          ["Khảo sát DSE (RPC = 1, 2, 4)", "Vi kiến trúc", "Tham số hóa số vòng hoán vị/chu kỳ, chứng minh điểm tối ưu Pareto tại RPC=2 trước khi đường tổ hợp 4 vòng làm sụt Fmax."],
+          ["Python Golden + 1.089 KAT", "Kiểm thử", "Mô hình tham chiếu Python khớp chuẩn NIST, công cụ hexcheck, kiểm thử giả mạo tag và bộ kiểm tra giao thức APB tự động."],
+          ["Vivado 2022.2 STA & SAIF", "Đo kiểm Vật lý", "Luồng Tcl tự động quét Fmax hậu định tuyến trên Artix-7, Kintex-7, Virtex-7 kèm mô phỏng mức cổng xsim trích xuất công suất SAIF."],
+          ["Genesys 2 Demo & GitHub CI", "Tự động hóa", "Tích hợp mạch demo UART cho kit Kintex-7 Genesys 2 và GitHub Actions chạy toàn bộ regression cho RPC={1,2,4}."]
+        ]
+      },
+      type: "photos",
+      photos: [
+        ["ascon-aead-thumb.svg", "Ascon-AEAD128 APB IP Core — Key Metrics & Security Architecture", 640, 400],
+        ["ascon-block.webp", "Ascon-AEAD128 Top-Level APB3 Slave & Core Hierarchy Diagram", 2850, 1500],
+        ["ascon-datapath.webp", "Parameterized Ascon Permutation Datapath (S-Box, Linear Diffusion & Round Chaining)", 2850, 2190],
+        ["ascon-pareto.webp", "Design Space Exploration — Area (LUT) vs. Throughput Pareto Frontier (RPC = 1, 2, 4)", 2100, 1620],
+        ["ascon-fmax.webp", "Post-Route Fmax Scaling Across Artix-7, Kintex-7, and Virtex-7 FPGAs", 1920, 1380]
+      ]
+    },
+    "axi4-dma-controller-uvm": {
+      cat: "ai",
+      title: "axi4-dma-controller-uvm",
+      aiProvider: "claude",
+      aiKey: "aiByOpus55",
+      github: "https://github.com/hothiennhan021/axi4-dma-controller-uvm",
+      en: {
+        category: "Design Verification · UVM 1800.2",
+        summary:
+          "Autonomously built by Claude Opus 5.5 Medium — a parameterized multi-channel memory-to-memory AXI4 burst DMA controller (dma_top.sv) paired with a complete license-free UVM 1800.2 verification environment, SymbiYosys formal proofs, and an automated 14-bug injection campaign running on Verilator 5, slang, and Yosys.",
+        visualHeading: "UVM 1800.2 Architecture, Formal Proofs & 14-Bug Matrix",
+        highlights: [
+          "75/75 multi-seed UVM regression pass (15 tests × 5 seeds) closing 100.0% functional coverage (8 covergroups, 35 coverpoints/crosses, 226 bins), 11/11 SVA cover hits, and 100.0% RTL line coverage (150/150).",
+          "Clock-edge cycle-exact scoreboard tracking every architectural bit with the exact cycle it updates — checking every APB read, round-robin grant, AXI4 burst/beat, 4 KB boundary split, mid-transfer reset, and the irq wire on every cycle.",
+          "Proven bug-catching power: SymbiYosys formal BMC (depth 40) + unbounded PDR prove 26 AXI4/APB assertions, and scripts/bug_hunt.py automatically injects 14 realistic RTL bugs — catching 14/14 in simulation and 5/5 protocol bugs in formal."
+        ],
+        photoLabels: [
+          "UVM & Formal Signoff Card",
+          "DUT, Scoreboard & 14-Bug Matrix"
+        ],
+        tech: [
+          ["SystemVerilog DMA (dma_top)", "Parameterized RTL", "APB3 slave regs, NUM_CH channels, burst-granular round-robin arbiter, dual SRC/DST 4 KB boundary splitter, and W1C IRQ."],
+          ["Accellera UVM 1800.2 + RAL", "Verification", "Hierarchical UVM register model (add_submap + explicit predictor), active APB3 master, and 5-thread reactive AXI4 slave."],
+          ["Clock-Edge Exact Scoreboard", "Reference Model", "Cycle-accurate shadow model independent of UVM monitor ordering, verifying arbitration, abort boundaries, and W1C races."],
+          ["Verilator 5 + Z3 + slang", "Open-Source Sim", "Compiles full IEEE 1800.2 UVM + constrained-random Z3 solver without commercial EDA licenses; clean under slang -Wextra -Werror."],
+          ["SymbiYosys BMC & PDR", "Formal Proof", "Proves 26 AXI4/APB handshake, stability, 4 KB boundary, and outstanding-limit SVA properties under free bus assumptions."],
+          ["Automated 14-Bug Hunt CI", "Mutation Gate", "Rebuilds and reruns regression + formal across 14 injected RTL defects (early WLAST, 4 KB off-by-1, W1C loss, RR starve)."]
+        ]
+      },
+      vi: {
+        category: "Kiểm thử Vi mạch · UVM 1800.2",
+        summary:
+          "Dự án do Claude Opus 5.5 Medium thực hiện — bộ điều khiển AXI4 burst DMA đa kênh tham số hóa (dma_top.sv) đi kèm môi trường kiểm thử chuẩn UVM 1800.2 hoàn toàn mã nguồn mở, chứng minh hình thức SymbiYosys và chiến dịch tiêm 14 lỗi RTL tự động chạy trực tiếp trên Verilator 5, slang và Yosys.",
+        visualHeading: "Kiến trúc UVM 1800.2, Kiểm chứng Hình thức & Ma trận 14 Lỗi",
+        highlights: [
+          "Vượt 75/75 lượt chạy hồi quy đa hạt giống (15 bài test × 5 seed), đóng 100,0% độ phủ chức năng (8 covergroup, 35 coverpoint/cross, 226 bin), 11/11 SVA cover và 100,0% độ phủ dòng lệnh RTL (150/150).",
+          "Scoreboard chính xác từng cạnh xung đồng hồ lưu vết mọi bit kiến trúc kèm chu kỳ thay đổi — đối chiếu chính xác từng lệnh đọc APB, quyết định phân xử xoay vòng, gói burst AXI4, cắt biên 4 KB, reset giữa chừng và chân ngắt irq ở mọi chu kỳ.",
+          "Chứng minh năng lực bắt lỗi thực chất: SymbiYosys BMC (độ sâu 40) + PDR không giới hạn chứng minh 26 thuộc tính SVA AXI4/APB; công cụ bug_hunt.py tiêm tự động 14 lỗi thiết kế thực tế và bắt gọn 14/14 bằng mô phỏng (5/5 lỗi giao thức bắt đồng thời bằng Formal)."
+        ],
+        photoLabels: [
+          "Tổng quan UVM & Formal",
+          "Kiến trúc DUT, Scoreboard & 14 Lỗi"
+        ],
+        tech: [
+          ["SystemVerilog DMA (dma_top)", "RTL Tham số hóa", "Thanh ghi APB3, NUM_CH kênh độc lập, bộ phân xử xoay vòng theo burst, tự động cắt biên 4 KB cả nguồn/đích và ngắt W1C."],
+          ["Accellera UVM 1800.2 + RAL", "Môi trường UVM", "Mô hình thanh ghi UVM RAL phân cấp (add_submap + explicit predictor), APB3 master chủ động và AXI4 slave phản ứng 5 luồng."],
+          ["Clock-Edge Exact Scoreboard", "Mô hình Chuẩn", "Mô hình tham chiếu chu kỳ chính xác độc lập thứ tự gọi của monitor, bắt chặt lỗi đua W1C, dừng giữa burst và đói kênh."],
+          ["Verilator 5 + Z3 + slang", "Chuỗi Công cụ Mở", "Chạy trọn bộ UVM 1800.2 ngẫu nhiên có ràng buộc bằng bộ giải Z3 không cần bản quyền thương mại; sạch lỗi tuyệt đối với slang -Werror."],
+          ["SymbiYosys BMC & PDR", "Kiểm chứng Hình thức", "Chứng minh toán học 26 thuộc tính SVA về giữ ổn định tín hiệu, biên 4 KB và giới hạn giao dịch chờ trên bus AXI4/APB."],
+          ["CI Tiêm 14 Lỗi Tự động", "Kiểm định Đột biến", "Tự động biên dịch lại và quét regression + formal qua 14 lỗi RTL điển hình (WLAST sớm, lệch 1 đơn vị biên 4 KB, mất ngắt W1C)."]
+        ]
+      },
+      type: "photos",
+      photos: [
+        ["uvm-dma-thumb.svg", "AXI4 DMA Controller — UVM 1800.2 & Formal Verification Summary", 640, 400],
+        ["uvm-dma-arch.svg", "AXI4 DMA Controller — DUT Pipeline, Clock-Edge Scoreboard & 14/14 Bug-Hunt Campaign", 880, 460]
+      ]
+    },
+    "axi4lite-apb-bridge-uvm": {
+      cat: "embedded",
+      title: "axi4lite-apb-bridge-uvm",
+      aiProvider: "claude",
+      aiKey: "aiByOpus55",
+      github: "https://github.com/hothiennhan021/axi4lite-apb-bridge-uvm",
+      en: {
+        category: "Design Verification · UVM 1.2",
+        summary:
+          "Autonomously built by Claude Opus 5.5 Medium — a synthesizable SystemVerilog AXI4-Lite to APB3 protocol bridge (axi2apb_bridge) verified by a UVM 1.2 testbench on AMD/Xilinx Vivado 2022.2 XSim, three bound SVA protocol checkers, and a dual-simulator GitHub Actions CI with automated bug injection.",
+        visualHeading: "UVM Testbench Topology & Vivado XSim Coverage Report",
+        highlights: [
+          "50/50 multi-seed UVM regression pass on Vivado 2022.2 XSim across 10 directed and constrained-random tests, achieving 100% statement coverage and 96.7% branch coverage.",
+          "Active AXI4-Lite master agent explicitly decouples AW and W channel timing (AW-first, W-first, simultaneous) and injects partial WSTRB errors, paired with a reactive APB3 slave modeling random PREADY wait states and PSLVERR propagation.",
+          "Three bound SVA modules (axi_lite_protocol, bridge_protocol, apb_protocol) monitor handshake/FSM invariants continuously, while CI automatically injects 3 critical RTL bugs (aw_done hang, RRESP drop, PADDR truncation) and verifies 3/3 detection."
+        ],
+        photoLabels: [
+          "UVM & SVA Signoff Summary",
+          "UVM Environment & Bound SVA Topology",
+          "Vivado 2022.2 XSim Coverage Report"
+        ],
+        tech: [
+          ["axi2apb_bridge (SystemVerilog)", "Bridge RTL", "Clean IDLE → SETUP → ACCESS protocol bridge handling decoupled AXI4-Lite write channels, partial-strobe rejection, and PSLVERR mapping."],
+          ["Vivado 2022.2 XSim (UVM 1.2)", "UVM Environment", "Modular axi_lite_agent, apb_agent with memory model, dual-stream scoreboard, and cross-coverage collector."],
+          ["Decoupled AW / W Skew Driver", "Corner Stimulus", "Exercises independent address/data arrival skews, back-to-back transfers, walking-1 data patterns, and full 32-bit address ranges."],
+          ["3× Bound SVA Checkers", "Assertions", "Non-intrusively bound assertions checking AXI4-Lite channel stability, bridge FSM legal transitions, and APB3 SETUP/ACCESS rules."],
+          ["Macro-Driven Bug Injection", "Defect Proof", "Validates testbench sensitivity against INJECT_BUG_001 (aw_done deadlock), BUG_002 (dropped PSLVERR→RRESP), and BUG_003 (PADDR slice)."],
+          ["Dual-Flow CI (XSim + Icarus)", "Automation", "Pairs local/Vivado XSim UVM 1.2 coverage closure with a fast license-free Icarus Verilog directed + bug-hunt GitHub Actions workflow."]
+        ]
+      },
+      vi: {
+        category: "Kiểm thử Vi mạch · UVM 1.2",
+        summary:
+          "Dự án do Claude Opus 5.5 Medium thực hiện — cầu chuyển đổi giao thức AXI4-Lite sang APB3 khả tổng hợp bằng SystemVerilog (axi2apb_bridge), được kiểm chứng bằng môi trường UVM 1.2 trên AMD/Xilinx Vivado 2022.2 XSim, 3 module SVA gắn trực tiếp (bind) và quy trình CI tiêm lỗi tự động.",
+        visualHeading: "Cấu trúc Testbench UVM & Báo cáo Độ phủ Vivado XSim",
+        highlights: [
+          "Vượt 50/50 lượt hồi quy đa hạt giống trên Vivado 2022.2 XSim qua 10 bài test định hướng và ngẫu nhiên có ràng buộc, đạt 100% độ phủ câu lệnh (statement) và 96,7% độ phủ nhánh (branch).",
+          "Agent AXI4-Lite master tách rời hoàn toàn thời điểm kênh AW và W (AW đến trước, W đến trước, đến cùng lúc) và tiêm lỗi WSTRB lẻ byte; phía APB3 slave mô phỏng trạng thái chờ PREADY ngẫu nhiên và truyền lỗi PSLVERR ngược về RRESP/BRESP.",
+          "Ba khối SystemVerilog Assertions gắn không xâm lấn qua từ khóa bind giám sát liên tục bắt tay giao thức, đồng thời GitHub Actions tự động tiêm 3 lỗi RTL nghiêm trọng (treo aw_done, nuốt lỗi RRESP, cắt cụt PADDR) và xác nhận bắt gọn 3/3."
+        ],
+        photoLabels: [
+          "Tóm tắt Nghiệm thu UVM & SVA",
+          "Sơ đồ Môi trường UVM & 3 Khối Bind SVA",
+          "Báo cáo Độ phủ Vivado 2022.2 XSim"
+        ],
+        tech: [
+          ["axi2apb_bridge (SystemVerilog)", "RTL Cầu Giao thức", "FSM chuẩn IDLE → SETUP → ACCESS đồng bộ kênh ghi AXI4-Lite lệch pha, từ chối ghi lẻ byte (WSTRB) và ánh xạ lỗi PSLVERR."],
+          ["Vivado 2022.2 XSim (UVM 1.2)", "Môi trường UVM", "Kiến trúc chuẩn gồm axi_lite_agent, apb_agent kèm mô hình bộ nhớ, scoreboard hai luồng phân tích và bộ thu thập độ phủ chéo."],
+          ["Driver Lệch pha Kênh AW / W", "Kích thích Biên", "Bơm giao dịch lệch pha địa chỉ/dữ liệu độc lập, truyền liên tiếp không nghỉ, mẫu dữ liệu walking-1 và quét toàn dải địa chỉ 32-bit."],
+          ["3× Module Bind SVA", "Assertions", "Gắn trực tiếp axi_lite_protocol, bridge_protocol và apb_protocol kiểm tra tính giữ ổn định tín hiệu và chuyển trạng thái hợp lệ."],
+          ["Tiêm lỗi bằng Macro RTL", "Chứng thực TB", "Kiểm chứng khả năng phát hiện lỗi thực tế với INJECT_BUG_001 (treo cờ aw_done), BUG_002 (mất lỗi đọc RRESP) và BUG_003 (cắt địa chỉ PADDR)."],
+          ["CI Kép (XSim + Icarus)", "Tự động hóa", "Kết hợp luồng đóng độ phủ UVM 1.2 trên Vivado XSim với luồng kiểm thử tự động + săn lỗi trên GitHub Actions dùng Icarus Verilog."]
+        ]
+      },
+      type: "photos",
+      photos: [
+        ["uvm-bridge-thumb.svg", "AXI4-Lite to APB3 Bridge — UVM 1.2 & Bound SVA Summary", 640, 400],
+        ["uvm-bridge-tb-arch.svg", "UVM 1.2 Verification Environment & Bound SVA Architecture", 680, 400],
+        ["uvm-bridge-xsim-cov.webp", "Vivado 2022.2 XSim Statement (100%) & Branch (96.7%) Coverage Report", 3839, 1205]
+      ]
     }
   };
 
@@ -500,6 +825,16 @@
     const copy = proj[lang];
 
     $("modal-category").textContent = copy.category;
+    const aiBadge = $("modal-ai-badge");
+    if (aiBadge) {
+      if (proj.aiKey && i18n[lang][proj.aiKey]) {
+        aiBadge.textContent = i18n[lang][proj.aiKey];
+        aiBadge.setAttribute("data-ai", proj.aiProvider || "gemini");
+        aiBadge.classList.remove("hidden");
+      } else {
+        aiBadge.classList.add("hidden");
+      }
+    }
     modalPanel.setAttribute("data-cat", proj.cat);
     $("modal-title").textContent = proj.title;
     $("modal-summary").textContent = copy.summary;

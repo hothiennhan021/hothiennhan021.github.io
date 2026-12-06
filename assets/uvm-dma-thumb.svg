@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="AXI4 DMA Controller UVM 1800.2">
+  <style>
+    text { font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", Consolas, monospace; }
+    .t { font-size: 15.5px; font-weight: 700; fill: #F8FAFC; }
+    .s { font-size: 11.2px; fill: #94A3B8; }
+    .b { fill: #141E2E; stroke: #2B3B54; stroke-width: 1.2; }
+    .bh { fill: #1B192B; stroke: #ABA0F3; stroke-width: 1.3; }
+    .bt { font-size: 12.2px; font-weight: 700; fill: #F1F5F9; }
+    .bd { font-size: 10.6px; fill: #94A3B8; }
+    .kpi { font-size: 14px; font-weight: 700; fill: #ABA0F3; }
+  </style>
+  <rect width="640" height="400" fill="#0B111C"/>
+  <rect x="20" y="18" width="600" height="48" rx="10" fill="#121A28" stroke="#28354A"/>
+  <text x="34" y="39" class="t">4-Ch AXI4 DMA Controller · UVM 1800.2</text>
+  <text x="34" y="56" class="s">Verilator 5 + Accellera UVM + SymbiYosys Formal BMC + Bug-Hunt</text>
+  <rect x="400" y="28" width="208" height="26" rx="13" fill="#2A1814" stroke="#D97757"/>
+  <text x="504" y="45" text-anchor="middle" class="mono" font-size="10.4" font-weight="600" fill="#FDBA74">Claude Opus 5.5 Medium</text>
+
+  <rect x="20" y="84" width="188" height="190" rx="10" class="b"/>
+  <text x="34" y="108" class="bt">DUT: dma_top (SV)</text>
+  <text x="34" y="128" class="bd">• APB3 Config + 4× Channels</text>
+  <text x="34" y="147" class="bd">• Round-Robin Burst Arbiter</text>
+  <text x="34" y="166" class="bd">• Auto 4 KB Boundary Split</text>
+  <text x="34" y="185" class="bd">• INCR &amp; FIXED FIFO Modes</text>
+  <text x="34" y="204" class="bd">• SLVERR/DECERR &amp; Abort</text>
+  <text x="34" y="228" class="mono" font-size="10.4" fill="#5CC8DC">slang -Werror &amp; Yosys Clean</text>
+
+  <rect x="222" y="84" width="196" height="190" rx="10" class="bh"/>
+  <text x="236" y="108" class="bt">UVM 1800.2 Environment</text>
+  <text x="236" y="128" class="bd">• Active APB3 + Reactive AXI4</text>
+  <text x="236" y="147" class="bd">• Hierarchical RAL + Predictor</text>
+  <text x="236" y="166" class="bd">• Cycle-Exact Edge Scoreboard</text>
+  <text x="236" y="185" class="bd">• 8 Covergroups (226 Bins)</text>
+  <text x="236" y="204" class="bd">• 15 Tests × 5 Seeds = 75 Runs</text>
+  <text x="236" y="228" class="mono" font-size="10.4" fill="#52D1A0">100% Func &amp; 100% Line Cov</text>
+
+  <rect x="432" y="84" width="188" height="190" rx="10" class="b"/>
+  <text x="446" y="108" class="bt">Formal &amp; Bug Injection</text>
+  <text x="446" y="128" class="bd">• SymbiYosys BMC Depth 40</text>
+  <text x="446" y="147" class="bd">• 26 AXI4/APB SVA Proven</text>
+  <text x="446" y="166" class="bd">• 14 Realistic Bugs Injected:</text>
+  <text x="446" y="185" class="bd">  4KB off-by-1, WLAST early,</text>
+  <text x="446" y="204" class="bd">  W1C race, RR starve, etc.</text>
+  <text x="446" y="228" class="mono" font-size="10.4" fill="#FDBA74">14 / 14 Bugs Caught in CI</text>
+
+  <rect x="20" y="292" width="600" height="88" rx="10" fill="#121A28" stroke="#28354A"/>
+  <text x="115" y="326" text-anchor="middle" class="kpi">75 / 75 Pass</text>
+  <text x="115" y="348" text-anchor="middle" class="s">Multi-Seed UVM Regression</text>
+  <text x="320" y="326" text-anchor="middle" class="kpi">100.0% Cov</text>
+  <text x="320" y="348" text-anchor="middle" class="s">Functional (226 bins) &amp; Line</text>
+  <text x="525" y="326" text-anchor="middle" class="kpi">14 / 14 Caught</text>
+  <text x="525" y="348" text-anchor="middle" class="s">Automated Bug-Hunt + BMC</text>
+</svg>
