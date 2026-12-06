@@ -4,8 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Ho Thien Nhan — Computer Engineering undergraduate at UIT, VNU-HCM." />
-  <meta name="theme-color" content="#0C1017" />
+  <meta name="theme-color" id="meta-theme-color" content="#0C1017" />
   <title>Ho Thien Nhan</title>
+  <script>
+    (() => {
+      try {
+        const m = localStorage.getItem("portfolio-mode");
+        const a = localStorage.getItem("portfolio-accent");
+        const r = document.documentElement;
+        if (m === "light") {
+          r.setAttribute("data-mode", "light");
+          const mt = document.getElementById("meta-theme-color");
+          if (mt) mt.setAttribute("content", "#F6F8FB");
+        }
+        if (a && ["emerald", "violet", "amber"].includes(a)) r.setAttribute("data-accent", a);
+      } catch (_) {}
+    })();
+  </script>
   <link rel="stylesheet" href="style.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -31,9 +46,28 @@
           <a href="#projects" class="nav-link" data-i18n="navProjects">Projects</a>
         </nav>
 
-        <div class="lang-switch" role="group" aria-label="Language">
-          <button type="button" id="btn-en" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
-          <button type="button" id="btn-vi" class="lang-btn" data-lang="vi" aria-pressed="false">VI</button>
+        <div class="theme-controls">
+          <div class="accent-picker" role="group" aria-label="Accent color">
+            <button type="button" class="accent-dot active" data-accent-btn="sky" aria-label="Glacier Sky accent" aria-pressed="true"></button>
+            <button type="button" class="accent-dot" data-accent-btn="emerald" aria-label="Emerald Mint accent" aria-pressed="false"></button>
+            <button type="button" class="accent-dot" data-accent-btn="violet" aria-label="Soft Periwinkle accent" aria-pressed="false"></button>
+            <button type="button" class="accent-dot" data-accent-btn="amber" aria-label="Champagne Gold accent" aria-pressed="false"></button>
+          </div>
+
+          <button type="button" id="theme-mode-btn" class="mode-btn" aria-label="Switch light or dark mode" aria-pressed="false">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.2"></circle>
+              <path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"></path>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.4 14.6A8.4 8.4 0 0 1 9.4 3.6a8.5 8.5 0 1 0 11 11z"></path>
+            </svg>
+          </button>
+
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" id="btn-en" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+            <button type="button" id="btn-vi" class="lang-btn" data-lang="vi" aria-pressed="false">VI</button>
+          </div>
         </div>
       </div>
     </div>
@@ -166,12 +200,12 @@
               <span class="project-cat" data-i18n="catNet">Networked · .NET 8</span>
               <h3 class="project-title">ky-vuong-online</h3>
               <p class="project-desc" data-i18n="kyvuongDesc">
-                Multiplayer online Chess desktop platform in C# (.NET 8) with authoritative TCP sockets, Elo matchmaking, SQL Server accounts, and cloud engine analysis.
+                Multiplayer online &amp; offline Chess desktop platform in C# (.NET 8) with authoritative TCP sockets, Elo matchmaking, dual SQL/JSON storage, and hybrid cloud/local analysis.
               </p>
               <div class="spec-chips">
                 <span class="spec-chip">6 projects</span>
                 <span class="spec-chip">TCP :8888</span>
-                <span class="spec-chip">Elo K=32</span>
+                <span class="spec-chip">Online + Offline</span>
               </div>
               <div class="meta-pills">
                 <span class="meta-pill" data-tip="dotnet8">C# · .NET 8</span>

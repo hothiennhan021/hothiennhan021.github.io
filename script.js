@@ -28,7 +28,7 @@
       inspectCta: "View details & tech →",
       projDesc: "Multi-model AI code review & orchestration skills for Google Antigravity and Claude Code.",
       kyvuongDesc:
-        "Multiplayer online Chess desktop platform in C# (.NET 8) with authoritative TCP sockets, Elo matchmaking, SQL Server accounts, and cloud engine analysis.",
+        "Multiplayer online & offline Chess desktop platform in C# (.NET 8) with authoritative TCP sockets, Elo matchmaking, dual SQL/JSON storage, and hybrid cloud/local analysis.",
       snakeDesc:
         "Verilog HDL Snake game with real-time 640×480 VGA display, 4 difficulty levels, and 7-segment telemetry on Altera DE2.",
       stmDesc:
@@ -59,7 +59,7 @@
         dotnet8: "6-project C# / .NET 8 solution separating domain logic, TCP transport, server, SQL data, and UI.",
         wpf: "WPF game board & engine analysis views paired with a WinForms auth, lobby, and friend client.",
         tcpsock: "Line-framed UTF-8 asynchronous TCP protocol with server-side move validation & SemaphoreSlim locks.",
-        mssql: "SQL Server persistence with BCrypt password hashing, OTP verification, Elo ratings, and avatars."
+        mssql: "Dual persistence: SQL Server online + zero-install local JSON offline store with BCrypt & Elo (K=32)."
       }
     },
     vi: {
@@ -88,7 +88,7 @@
       inspectCta: "Xem chi tiết & công nghệ →",
       projDesc: "Bộ Agent Skills điều phối & review code đa mô hình AI cho Google Antigravity và Claude Code.",
       kyvuongDesc:
-        "Nền tảng Cờ vua trực tuyến nhiều người chơi bằng C# (.NET 8) với TCP Socket Server, ghép trận Elo, quản lý tài khoản SQL Server và phân tích ván đấu đám mây.",
+        "Nền tảng Cờ vua trực tuyến & Offline nhiều người chơi bằng C# (.NET 8) với TCP Socket Server, ghép trận Elo, kho dữ liệu kép SQL/JSON và phân tích ván đấu lai đám mây/cục bộ.",
       snakeDesc:
         "Game rắn săn mồi bằng Verilog HDL hiển thị VGA 640×480 thời gian thực, 4 mức độ khó và LED 7 đoạn trên kit Altera DE2.",
       stmDesc:
@@ -119,7 +119,7 @@
         dotnet8: "Solution C# / .NET 8 gồm 6 project tách biệt engine cờ vua, mạng TCP, server, dữ liệu SQL và giao diện.",
         wpf: "Bàn cờ & cửa sổ phân tích WPF kết hợp sảnh chờ, xác thực OTP và bạn bè trên WinForms.",
         tcpsock: "Giao thức TCP bất đồng bộ đóng khung theo dòng UTF-8, kiểm tra nước đi hợp lệ tại Server.",
-        mssql: "Lưu trữ SQL Server băm mật khẩu BCrypt, xếp hạng Elo (K=32), bảng xếp hạng và ảnh đại diện."
+        mssql: "Lưu trữ kép: SQL Server trực tuyến + kho JSON Offline cục bộ không cần cài đặt, băm BCrypt & Elo (K=32)."
       }
     }
   };
@@ -151,38 +151,38 @@
       en: {
         category: "AI Workflows",
         summary:
-          "Zero-loss token-optimized Agent Skills (v3) for Google Antigravity and Claude Code powered by a deterministic 0-token PowerShell engine (ai-flow.ps1), combining Gemini, Claude, and Codex with Wave DAG routing, Clean-CWD 90% KV caching, plugin-stripped CLIs, and unattended overnight execution.",
+          "Zero-loss token-optimized Agent Skills (v4) for Google Antigravity and Claude Code powered by an atomic 0-token PowerShell engine (ai-flow.ps1), combining Gemini, Claude, and Codex with Wave DAG routing, built-in v1 anti-drift presets, Clean-CWD 90% KV caching, and unattended overnight execution.",
         visualHeading: "Skill Workflows",
         highlights: [
-          "11 modular skills backed by ai-flow.ps1 (0 LLM tokens): <40 ms secret-safe warm Git snapshots, 4-scope & inter-round 1-hop caller diff slicing, milestone spec packing, and dirty-safe detached worktree Waves.",
-          "Cuts idle <skills> prompt overhead by 55.6% and active SKILL.md bodies by 43.9%, runs 0-tool Claude (--tools=\"\") from Clean-CWD for 90% KV cache hits, and strips global MCPs/plugins from native codex.exe (-3k..8k cold tokens/call).",
-          "Immutable EOF-append ISSUES_LEDGER.md, 1-line JSONL / strict JSON-schema findings, and overnight-runner.ps1 v3 with exact terminal-event usage accounting across Gemini, OpenAI, and Anthropic."
+          "11 modular skills backed by ai-flow.ps1 v4 (0 LLM tokens): 1-turn atomic spec/audit/delegation pipelines, <40 ms secret-safe warm Git snapshots, directory-grouped repo maps, 1-hop caller slicing, and detached worktree Waves.",
+          "Cuts total SKILL.md overhead by >72% vs. v1 (60%+ idle <skills> YAML reduction) with 100% v1 output quality parity via built-in role presets, automatic truncated-slice Read/Grep fallback, and plugin-stripped codex.exe (-3k..8k cold tokens/call).",
+          "Immutable EOF-append ISSUES_LEDGER.md, 1-line JSONL / strict JSON-schema findings, and overnight-runner.ps1 with exact terminal-event usage accounting across Gemini, OpenAI, and Anthropic."
         ],
         tech: [
-          ["ai-flow.ps1 (v3 Engine)", "0-Token Core", "Handles UTF-8 No-BOM I/O, <40 ms warm Git snapshots, 1-hop caller slicing, detached worktrees, and log compression."],
+          ["ai-flow.ps1 (v4 Engine)", "0-Token Core", "Embeds v1 anti-drift presets, 1-turn atomic pipelines, <40 ms warm Git snapshots, and log compression."],
           ["Antigravity & run_workflow", "Host & DAG", "Executes parallel branch waves, stateful sharded Cold-Eye councils, and subagent context firewalls (<35k tok)."],
-          ["Claude CLI (claude -p)", "Architect", "Runs Clean-CWD 0-tool pure-brain specs (--tools=\"\") preserving 90% prefix KV cache across edit rounds."],
+          ["Claude CLI (claude -p)", "Architect", "Auto-switches between Clean-CWD 0-tool brain (--tools=\"\", 90% KV cache) and Read/Grep review when slices truncate."],
           ["Codex CLI (Native Rust)", "Worker & Audit", "Executes plugin/MCP-stripped workspace-write builds, detached worktree waves, and parallel read-only diff audits."],
-          ["Antigravity CLI & Runner v3", "Automation", "Powers schema-validated agy --mode plan reviews and milestone-scoped overnight-runner.ps1 v3 failover."],
+          ["Antigravity CLI & Runner", "Automation", "Powers schema-validated agy --mode plan reviews and milestone-scoped overnight failover."],
           ["Static-Prefix + ISSUES_LEDGER", "Protocol", "Append-only EOF ledger + 1-line JSONL findings eliminating false-positive re-litigation and A->B->A churn."]
         ]
       },
       vi: {
         category: "Quy trình AI",
         summary:
-          "Bộ 11 Agent Skills tối ưu token không giảm hiệu suất (v3) cho Google Antigravity và Claude Code, vận hành trên động cơ tất định 0-token (ai-flow.ps1), phối hợp Gemini, Claude và Codex với điều phối Wave DAG, Clean-CWD giữ 90% KV Cache và chạy tự động xuyên đêm.",
+          "Bộ 11 Agent Skills tối ưu token tuyệt đối (v4) giữ nguyên 100% chất lượng v1 cho Google Antigravity và Claude Code, vận hành trên động cơ nguyên tử 0-token (ai-flow.ps1), phối hợp Gemini, Claude và Codex với Wave DAG, Clean-CWD 90% KV Cache và chạy xuyên đêm.",
         visualHeading: "Sơ đồ từng Skill",
         highlights: [
-          "11 skill tích hợp động cơ ai-flow.ps1 (0 LLM token): chụp warm Git snapshot bảo mật <40 ms, cắt lát diff liên vòng kèm caller 1-hop, đóng gói đặc tả theo Milestone và cô lập nhánh bằng detached worktree.",
-          "Giảm 55,6% thuế prompt YAML thụ động và 43,9% kích thước SKILL.md, chạy Claude 0-tool (--tools=\"\") từ Clean-CWD giữ trọn 90% KV Cache và gỡ sạch MCP/plugin thừa trên codex.exe (-3k..8k cold token/lệnh).",
-          "Sổ cái chỉ-nối-cuối-file ISSUES_LEDGER.md, chuẩn kết quả JSONL / strict JSON Schema không xung đột, và overnight-runner.ps1 v3 đo chính xác token thực tế của Gemini, OpenAI và Anthropic."
+          "11 skill tích hợp động cơ ai-flow.ps1 v4 (0 LLM token): pipeline spec/audit/ủy quyền 1-turn nguyên tử, chụp warm Git snapshot bảo mật <40 ms, gom nhóm REPO_MAP theo thư mục, trích xuất caller 1-hop và cô lập nhánh bằng detached worktree.",
+          "Cắt giảm >72% tổng token SKILL.md so với v1 (>60% thuế YAML thụ động) mà giữ nguyên 100% chất lượng v1 nhờ preset đặc tả nhúng sẵn, tự động mở Read/Grep khi cắt lát file dài và gỡ sạch MCP/plugin thừa trên codex.exe (-3k..8k cold token/lệnh).",
+          "Sổ cái chỉ-nối-cuối-file ISSUES_LEDGER.md, chuẩn JSONL / strict JSON Schema không xung đột, và overnight-runner đo chính xác token thực tế của Gemini, OpenAI và Anthropic."
         ],
         tech: [
-          ["ai-flow.ps1 (Động cơ v3)", "Lõi 0-Token", "Xử lý UTF-8 No-BOM, warm Git snapshot <40 ms, trích xuất caller 1-hop, detached worktree và nén log kiểm thử."],
+          ["ai-flow.ps1 (Động cơ v4)", "Lõi 0-Token", "Nhúng sẵn preset đặc tả v1, pipeline 1-turn nguyên tử, warm Git snapshot <40 ms và nén log kiểm thử."],
           ["Antigravity & run_workflow", "Nền tảng & DAG", "Thực thi Wave song song cô lập nhánh, hội đồng Cold-Eye giữ trạng thái và tường lửa ngữ cảnh (<35k token)."],
-          ["Claude CLI (claude -p)", "Kiến trúc", "Chạy não thuần 0-tool (--tools=\"\") tại Clean-CWD bảo toàn 90% giảm giá KV Cache qua mọi vòng sửa code."],
+          ["Claude CLI (claude -p)", "Kiến trúc", "Tự động chuyển giữa Clean-CWD 0-tool (--tools=\"\", 90% KV Cache) và Read/Grep khi file dài bị cắt lát."],
           ["Codex CLI (Native Rust)", "Thực thi", "Triển khai code workspace-write tắt sạch plugin/MCP thừa, chạy Wave worktree và kiểm toán diff song song."],
-          ["Antigravity CLI & Runner v3", "Tự động hóa", "Chạy agy --mode plan ép JSON Schema từ Claude Code và overnight-runner.ps1 v3 có chống kẹt snapshot."],
+          ["Antigravity CLI & Runner", "Tự động hóa", "Chạy agy --mode plan ép JSON Schema từ Claude Code và overnight-runner có chống kẹt snapshot."],
           ["Static-Prefix + ISSUES_LEDGER", "Giao thức", "Sổ cái nối cuối file + JSONL 1 dòng triệt tiêu bắt lặp lỗi giả và dao động A->B->A."]
         ]
       },
@@ -195,12 +195,12 @@
       en: {
         category: "Networked · .NET 8",
         summary:
-          "Multiplayer desktop Chess platform built across a 6-project C# / .NET 8 solution, pairing an authoritative asynchronous TCP socket server and full FIDE chess engine with WPF/WinForms interfaces, SQL Server Elo rankings, and post-game cloud engine analysis.",
+          "Multiplayer desktop Chess platform built across a 6-project C# / .NET 8 solution, pairing an authoritative asynchronous TCP socket server and full FIDE chess engine with WPF/WinForms interfaces, dual SQL Server / Offline JSON persistence, and hybrid cloud/local post-game analysis.",
         visualHeading: "Gameplay, Analysis & Architecture",
         highlights: [
           "Full FIDE rule engine (ChessLogic) enforcing pin/check legality, KQkq castling rights, En Passant, 4-piece promotion, threefold repetition, and 50-move draws on both client and server.",
-          "Asynchronous TCP server (:8888) handling 15s MatchFound queue confirmation, 4-digit private rooms, dual 10-minute clocks, live chat, draw offers, rematches, and CSPRNG Email OTP auth.",
-          "Post-game analysis window replaying UCI move history with Lichess Cloud Eval (plus Chess-API fallback), 4-tier move classification (Brilliant, Best, Mistake, Blunder), and best-move arrows."
+          "Zero-install Offline Demo Mode: fast 3s SQL probe auto-switches to a seeded local JSON store (player1/player2), local OTP auto-fill, and a 1-click loopback launcher (127.0.0.1:8888) when offline.",
+          "Hybrid post-game analysis replaying UCI history via Lichess Cloud Eval / Chess-API with a 60s circuit breaker falling back to a ~25–38 ms/move local Alpha-Beta + PST evaluator."
         ],
         photoLabels: [
           "Dual-Client TCP Sync",
@@ -210,26 +210,26 @@
           "Best-Move Cloud Arrow",
           "Move Quality Stats",
           "Elo Leaderboard",
-          "6-Project TCP Architecture"
+          "Draw.io Orthogonal Architecture"
         ],
         tech: [
           ["C# · .NET 8 (6 Projects)", "Architecture", "Modular solution decoupling ChessLogic, ChessData, ChessClient, Server, ChessUI, and AccountUI."],
           ["Async TCP Sockets", "Networking", "UTF-8 line-framed protocol guarded by SemaphoreSlim write/session locks and delimiter sanitization."],
-          ["ChessLogic FIDE Engine", "Domain Core", "Generates legal moves, syncs FEN/UCI & KQkq castling state, and detects checkmate and draw rules."],
+          ["ChessLogic & Alpha-Beta", "Domain & AI", "Full FIDE move generator, FEN/UCI serializer, and built-in Alpha-Beta + PST offline evaluator."],
           ["WPF & WinForms Hybrid UI", "Desktop UI", "Perspective-flipped WPF chessboard & analysis views launched from a WinForms lobby & friend manager."],
-          ["SQL Server & BCrypt", "Persistence", "Stores BCrypt password hashes, K=32 Elo ratings, play-time stats, friend graphs, and 2 MB avatars."],
-          ["Lichess Cloud Eval & SMTP", "Integrations", "Queries Stockfish cloud evaluations with automatic fallback and sends TLS 587 Email OTP codes."]
+          ["SQL Server & Offline JSON", "Dual Store", "Auto-switches between SQL Server and an atomic local JSON store with BCrypt hashes and K=32 Elo."],
+          ["Lichess Cloud & Dual OTP", "Integrations", "Combines Lichess Cloud Eval + local engine fallback and TLS 587 SMTP + offline OTP auto-fill."]
         ]
       },
       vi: {
         category: "Lập trình mạng · .NET 8",
         summary:
-          "Nền tảng Cờ vua trực tuyến nhiều người chơi trên Desktop gồm 6 project C# / .NET 8, kết hợp TCP Socket Server bất đồng bộ kiểm tra luật FIDE tại máy chủ, giao diện WPF/WinForms, xếp hạng Elo trên SQL Server và phân tích ván đấu sau trận.",
+          "Nền tảng Cờ vua nhiều người chơi trên Desktop gồm 6 project C# / .NET 8, kết hợp TCP Socket Server bất đồng bộ kiểm tra luật FIDE tại máy chủ, giao diện WPF/WinForms, lưu trữ kép SQL Server / JSON Offline và phân tích ván đấu lai Đám mây – Nội bộ.",
         visualHeading: "Bàn cờ, Phân tích & Kiến trúc",
         highlights: [
           "Engine luật cờ vua FIDE đầy đủ (ChessLogic): lọc nước đi hợp lệ khi bị ghim/chiếu, đồng bộ quyền nhập thành KQkq, bắt tốt qua đường, phong cấp 4 quân, lặp thế cờ 3 lần và luật 50 nước.",
-          "TCP Server bất đồng bộ (:8888) điều phối ghép trận ngẫu nhiên có xác nhận 15 giây, phòng riêng 4 chữ số, đồng hồ đôi 10 phút, chat trực tiếp, xin hòa, tái đấu và OTP Email chống vét cạn.",
-          "Cửa sổ phân tích sau trận tái hiện biên bản UCI qua Lichess Cloud Eval (tự động chuyển dự phòng Chess-API), chấm 4 mức chất lượng nước đi (Xuất sắc, Tốt nhất, Sai lầm, Đi sót) và vẽ mũi tên gợi ý."
+          "Chế độ Demo Offline tự động cho máy thi/máy test không có mạng: thăm dò SQL nhanh 3s tự chuyển sang kho JSON cục bộ có sẵn tài khoản mẫu (player1/player2) và tự điền OTP cục bộ.",
+          "Phân tích ván đấu lai (Hybrid): ưu tiên Lichess Cloud Eval / Chess-API khi có mạng và ngắt mạch chuyển tức thì sang engine Alpha-Beta nội bộ (~25–38 ms/nước) khi mất kết nối."
         ],
         photoLabels: [
           "Đồng bộ 2 Client TCP",
@@ -239,15 +239,15 @@
           "Mũi tên gợi ý nước đi",
           "Thống kê chất lượng nước",
           "Bảng xếp hạng Elo",
-          "Kiến trúc TCP 6 Project"
+          "Kiến trúc Draw.io Mũi tên vuông"
         ],
         tech: [
           ["C# · .NET 8 (6 Projects)", "Kiến trúc", "Tách biệt rõ ChessLogic, ChessData, ChessClient, Server, ChessUI và AccountUI trong một Solution."],
           ["Async TCP Sockets", "Mạng", "Giao thức đóng khung theo dòng UTF-8, đồng bộ luồng bằng SemaphoreSlim và chống tiêm ký tự phân tách."],
-          ["ChessLogic FIDE Engine", "Luật cờ", "Sinh nước đi hợp lệ, chuyển đổi FEN/UCI, đồng bộ quyền nhập thành KQkq và phát hiện chiếu bí / hòa cờ."],
+          ["ChessLogic & Alpha-Beta", "Luật & AI", "Sinh nước đi FIDE, chuỗi hóa FEN/UCI và tích hợp OfflineChessEvaluator (Alpha-Beta + PST)."],
           ["WPF & WinForms UI", "Giao diện", "Bàn cờ xoay góc nhìn Trắng/Đen và phân tích trên WPF kết hợp sảnh chờ, OTP và bạn bè trên WinForms."],
-          ["SQL Server & BCrypt", "Dữ liệu", "Lưu mật khẩu băm BCrypt, tính điểm Elo (K=32), thống kê thời gian chơi, danh sách bạn bè và Avatar 2 MB."],
-          ["Lichess Cloud Eval & SMTP", "Tích hợp", "Chấm điểm thế cờ bằng Stockfish đám mây kèm cơ chế fallback và gửi mã xác thực OTP qua TLS 587."]
+          ["SQL Server & JSON Offline", "Lưu trữ kép", "Tự động chuyển dự phòng giữa SQL Server và kho JSON cục bộ nguyên tử, băm BCrypt & Elo (K=32)."],
+          ["Lichess Eval & OTP Kép", "Tích hợp", "Kết hợp chấm điểm Lichess / Engine cục bộ và gửi OTP qua TLS 587 SMTP / tự điền khi Offline."]
         ]
       },
       type: "photos",
@@ -259,7 +259,7 @@
         ["kyvuong-analysis-arrow.webp", "Kỳ Vương Online — Post-Game Analysis Board & Best-Move Suggestion Arrow", 2864, 1874],
         ["kyvuong-analysis-stats.webp", "Kỳ Vương Online — Lichess Cloud Eval Move Classification & Mate-in-1", 3062, 2160],
         ["kyvuong-leaderboard.webp", "Kỳ Vương Online — Global Elo Rating Leaderboard", 2550, 1748],
-        ["kyvuong-arch.svg", "Kỳ Vương Online — 6-Project .NET 8 TCP Architecture", 1200, 900]
+        ["kyvuong-arch.svg", "Kỳ Vương Online — Orthogonal Draw.io 6-Project .NET 8 Online/Offline Architecture", 1280, 880]
       ]
     },
     "fpga-de2-snake-vga": {
@@ -372,15 +372,20 @@
     String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
   let lang = "en";
+  let mode = document.documentElement.getAttribute("data-mode") === "light" ? "light" : "dark";
+  let accent = document.documentElement.getAttribute("data-accent") || "sky";
   let activeGame = null;
   let activeSkill = "codex-review";
   let activeProject = null;
   let lbOpen = false;
   let i18nNodes = [];
   let shellEls = [];
-  let modalEl, modalPanel, modalBody, lbEl, lbImg, tipEl, scheduleMeasure, wakeAmbient;
+  let modalEl, modalPanel, modalBody, lbEl, lbImg, tipEl, scheduleMeasure, wakeAmbient, pulseAmbient;
   let activeTipPill = null;
   let tipHideT = 0;
+  let navScrollRaf = 0;
+  let arriveTimer = 0;
+  let langTimer = 0;
 
   const dlg = { modal: { t: 0, fn: null, tr: null }, lb: { t: 0, fn: null, tr: null } };
   const isOverlayOpen = () => Boolean(activeProject || lbOpen || dlg.modal.t || dlg.lb.t);
@@ -630,6 +635,14 @@
     if (!i18n[next] || next === lang) return;
     lang = next;
     document.documentElement.lang = next;
+    const mainEl = shellEls[1];
+    if (mainEl && !rmq.matches) {
+      mainEl.classList.remove("lang-switching");
+      void mainEl.offsetWidth;
+      mainEl.classList.add("lang-switching");
+      if (langTimer) clearTimeout(langTimer);
+      langTimer = window.setTimeout(() => mainEl.classList.remove("lang-switching"), 220);
+    }
     const dict = i18n[next];
     for (let i = 0; i < i18nNodes.length; i++) {
       const k = i18nNodes[i].getAttribute("data-i18n");
@@ -643,6 +656,153 @@
     setToggleState($("btn-en"), "active", "aria-pressed", isEn);
     setToggleState($("btn-vi"), "active", "aria-pressed", !isEn);
     if (scheduleMeasure) scheduleMeasure();
+  }
+
+  function syncThemeControls() {
+    const modeBtn = $("theme-mode-btn");
+    if (modeBtn) modeBtn.setAttribute("aria-pressed", String(mode === "light"));
+    const metaTheme = $("meta-theme-color");
+    if (metaTheme) metaTheme.setAttribute("content", mode === "light" ? "#F6F8FB" : "#0C1017");
+    document.querySelectorAll("[data-accent-btn]").forEach((b) => {
+      setToggleState(b, "active", "aria-pressed", b.getAttribute("data-accent-btn") === accent);
+    });
+  }
+
+  function applyMode(nextMode, originBtn) {
+    if (nextMode !== "light" && nextMode !== "dark") return;
+    if (nextMode === mode) return;
+    mode = nextMode;
+
+    const commit = () => {
+      if (mode === "light") document.documentElement.setAttribute("data-mode", "light");
+      else document.documentElement.removeAttribute("data-mode");
+      syncThemeControls();
+      try { localStorage.setItem("portfolio-mode", mode); } catch (_) {}
+      if (pulseAmbient) pulseAmbient();
+    };
+
+    if (document.startViewTransition && !rmq.matches && originBtn) {
+      const r = originBtn.getBoundingClientRect();
+      const x = r.left + r.width * 0.5;
+      const y = r.top + r.height * 0.5;
+      const maxR = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+      const vt = document.startViewTransition(commit);
+      vt.ready
+        .then(() => {
+          document.documentElement.animate(
+            {
+              clipPath: [`circle(0px at ${x.toFixed(1)}px ${y.toFixed(1)}px)`, `circle(${maxR.toFixed(1)}px at ${x.toFixed(1)}px ${y.toFixed(1)}px)`]
+            },
+            {
+              duration: 380,
+              easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+              pseudoElement: "::view-transition-new(root)"
+            }
+          );
+        })
+        .catch(() => {});
+    } else {
+      commit();
+    }
+  }
+
+  function setAccent(nextAccent) {
+    if (!["sky", "emerald", "violet", "amber"].includes(nextAccent) || nextAccent === accent) return;
+    accent = nextAccent;
+    if (accent === "sky") document.documentElement.removeAttribute("data-accent");
+    else document.documentElement.setAttribute("data-accent", accent);
+    syncThemeControls();
+    try { localStorage.setItem("portfolio-accent", accent); } catch (_) {}
+    if (pulseAmbient) pulseAmbient();
+  }
+
+  const jumpScroll = (y) => {
+    try {
+      window.scrollTo({ top: y, behavior: "instant" });
+    } catch (_) {
+      window.scrollTo(0, y);
+    }
+  };
+
+  let cancelActiveGlide = null;
+
+  function smoothNavigateTo(hash) {
+    if (!hash || hash.charAt(0) !== "#") return false;
+    const target = document.getElementById(hash.slice(1));
+    if (!target) return false;
+
+    if (cancelActiveGlide) cancelActiveGlide();
+
+    const onScrollKey = (e) => {
+      if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(e.key)) {
+        if (cancelActiveGlide) cancelActiveGlide();
+      }
+    };
+    const cancelGlide = () => {
+      if (navScrollRaf) {
+        cancelAnimationFrame(navScrollRaf);
+        navScrollRaf = 0;
+      }
+      window.removeEventListener("wheel", cancelGlide);
+      window.removeEventListener("touchstart", cancelGlide);
+      window.removeEventListener("keydown", onScrollKey);
+      if (cancelActiveGlide === cancelGlide) cancelActiveGlide = null;
+    };
+    cancelActiveGlide = cancelGlide;
+
+    const navH = shellEls[0] ? shellEls[0].offsetHeight : 64;
+    const startY = window.scrollY;
+    const rawDest = hash === "#home" ? 0 : target.getBoundingClientRect().top + startY - navH + 4;
+    const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    const destY = Math.min(maxY, Math.max(0, rawDest));
+    const delta = destY - startY;
+
+    let arrived = false;
+    const triggerArrival = () => {
+      if (arrived || rmq.matches || target.tagName !== "SECTION") return;
+      arrived = true;
+      document.querySelectorAll(".section-arriving").forEach((el) => el.classList.remove("section-arriving"));
+      void target.offsetWidth;
+      target.classList.add("section-arriving");
+      if (arriveTimer) clearTimeout(arriveTimer);
+      arriveTimer = window.setTimeout(() => target.classList.remove("section-arriving"), 540);
+    };
+
+    const handoffFocus = () => {
+      if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+      target.focus({ preventScroll: true });
+    };
+
+    if (rmq.matches || Math.abs(delta) < 6) {
+      cancelGlide();
+      jumpScroll(destY);
+      history.replaceState(null, "", hash);
+      handoffFocus();
+      triggerArrival();
+      return true;
+    }
+
+    window.addEventListener("wheel", cancelGlide, { passive: true, once: true });
+    window.addEventListener("touchstart", cancelGlide, { passive: true, once: true });
+    window.addEventListener("keydown", onScrollKey);
+    history.replaceState(null, "", hash);
+    handoffFocus();
+
+    const dur = Math.min(620, Math.max(360, Math.abs(delta) * 0.32));
+    const t0 = performance.now();
+    const step = (now) => {
+      const p = Math.min(1, (now - t0) / dur);
+      const ease = 1 - Math.pow(1 - p, 5);
+      jumpScroll(startY + delta * ease);
+      if (p >= 0.35) triggerArrival();
+      if (p < 1) {
+        navScrollRaf = requestAnimationFrame(step);
+      } else {
+        cancelGlide();
+      }
+    };
+    navScrollRaf = requestAnimationFrame(step);
+    return true;
   }
 
   function bindBackdrop(el, closeFn) {
@@ -690,6 +850,17 @@
       const t = e.target;
       const langBtn = t.closest("[data-lang]");
       if (langBtn) return setLang(langBtn.getAttribute("data-lang"));
+      const accentBtn = t.closest("[data-accent-btn]");
+      if (accentBtn) return setAccent(accentBtn.getAttribute("data-accent-btn"));
+      const modeBtn = t.closest("#theme-mode-btn");
+      if (modeBtn) return applyMode(mode === "light" ? "dark" : "light", modeBtn);
+      const anchor = t.closest('a[href^="#"]');
+      if (anchor && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+        if (smoothNavigateTo(anchor.getAttribute("href"))) {
+          e.preventDefault();
+          return;
+        }
+      }
       const gameBtn = t.closest("[data-game]");
       if (gameBtn) return toggleGame(gameBtn.getAttribute("data-game"), gameBtn);
       const card = t.closest(".project-card[data-project-id]");
@@ -891,7 +1062,16 @@
     finePointer.addEventListener("change", resetMotion);
 
     window.addEventListener("resize", () => {
-      if (!hasPointer) return;
+      if (!hasPointer) {
+        if (originSynced) {
+          originSynced = false;
+          glowActive = false;
+          lastT = 0;
+          cs = 1;
+          if (glow) glow.style.transform = "";
+        }
+        return;
+      }
       const w = window.innerWidth || 1;
       const h = window.innerHeight || 1;
       sx = Math.min(w, Math.max(0, sx));
@@ -914,6 +1094,17 @@
       if (!hasPointer || !glow || isOverlayOpen() || rmq.matches || !finePointer.matches) return;
       tx = sx;
       ty = sy;
+      glowActive = true;
+      queueTick();
+    };
+
+    pulseAmbient = () => {
+      if (!glow || isOverlayOpen() || rmq.matches || !finePointer.matches) return;
+      if (hasPointer) {
+        tx = sx;
+        ty = sy;
+      }
+      cs = 1.1;
       glowActive = true;
       queueTick();
     };
@@ -943,6 +1134,10 @@
           oy = tr.top + tr.height * 0.5;
         }
       }
+      if (!hasPointer && originSynced) {
+        tx = cx;
+        ty = cy;
+      }
 
       // 2. Write phase
       if (rect) {
@@ -957,34 +1152,41 @@
         const aGlow = 1 - Math.pow(0.8, f);
         const aTrail = 1 - Math.pow(0.925, f);
 
-        const dist = Math.hypot(tx - cx, ty - cy);
+        const dist = hasPointer ? Math.hypot(tx - cx, ty - cy) : 0;
         const ts = 1 + Math.min(0.14, dist * 0.00055);
 
         cx += (tx - cx) * aGlow;
         cy += (ty - cy) * aGlow;
         cs += (ts - cs) * aGlow;
-        ox += (tx - ox) * aTrail;
-        oy += (ty - oy) * aTrail;
+        if (hasPointer) {
+          ox += (tx - ox) * aTrail;
+          oy += (ty - oy) * aTrail;
+        }
 
         if (
           Math.hypot(tx - cx, ty - cy) > 0.35 ||
-          Math.hypot(tx - ox, ty - oy) > 0.6 ||
+          (hasPointer && Math.hypot(tx - ox, ty - oy) > 0.6) ||
           Math.abs(cs - 1) > 0.002
         ) {
           glow.style.transform = `translate3d(${(cx - 280).toFixed(1)}px, ${(cy - 280).toFixed(1)}px, 0) scale(${cs.toFixed(3)})`;
-          if (trail) {
+          if (trail && hasPointer) {
             trail.style.transform = `translate3d(${(ox - 380).toFixed(1)}px, ${(oy - 380).toFixed(1)}px, 0)`;
           }
           queueTick();
         } else {
-          cx = tx;
-          cy = ty;
-          ox = tx;
-          oy = ty;
           cs = 1;
-          glow.style.transform = `translate3d(${(cx - 280).toFixed(1)}px, ${(cy - 280).toFixed(1)}px, 0)`;
-          if (trail) {
-            trail.style.transform = `translate3d(${(ox - 380).toFixed(1)}px, ${(oy - 380).toFixed(1)}px, 0)`;
+          if (!hasPointer) {
+            glow.style.transform = "";
+            originSynced = false;
+          } else {
+            cx = tx;
+            cy = ty;
+            ox = tx;
+            oy = ty;
+            glow.style.transform = `translate3d(${(cx - 280).toFixed(1)}px, ${(cy - 280).toFixed(1)}px, 0)`;
+            if (trail) {
+              trail.style.transform = `translate3d(${(ox - 380).toFixed(1)}px, ${(oy - 380).toFixed(1)}px, 0)`;
+            }
           }
           glowActive = false;
           lastT = 0;
@@ -1026,6 +1228,7 @@
     lbEl = $("lightbox");
     lbImg = $("lightbox-img");
     tipEl = $("tech-tip");
+    syncThemeControls();
     initUI();
     initScroll();
     initPointerMotion();
